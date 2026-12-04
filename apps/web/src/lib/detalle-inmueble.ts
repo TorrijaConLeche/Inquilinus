@@ -81,3 +81,22 @@ export function estanciaDeFicha<E extends { entrada: string; salida: string | nu
   const ultima = [...estancias].sort((a, b) => (b.salida ?? "").localeCompare(a.salida ?? ""))[0];
   return ultima ? { estancia: ultima, momento: "hasta" } : null;
 }
+
+/**
+ * R15b: cuántas cosas pendientes avisa cada pestaña. Facturas: las facturas por revisar.
+ * Cobros: los conceptos sin pagar de meses anteriores al actual (spec 009, R7).
+ */
+export function avisosPestanas(
+  panel: {
+    avisos: { porRevisar: readonly { inmuebleId: string; facturas: number }[] };
+    pendientes: readonly { inmuebleId: string; inquilinos: readonly { conceptos: readonly { mes: string }[] }[] }[];
+  },
+  inmuebleId: string,
+  mesActual: string,
+): { facturas: number; cobros: number } {
+  const facturas = panel.avisos.porRevisar.find((a) => a.inmuebleId === inmuebleId)?.facturas ?? 0;
+  const cobros = (panel.pendientes.find((p) => p.inmuebleId === inmuebleId)?.inquilinos ?? [])
+    .flatMap((q) => q.conceptos)
+    .filter((c) => c.mes < mesActual).length;
+  return { facturas, cobros };
+}

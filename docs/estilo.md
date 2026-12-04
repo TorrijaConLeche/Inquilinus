@@ -133,6 +133,15 @@ Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en lo
 - Controles de al menos 44 px de alto.
 - La barra de reparto lleva su propia forma (ver «Barra de reparto»).
 
+## Pestañas
+
+Las del detalle del inmueble (spec 007, R15 y R15b).
+
+- **Activa:** texto en `texto` y, debajo, las **tres franjas del logo** (19, 11 y 6 partes, 2 px de separación, 4 px de alto, esquinas de 2 px) en `reparto-1`, `reparto-2` y `reparto-3`. Al llegar a una pestaña las franjas crecen de izquierda a derecha en 0,25 s; sin animación si el dispositivo pide menos movimiento. La pestaña activa también se distingue por el color del texto y se anuncia con `aria-current`.
+- **Resto:** texto en `texto-suave`, sin fondo; al pasar por encima, `texto`.
+- **Aviso de pendientes:** una pastilla ámbar (`acento`) de 20 px de alto con el número en `sobre-acento` (`#16231F` en claro y en oscuro, 9:1 sobre el ámbar). El número ya es texto, así que la forma no necesita 3:1 con la superficie.
+- La fila entera lleva una línea `borde` debajo, sobre la que se apoyan las franjas.
+
 ## Cambios respecto a Salvia (para la 7.3c)
 
 - Nuevos valores de `primario`, `primario-suave`, `primario-texto`, `acento`, `fondo`, `superficie`, `texto` y `texto-suave` en claro y oscuro.

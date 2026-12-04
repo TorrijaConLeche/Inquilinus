@@ -132,6 +132,8 @@ describe("identidad Patio (docs/estilo.md, «Contraste comprobado»)", () => {
       ["error", "error-suave", 4.5],
       ["entrada", "fondo", 3],
       ["entrada", "superficie", 3],
+      // Spec 007, R15b: el número del aviso de las pestañas.
+      ["sobre-acento", "acento", 4.5],
     ];
     for (const [tema, tokens] of temas()) {
       for (const [a, b, minimo] of pares) {

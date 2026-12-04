@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
 import {
+  avisosPestanas,
   casillasInquilino,
   estanciaDeFicha,
   partesPagadas,
@@ -69,6 +70,21 @@ describe("spec 007: detalle del inmueble en pestañas", () => {
     expect(estanciaDeFicha([pasada, proxima], hoy)).toEqual({ estancia: proxima, momento: "entra" });
     expect(estanciaDeFicha([pasada], hoy)).toEqual({ estancia: pasada, momento: "hasta" });
     expect(estanciaDeFicha([], hoy)).toBeNull();
+  });
+});
+
+describe("spec 007: avisos en las pestañas", () => {
+  it("C26 — Facturas avisa de las por revisar y Cobros de lo atrasado", () => {
+    const concepto = (mes: string) => ({ mes });
+    const panel = {
+      avisos: { porRevisar: [{ inmuebleId: "i1", facturas: 2 }] },
+      pendientes: [
+        { inmuebleId: "i1", inquilinos: [{ conceptos: [concepto("2026-10")] }] },
+        { inmuebleId: "i2", inquilinos: [{ conceptos: [concepto("2026-12")] }] },
+      ],
+    };
+    expect(avisosPestanas(panel, "i1", "2026-12")).toEqual({ facturas: 2, cobros: 1 });
+    expect(avisosPestanas(panel, "i2", "2026-12")).toEqual({ facturas: 0, cobros: 0 });
   });
 });
 
