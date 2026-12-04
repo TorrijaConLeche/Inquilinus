@@ -67,7 +67,9 @@ export function SubirFacturas({ inmuebleId }: { inmuebleId: string }) {
       rechazadas: [...descartados, ...fallidos, ...registro.datos.rechazadas.map((r) => r.nombre)],
       sinIa: registro.datos.sinIaPorLimite,
     });
-    router.refresh();
+    // Spec 007, R16: lo subido queda por revisar; se pasa a esa vista para verlo.
+    if (registro.datos.facturas.length > 0) router.push(`${base}?vista=revisar`);
+    else router.refresh();
   };
 
   return (

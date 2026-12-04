@@ -59,4 +59,4 @@ Hoy es el 2026-10-20. Piso Centro: A con alquiler de octubre de 500 € pendient
 - [x] Marcar pagado, "Todo pagado" y deshacer
 - [x] Tests C1–C8 (C6, el mes del gasto, es el C15 de la spec 001)
 - [x] Cambiar la fecha de pago en partes, liquidaciones y ventanas del timeline; "Todo pagado" en otra fecha (C9, C10)
-- [ ] Cobros como pestaña, totales arriba y filas plegables (R6–R8, R11), con la tarea 7.3c; test C11
+- [x] Cobros como pestaña, totales arriba y filas plegables (R6–R8, R11), con la tarea 7.3c; test C11

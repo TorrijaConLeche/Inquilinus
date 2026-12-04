@@ -99,4 +99,4 @@ Dar de alta y mantener inmuebles, habitaciones, tipos de gasto, inquilinos y sus
 - [x] Archivar, borrar y anonimizar
 - [x] Tests C1–C21
 - [ ] Avisos de plazos de conservación (R14), con la tarea 6.6b
-- [ ] Detalle en pestañas (R15) y Facturas por vistas y plegables (R16, R16b), con la tarea 7.3c; tests C22–C24
+- [x] Detalle en pestañas (R15) y Facturas por vistas y plegables (R16, R16b), con la tarea 7.3c; tests C22–C24

@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import formulario from "../../../../../componentes/formulario.module.css";
 import { esMes, formatoMes, mesVecino } from "../../../../../lib/fechas";
 import { cobrosDe, usuarioActual } from "../../../../../servidor/api";
-import privado from "../../../privado.module.css";
 import estilos from "./cobros.module.css";
 import { CobrosMes } from "./CobrosMes";
 
@@ -35,13 +34,6 @@ export default async function CobrosInmueble({
 
   return (
     <>
-      <p>
-        <Link href={`/inmuebles/${inmueble.id}`} className={formulario.enlace}>
-          ← {inmueble.nombre}
-        </Link>
-      </p>
-      <h1 className={privado.titulo}>{t("titulo")}</h1>
-
       <nav className={estilos.selectorMes} aria-label={t("selectorMes")}>
         <Link href={enlaceMes(mesVecino(mes, -1))} className={formulario.botonSecundario} aria-label={t("mesAnterior")}>
           ←

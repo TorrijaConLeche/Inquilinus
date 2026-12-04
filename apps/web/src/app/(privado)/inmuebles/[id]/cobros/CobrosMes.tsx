@@ -6,7 +6,9 @@ import { useState, type FormEvent } from "react";
 import { Aviso } from "../../../../../componentes/Aviso";
 import { Campo } from "../../../../../componentes/Campo";
 import formulario from "../../../../../componentes/formulario.module.css";
+import { Plegable } from "../../../../../componentes/Plegable";
 import { pedirApi } from "../../../../../lib/api-cliente";
+import { resumenMes } from "../../../../../lib/detalle-inmueble";
 import { eurosACentimos, formatoEuros } from "../../../../../lib/dinero";
 import type { ClaveError } from "../../../../../lib/errores";
 import { formatoFecha, formatoMes } from "../../../../../lib/fechas";
@@ -127,6 +129,7 @@ export function CobrosMes({
   const pendiente = suma(delMes.filter((c) => !c.pagadoEn));
   const atrasados =
     suma([...datos.atrasados, ...datos.gastosAtrasados]) + atrasadasLiquidadas.reduce((s, a) => s + a.inquilino.pendiente, 0);
+  const numeroAtrasados = datos.atrasados.length + datos.gastosAtrasados.length + atrasadasLiquidadas.length;
   // R11: vacíos del alquiler y días sin ocupar de las facturas del mes.
   const asumes =
     datos.asumePropietario === null && datos.asumePropietarioGastos === 0
@@ -135,9 +138,32 @@ export function CobrosMes({
 
   return (
     <>
-      {datos.atrasados.length + datos.gastosAtrasados.length + atrasadasLiquidadas.length > 0 && (
-        <section className={`${privado.seccion} ${estilos.atrasados}`} aria-labelledby="titulo-atrasados">
-          <h2 id="titulo-atrasados">{t("atrasados")}</h2>
+      {/* R6 y R11: los totales del mes, arriba, bajo el selector de mes. */}
+      <section className={estilos.resumenMes} aria-label={t("totales")}>
+        <dl className={estilos.totales}>
+          <div>
+            <dt>{t("cobradoMes")}</dt>
+            <dd>{formatoEuros(cobrado, idioma)}</dd>
+          </div>
+          <div>
+            <dt>{t("pendienteMes")}</dt>
+            <dd>{formatoEuros(pendiente, idioma)}</dd>
+          </div>
+          <div>
+            <dt>{t("asumesTu")}</dt>
+            <dd>{asumes === null ? "—" : formatoEuros(asumes, idioma)}</dd>
+          </div>
+        </dl>
+        <p className={propias.suave}>{t("asumesTuExplicacion")}</p>
+      </section>
+
+      {/* R7: los de meses anteriores, destacados y plegados en una línea. */}
+      {numeroAtrasados > 0 && (
+        <Plegable
+          destacado
+          titulo={t("atrasados")}
+          resumen={t("atrasadosResumen", { n: numeroAtrasados, total: formatoEuros(atrasados, idioma) })}
+        >
           <p className={propias.suave}>{t("atrasadosExplicacion", { total: formatoEuros(atrasados, idioma) })}</p>
           <ul className={estilos.cobros}>
             {datos.atrasados.map((c) => (
@@ -166,7 +192,7 @@ export function CobrosMes({
               />
             ))}
           </ul>
-        </section>
+        </Plegable>
       )}
 
       <section className={privado.seccion} aria-labelledby="titulo-mes">
@@ -176,54 +202,56 @@ export function CobrosMes({
         {grupos.length === 0 && <p className={propias.suave}>{t("sinCobros")}</p>}
 
         {grupos.map(({ inquilino, cobros, gastos, liquidaciones }) => {
-          const pendientes = [...cobros, ...gastos, ...liquidaciones.flatMap((l) => l.inquilino.partes)].filter(
-            (c) => !c.pagadoEn,
-          );
+          const conceptos = [...cobros, ...gastos, ...liquidaciones.flatMap((l) => l.inquilino.partes)];
+          const pendientes = conceptos.filter((c) => !c.pagadoEn);
+          const { total, pendiente: falta } = resumenMes(conceptos);
           const recienPagado =
             ultimoPagoTodo?.inquilinoId === inquilino.id && ultimoPagoTodo.cobros.length + ultimoPagoTodo.partes.length > 0;
           return (
-            <div key={inquilino.id} className={propias.elemento}>
-              <div className={propias.fila}>
-                <span className={propias.nombre}>{inquilino.nombre}</span>
-                {pendientes.length > 0 ? (
-                  <span className={propias.acciones}>
-                    <button
-                      type="button"
-                      className={formulario.botonEnlace}
-                      disabled={pagandoTodo}
-                      onClick={() => void pagarTodo(inquilino.id)}
-                    >
-                      {t("todoPagado")}
+            <div key={inquilino.id} className={estilos.grupo}>
+              {/* R8: plegada, su total y lo que le falta; «Todo pagado» siempre a mano (R10). */}
+              <Plegable
+                titulo={inquilino.nombre}
+                resumen={
+                  <>
+                    <span className={estilos.totalInquilino}>{formatoEuros(total, idioma)}</span>
+                    {falta > 0 ? (
+                      <span className={estilos.pendiente}>{t("resumenFalta", { importe: formatoEuros(falta, idioma) })}</span>
+                    ) : (
+                      <span className={estilos.pagado}>{t("resumenPagado")}</span>
+                    )}
+                  </>
+                }
+                acciones={
+                  pendientes.length > 0 ? (
+                    <>
+                      <button
+                        type="button"
+                        className={formulario.botonEnlace}
+                        disabled={pagandoTodo}
+                        onClick={() => void pagarTodo(inquilino.id)}
+                      >
+                        {t("todoPagado")}
+                      </button>
+                      <button
+                        type="button"
+                        className={formulario.botonEnlace}
+                        onClick={() => {
+                          setErrorPago(null);
+                          setEnOtraFecha(inquilino.id);
+                        }}
+                      >
+                        {t("enOtraFecha")}
+                      </button>
+                    </>
+                  ) : recienPagado ? (
+                    <button type="button" className={formulario.botonEnlace} onClick={() => void deshacerPagoTodo()}>
+                      {t("deshacerTodoPagado")}
                     </button>
-                    <button
-                      type="button"
-                      className={formulario.botonEnlace}
-                      onClick={() => {
-                        setErrorPago(null);
-                        setEnOtraFecha(inquilino.id);
-                      }}
-                    >
-                      {t("enOtraFecha")}
-                    </button>
-                  </span>
-                ) : recienPagado ? (
-                  <button type="button" className={formulario.botonEnlace} onClick={() => void deshacerPagoTodo()}>
-                    {t("deshacerTodoPagado")}
-                  </button>
-                ) : null}
-              </div>
-              {enOtraFecha === inquilino.id && pendientes.length > 0 && (
-                <FormularioFechaPago
-                  inicial={hoy}
-                  hoy={hoy}
-                  textoBoton={t("todoPagado")}
-                  enviando={pagandoTodo}
-                  error={errorPago}
-                  alGuardar={(fecha) => void pagarTodo(inquilino.id, fecha)}
-                  alCancelar={() => setEnOtraFecha(null)}
-                />
-              )}
-              <ul className={estilos.cobros}>
+                  ) : undefined
+                }
+              >
+                <ul className={estilos.cobros}>
                 {cobros.map((c) => (
                   <FilaCobro key={c.id} base={base} cobro={c} etiqueta={etiqueta(c)} hoy={hoy} />
                 ))}
@@ -241,7 +269,20 @@ export function CobrosMes({
                 {gastos.map((p) => (
                   <FilaParte key={p.id} inmuebleId={inmuebleId} parte={p} etiqueta={etiquetaGasto(p)} color={colorGasto(p)} hoy={hoy} />
                 ))}
-              </ul>
+                </ul>
+              </Plegable>
+              {/* Fuera de la fila plegada: se ve aunque esté cerrada. */}
+              {enOtraFecha === inquilino.id && pendientes.length > 0 && (
+                <FormularioFechaPago
+                  inicial={hoy}
+                  hoy={hoy}
+                  textoBoton={t("todoPagado")}
+                  enviando={pagandoTodo}
+                  error={errorPago}
+                  alGuardar={(fecha) => void pagarTodo(inquilino.id, fecha)}
+                  alCancelar={() => setEnOtraFecha(null)}
+                />
+              )}
             </div>
           );
         })}
@@ -256,19 +297,6 @@ export function CobrosMes({
         )}
 
         <AnadirCobro base={base} mes={datos.mes} inquilinos={inquilinos.filter((q) => !q.anonimizado)} />
-      </section>
-
-      <section className={privado.seccion} aria-labelledby="titulo-totales">
-        <h2 id="titulo-totales">{t("totales")}</h2>
-        <dl className={propias.datos}>
-          <dt>{t("cobradoMes")}</dt>
-          <dd className={propias.importe}>{formatoEuros(cobrado, idioma)}</dd>
-          <dt>{t("pendienteMes")}</dt>
-          <dd className={propias.importe}>{formatoEuros(pendiente, idioma)}</dd>
-          <dt>{t("asumesTu")}</dt>
-          <dd className={propias.importe}>{asumes === null ? "—" : formatoEuros(asumes, idioma)}</dd>
-        </dl>
-        <p className={propias.suave}>{t("asumesTuExplicacion")}</p>
       </section>
 
       {datos.quitados.length > 0 && (
