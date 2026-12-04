@@ -119,6 +119,8 @@ Depende de: fase 6.
 - [ ] **7.1 · Tú** — Usar la app unos meses con tus inmuebles y anotar lo que molesta
 - [ ] **7.2 · Claude** — Corregir y mejorar a partir de lo anotado (specs nuevas o actualizadas)
 - [ ] **7.3 · Claude** — Publicar en la app el contrato de encargo revisado por el asesor: anexo de los términos y versión nueva que las usuarias aceptan. Antes de la beta · `feat/contrato-encargo`
+- [ ] **7.3b · Tú y Claude** — Nueva identidad visual: logo, paleta, tipografía y forma. Se decide primero y se recoge en una versión nueva de `docs/estilo.md`, que apruebas antes de tocar código. Antes de la beta · `docs/identidad-visual`
+- [ ] **7.3c · Claude** — Aplicar la identidad nueva y revisar la UI/UX de la web pantalla a pantalla (inicio y precios, registro, panel, inmuebles, cobros, facturas, ajustes y enlace del inquilino). Si cambia el comportamiento de una pantalla, se actualiza su spec antes. Una PR por bloque de pantallas. Antes de la beta · `feat/ui-…`
 - [ ] **7.4 · Tú** — Beta gratuita con propietarias cercanas (Advanced de cortesía, spec 010, R15)
 
 ## Fase 8 · Planes y pagos (spec 010)
