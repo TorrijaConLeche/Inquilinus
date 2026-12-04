@@ -59,6 +59,11 @@ Con Vercel Pro (unos 18-19 € al mes) como único coste fijo relevante, se cubr
 | **Errores de la app** | — | En los registros de Vercel: `error_no_controlado`, `cobro_diario_fallido`, `bloqueo_fallido`, `plan_cortesia_erronea` | Mirar el código del error y arreglarlo |
 | **Dominio** | Renovación anual | Fecha de caducidad en DonDominio | Renovar (mejor con renovación automática) |
 
+### Peticiones a AWS
+
+- **04-12-2026**: AWS denegó una petición de acceso o cuota de Bedrock porque la cuenta tiene poco uso e historial de pago; propone repetirla tras otro ciclo de facturación. No afecta al funcionamiento: la app sigue con Haiku 4.5 y aguanta la cuota actual (spec 003, R12). La respuesta mencionaba una cuota *global* de Amazon Nova 2 Lite, que no sirve: la app solo puede usar Claude con el perfil de la UE (R10b).
+- **Al volver a pedir**: después de un mes completo con uso real (la beta) y solo si hace falta, nombrar exactamente la cuota (región eu-north-1, «Cross-region model inference tokens per minute for Anthropic Claude Haiku 4.5», o el acceso a Claude Haiku 5.5 con el perfil `eu.`), el uso previsto (unas pocas facturas por propietaria y mes, ~10.000 tokens cada una) y que los datos deben quedarse en la UE.
+
 ## Revisión mensual (10 minutos)
 
 1. **Vercel → Logs**: buscar `lectura_ia_fallida`, `error_no_controlado` y `cobro_diario_fallido` del último mes. Unos pocos `HTTP_429` sueltos no importan; si son frecuentes, pedir cuota.
