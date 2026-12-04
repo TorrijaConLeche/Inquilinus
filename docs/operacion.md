@@ -49,7 +49,7 @@ Con Vercel Pro (unos 18-19 € al mes) como único coste fijo relevante, se cubr
 | Servicio | Límite actual | Señal | Qué hacer |
 | --- | --- | --- | --- |
 | **Bedrock** | Cuota por minuto de la cuenta, compartida por todas las usuarias | Avisos `lectura_ia_fallida` con `HTTP_429` en los registros de Vercel; subidas de facturas lentas | Pedir más cuota: Service Quotas, eu-north-1, «Cross-region model inference» de Haiku (tokens y peticiones por minuto). No cuesta dinero; tarda unos días |
-| **Bedrock (coste)** | Pago por uso | Lo que marque Cost Explorer en Marketplace (Anthropic) | Alerta de AWS Budgets, por ejemplo de 5 € al mes |
+| **Bedrock (coste)** | Pago por uso | Lo que marque Cost Explorer en Marketplace (Anthropic) | Alerta de AWS Budgets (configurada en 10 € al mes) |
 | **Vercel** | Hobby: topes fijos de uso (por ejemplo, 1 millón de invocaciones y 4 h de CPU activa al mes); al pasarlos, se para hasta el mes siguiente | Pestaña Usage; avisos de Vercel por email | Pasar a Pro. Obligatorio antes del primer cobro (uso comercial) |
 | **Neon** | Gratis: 1 GB de datos y 100 h de cómputo al mes por proyecto. Al pasarlos se para la base de datos o fallan las escrituras | Consola de Neon: almacenamiento y horas de cómputo | Pasar al plan de pago por uso antes de llegar al 80 % |
 | **Amazon SES** | Acceso de producción en eu-north-1 desde el 23-11-2026 (tarea 6.9): 50.000 correos al día y 14 por segundo | Account dashboard de SES; tasa de rebotes (por encima del 5 %, AWS avisa) y de quejas (0,1 %) | Si suben los rebotes, revisar qué emails fallan; si se acerca a la cuota diaria, pedir más en Service Quotas |
@@ -77,7 +77,8 @@ Con Vercel Pro (unos 18-19 € al mes) como único coste fijo relevante, se cubr
 ## Antes de abrir la beta a otras propietarias (7.4)
 
 - [x] **SES con acceso de producción** (concedido el 23-11-2026, tarea 6.9; comprobado el 04-12-2026 en eu-north-1, la región de `APP_AWS_REGION`): en modo de pruebas, los emails de verificación a direcciones no verificadas no llegarían y no podrían crear la cuenta.
-- [ ] Alerta de **AWS Budgets**.
+- [x] Alerta de **AWS Budgets** (10 € al mes).
+- [ ] **Identidad visual nueva y revisión de UI/UX** de la web (tareas 7.3b y 7.3c del plan).
 - [ ] Sus emails en `REGISTRO_INVITADOS` y en `PLAN_CORTESIA` (Production).
 - [ ] Pedir más cuota de Bedrock si se espera que varias suban muchas facturas a la vez.
 
