@@ -606,7 +606,7 @@
     "vistas": "Vistas de facturas",
     "vistaRevisar": "Por revisar ({n})",
     "vistaLiquidaciones": "Liquidaciones",
-    "vistaTodas": "Todas las facturas",
+    "vistaTodas": "Todas",
     "partesPagadas": "{pagadas} de {total} pagadas",
     "cerrarSubida": "Cerrar",
     "nadaConfirmado": "Aún no hay facturas repartidas."
@@ -952,6 +952,7 @@
     "gastos": "Gastos",
     "ajustes": "Ajustes",
     "avisoFacturas": "{n, plural, one {(# factura por revisar)} other {(# facturas por revisar)}}",
-    "avisoCobros": "{n, plural, one {(# cobro atrasado)} other {(# cobros atrasados)}}"
+    "avisoCobros": "{n, plural, one {(# cobro atrasado)} other {(# cobros atrasados)}}",
+    "cargando": "Cargando…"
   }
 }

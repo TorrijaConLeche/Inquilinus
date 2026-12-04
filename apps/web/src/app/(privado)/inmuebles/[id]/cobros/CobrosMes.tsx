@@ -152,9 +152,9 @@ export function CobrosMes({
           <div>
             <dt>{t("asumesTu")}</dt>
             <dd>{asumes === null ? "—" : formatoEuros(asumes, idioma)}</dd>
+            <dd className={estilos.explicacion}>{t("asumesTuExplicacion")}</dd>
           </div>
         </dl>
-        <p className={propias.suave}>{t("asumesTuExplicacion")}</p>
       </section>
 
       {/* R7: los de meses anteriores, destacados y plegados en una línea. */}

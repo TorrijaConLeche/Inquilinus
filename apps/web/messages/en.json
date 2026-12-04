@@ -606,7 +606,7 @@
     "vistas": "Bill views",
     "vistaRevisar": "To review ({n})",
     "vistaLiquidaciones": "Settlements",
-    "vistaTodas": "All bills",
+    "vistaTodas": "All",
     "partesPagadas": "{pagadas} of {total} paid",
     "cerrarSubida": "Close",
     "nadaConfirmado": "No split bills yet."
@@ -952,6 +952,7 @@
     "gastos": "Expenses",
     "ajustes": "Settings",
     "avisoFacturas": "{n, plural, one {(# bill to review)} other {(# bills to review)}}",
-    "avisoCobros": "{n, plural, one {(# overdue payment)} other {(# overdue payments)}}"
+    "avisoCobros": "{n, plural, one {(# overdue payment)} other {(# overdue payments)}}",
+    "cargando": "Loading…"
   }
 }

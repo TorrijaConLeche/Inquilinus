@@ -63,7 +63,7 @@ export default async function FacturasInmueble({
 
   return (
     <>
-      <div className={estilos.cabecera}>
+      <SubidaFacturas inmuebleId={inmueble.id} abierta={facturas.length === 0}>
         <nav className={estilos.vistas} aria-label={t("vistas")}>
           {VISTAS_FACTURAS.map((v) => (
             <Link key={v} href={`/inmuebles/${inmueble.id}/facturas?vista=${v}`} aria-current={v === vista ? "page" : undefined}>
@@ -71,8 +71,7 @@ export default async function FacturasInmueble({
             </Link>
           ))}
         </nav>
-      </div>
-      <SubidaFacturas inmuebleId={inmueble.id} abierta={facturas.length === 0} />
+      </SubidaFacturas>
 
       {vista === "revisar" && (
         <section className={privado.seccion} aria-labelledby="titulo-revisar">
