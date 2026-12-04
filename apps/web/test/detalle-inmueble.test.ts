@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import es from "../messages/es.json";
-import { partesPagadas, PESTANAS_INMUEBLE, pestanaActiva, resumenMes, vistaFacturas } from "../src/lib/detalle-inmueble";
+import {
+  casillasInquilino,
+  estanciaDeFicha,
+  partesPagadas,
+  PESTANAS_INMUEBLE,
+  pestanaActiva,
+  resumenMes,
+  vistaFacturas,
+} from "../src/lib/detalle-inmueble";
 
 const rellenar = (texto: string, valores: Record<string, number | string>) =>
   texto.replace(/\{(\w+)\}/g, (_, clave: string) => String(valores[clave]));
@@ -37,6 +45,30 @@ describe("spec 007: detalle del inmueble en pestañas", () => {
     expect(resumen).toEqual({ pagadas: 1, total: 3 });
     expect(rellenar(es.Facturas.partesPagadas, resumen)).toBe("1 de 3 pagadas");
     expect(rellenar(en.Facturas.partesPagadas, resumen)).toBe("1 of 3 paid");
+  });
+
+  it("C25 — casillas de la ficha: lo que hay y lo que falta", () => {
+    const leonardo = casillasInquilino({
+      documentos: [{ tipo: "contrato" }],
+      fianza: { importe: 25000, devueltaEn: null },
+      enlace: { disponible: true },
+    });
+    expect(leonardo).toEqual({ contrato: true, fianza: { importe: 25000, devuelta: false }, justificante: false, enlace: "activo" });
+    const marta = casillasInquilino({ documentos: [], fianza: null, enlace: null });
+    expect(marta).toEqual({ contrato: false, fianza: null, justificante: false, enlace: "falta" });
+    expect(casillasInquilino({ documentos: [], fianza: null, enlace: { disponible: false } }).enlace).toBe("caducado");
+    expect(es.Detalle.falta).toBe("Falta");
+  });
+
+  it("C25 — la estancia que resume la ficha: la de hoy, la próxima o la última", () => {
+    const hoy = "2026-12-04";
+    const actual = { entrada: "2026-08-27", salida: null };
+    const proxima = { entrada: "2027-01-01", salida: null };
+    const pasada = { entrada: "2025-01-01", salida: "2025-06-30" };
+    expect(estanciaDeFicha([pasada, actual], hoy)).toEqual({ estancia: actual, momento: "desde" });
+    expect(estanciaDeFicha([pasada, proxima], hoy)).toEqual({ estancia: proxima, momento: "entra" });
+    expect(estanciaDeFicha([pasada], hoy)).toEqual({ estancia: pasada, momento: "hasta" });
+    expect(estanciaDeFicha([], hoy)).toBeNull();
   });
 });
 

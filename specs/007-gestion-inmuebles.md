@@ -53,6 +53,7 @@ Dar de alta y mantener inmuebles, habitaciones, tipos de gasto, inquilinos y sus
 - **R15** — El detalle del inmueble lleva arriba su nombre y una fila de **pestañas**, en este orden: **Resumen** (timeline y últimas actividades, spec 006 y 012), **Cobros** (spec 009), **Facturas** (spec 003 y 011), **Inquilinos y habitaciones**, **Gastos** (los tipos de gasto que se reparten) y **Ajustes** (datos del inmueble, archivar y borrar). Cada pestaña tiene su propia dirección, así que se puede volver atrás, recargar o abrirla en otra ventana. La pestaña activa se marca. En pantallas estrechas la fila de pestañas se desliza en horizontal. El histórico completo (spec 012) cuenta como parte de Resumen.
 - **R16** — **Facturas:** arriba, el botón **«Subir facturas»**, que abre la subida (spec 003). Debajo, tres vistas: **Por revisar** (con cuántas hay), **Liquidaciones** y **Todas las facturas**. Si hay facturas por revisar se abre en Por revisar; si no, en Liquidaciones. La vista elegida forma parte de la dirección.
 - **R16b** — En Liquidaciones y en Todas las facturas, cada **liquidación** y cada **factura** es una fila **plegable** que, cerrada, muestra un resumen. Liquidación: nombre, total y estado (pagada, o cuántos inquilinos han pagado de cuántos). Factura: tipo de gasto, periodo, importe, su liquidación si la tiene y cuántas partes están pagadas de cuántas. Al desplegar una liquidación se ve lo de cada inquilino y sus facturas, también plegables; al desplegar una factura, su reparto (barra y partes) y sus acciones. Todas empiezan plegadas, salvo la que se abre desde un enlace a ella.
+- **R16c** — En la pestaña Inquilinos y habitaciones, cada inquilino es una **ficha**: su inicial, su nombre, su habitación y desde cuándo vive en ella (o hasta cuándo vivió, si ya salió). Debajo, cuatro **casillas de estado**: **Contrato**, **Fianza** (con su importe), **Justificante** de la fianza y **Enlace** (activo, caducado o sin generar). Lo que falta se marca como «Falta». Al tocar una casilla se abre debajo su detalle con sus acciones (subir, reemplazar o borrar el PDF; añadir, editar o borrar la fianza; generar, regenerar o revocar el enlace y permitir la descarga). Solo hay una casilla abierta a la vez y se cierra al tocarla de nuevo. Las acciones sobre la persona (sus estancias con «Corregir fechas», registrar la salida o añadir una estancia, cambiar de habitación, cambiar el nombre y borrar) están en un menú «Más acciones». Las explicaciones, como «solo PDF, hasta 10 MB», solo se ven con la casilla abierta. Los antiguos inquilinos usan la misma ficha; un inquilino anonimizado no tiene casillas ni menú.
 
 ## Casos de prueba
 
@@ -82,6 +83,7 @@ Dar de alta y mantener inmuebles, habitaciones, tipos de gasto, inquilinos y sus
 | C22 | Pestañas (R15) | Inmueble `i1`; se abre `/inmuebles/i1/facturas` y después `/inmuebles/i1/historico` | Seis pestañas en orden, cada una con su dirección y su nombre en es y en; activa Facturas, y después Resumen |
 | C23 | Vista inicial de Facturas (R16) | Con 2 por revisar; después con 0; después con 0 y `?vista=todas` | Por revisar; Liquidaciones; Todas las facturas |
 | C24 | Resumen de una factura plegada (R16b) | Luz de 90 € con partes de 35,50 € (pagada), 35,50 € y 19 € | «1 de 3 pagadas» |
+| C25 | Casillas de la ficha (R16c) | Leonardo con contrato, fianza de 250 €, sin justificante y con enlace activo; Marta sin nada | Leonardo: contrato, 250 €, justificante «Falta», enlace activo. Marta: las cuatro «Falta» |
 
 ## Fuera de alcance
 
@@ -100,3 +102,4 @@ Dar de alta y mantener inmuebles, habitaciones, tipos de gasto, inquilinos y sus
 - [x] Tests C1–C21
 - [ ] Avisos de plazos de conservación (R14), con la tarea 6.6b
 - [x] Detalle en pestañas (R15) y Facturas por vistas y plegables (R16, R16b), con la tarea 7.3c; tests C22–C24
+- [x] Ficha del inquilino con casillas de estado (R16c), con la tarea 7.3c; test C25

@@ -14,6 +14,7 @@ import propias from "./detalle.module.css";
  * El enlace del inquilino (spec 004, R1–R3b). Como solo se guarda su hash, se
  * copia o se envía por WhatsApp al generarlo o regenerarlo (R2c); después se
  * ve que existe, hasta cuándo funciona y si permite descargar las facturas.
+ * Es el panel de la casilla «Enlace» de la ficha del inquilino (spec 007, R16c).
  */
 export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inmuebleId: string; nombreInmueble: string; inquilino: Inquilino }) {
   const t = useTranslations("Enlace");
@@ -71,8 +72,7 @@ export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inm
     : null;
 
   return (
-    <div className={propias.bloque}>
-      <span className={propias.subtitulo}>{t("titulo")}</span>
+    <div className={propias.documento}>
       {error && <Aviso tipo="error">{te(error)}</Aviso>}
 
       {nuevo && (

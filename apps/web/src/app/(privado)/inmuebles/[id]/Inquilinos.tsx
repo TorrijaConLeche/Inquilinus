@@ -6,16 +6,18 @@ import { useState, type FormEvent } from "react";
 import { Aviso } from "../../../../componentes/Aviso";
 import { Campo } from "../../../../componentes/Campo";
 import formulario from "../../../../componentes/formulario.module.css";
+import { MenuAcciones, type ElementoMenu } from "../../../../componentes/MenuAcciones";
+import { estanciaDeFicha } from "../../../../lib/detalle-inmueble";
 import { formatoFecha } from "../../../../lib/fechas";
 import { useAccion } from "../../../../lib/use-accion";
 import estilos from "../../privado.module.css";
+import { CasillasInquilino } from "./CasillasInquilino";
 import propias from "./detalle.module.css";
-import { DocumentosInquilino } from "./DocumentosInquilino";
-import { EnlaceInquilino } from "./EnlaceInquilino";
+import ficha from "./ficha.module.css";
 
 /** Qué formulario está abierto: uno cada vez en toda la sección. */
 type Abierto =
-  | { tipo: "renombrar" | "salida" | "cambio" | "estancia" | "borrar"; inquilinoId: string }
+  | { tipo: "renombrar" | "salida" | "cambio" | "estancia" | "borrar" | "estancias"; inquilinoId: string }
   | { tipo: "corregir"; inquilinoId: string; ocupacion: Ocupacion }
   | { tipo: "nuevo" }
   | null;
@@ -64,6 +66,8 @@ export function Inquilinos({
     e.preventDefault();
     if (!abierto) return;
     switch (abierto.tipo) {
+      case "estancias":
+        return;
       case "nuevo":
         return ejecutar(
           `${base}/inquilinos`,
@@ -130,6 +134,37 @@ export function Inquilinos({
     return (
       <form className={propias.enLinea} onSubmit={enviar} noValidate>
         {error && <Aviso tipo="error">{te(error)}</Aviso>}
+        {/* R16c: las estancias, cada una con «Corregir fechas». */}
+        {abierto.tipo === "estancias" && (
+          <>
+            <ul className={propias.estancias}>
+              {q.ocupaciones.map((o) => (
+                <li key={o.id} className={propias.fila}>
+                  <span>
+                    {nombreHabitacion(o.habitacionId)}{" "}
+                    <span className={propias.suave}>
+                      {o.salida === null
+                        ? t("desdeFecha", { fecha: formatoFecha(o.entrada, idioma) })
+                        : t("entreFechas", { entrada: formatoFecha(o.entrada, idioma), salida: formatoFecha(o.salida, idioma) })}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    className={formulario.botonEnlace}
+                    onClick={() => abrir({ tipo: "corregir", inquilinoId: q.id, ocupacion: o }, { entrada: o.entrada, salida: o.salida })}
+                  >
+                    {t("corregirFechas")}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className={propias.botones}>
+              <button type="button" className={formulario.botonSecundario} onClick={cerrar}>
+                {t("cerrar")}
+              </button>
+            </div>
+          </>
+        )}
         {abierto.tipo === "renombrar" && (
           <>
             <Campo etiqueta={t("nombreInquilino")} autoFocus value={nombre} onChange={(e) => setNombre(e.target.value)} />
@@ -203,102 +238,69 @@ export function Inquilinos({
     const abierta = q.ocupaciones.find((o) => o.salida === null);
     // R12: solo se borra a quien no vive allí ni va a vivir.
     const borrable = !q.ocupaciones.some((o) => estanciaVigente(o, hoy));
-    return (
-      <li key={q.id} className={propias.elemento}>
-        <div className={propias.fila}>
-          <span className={propias.nombre}>{q.nombre}</span>
-          {q.anonimizado && <span className={propias.etiquetaEstado}>{t("anonimizado")}</span>}
-        </div>
-        {q.ocupaciones.length === 0 ? (
-          <p className={propias.suave}>{t("sinEstancias")}</p>
-        ) : (
-          <ul className={propias.estancias}>
-            {q.ocupaciones.map((o) => (
-              <li key={o.id} className={propias.fila}>
-                <span className={propias.suave}>
-                  {nombreHabitacion(o.habitacionId)} ·{" "}
-                  {o.salida === null
-                    ? t("desdeFecha", { fecha: formatoFecha(o.entrada, idioma) })
-                    : t("entreFechas", { entrada: formatoFecha(o.entrada, idioma), salida: formatoFecha(o.salida, idioma) })}
-                </span>
-                {!q.anonimizado && (
-                  <button
-                    type="button"
-                    className={formulario.botonEnlace}
-                    onClick={() =>
-                      abrir({ tipo: "corregir", inquilinoId: q.id, ocupacion: o }, { entrada: o.entrada, salida: o.salida })
-                    }
-                  >
-                    {t("corregirFechas")}
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+    const resumen = estanciaDeFicha(q.ocupaciones, hoy);
+    const fechaResumen = resumen && (resumen.momento === "hasta" ? resumen.estancia.salida! : resumen.estancia.entrada);
+    // R16c: lo que se hace con la persona va en «Más acciones».
+    const acciones: ElementoMenu[] = q.anonimizado
+      ? []
+      : [
+          ...(q.ocupaciones.length > 0 ? [{ texto: t("estancias"), alElegir: () => abrir({ tipo: "estancias", inquilinoId: q.id }) }] : []),
+          ...(abierta
+            ? [
+                { texto: t("registrarSalida"), alElegir: () => abrir({ tipo: "salida", inquilinoId: q.id }) },
+                {
+                  texto: t("cambiarHabitacion"),
+                  alElegir: () =>
+                    abrir(
+                      { tipo: "cambio", inquilinoId: q.id },
+                      { habitacionId: habitaciones.find((h) => h.id !== abierta.habitacionId && !h.archivada)?.id ?? "" },
+                    ),
+                },
+              ]
+            : [{ texto: t("anadirEstancia"), alElegir: () => abrir({ tipo: "estancia", inquilinoId: q.id }) }]),
+          { texto: t("renombrar"), alElegir: () => abrir({ tipo: "renombrar", inquilinoId: q.id }, { nombre: q.nombre }) },
+          ...(borrable ? [{ texto: t("borrar"), peligro: true, alElegir: () => abrir({ tipo: "borrar", inquilinoId: q.id }) }] : []),
+        ];
 
-        {/* R12: un inquilino anonimizado ya no se puede editar. */}
-        {!q.anonimizado &&
-          (formularioDe(q) ?? (
-            <div className={propias.acciones}>
-              {abierta ? (
-                <>
-                  <button type="button" className={formulario.botonEnlace} onClick={() => abrir({ tipo: "salida", inquilinoId: q.id })}>
-                    {t("registrarSalida")}
-                  </button>
-                  <button
-                    type="button"
-                    className={formulario.botonEnlace}
-                    onClick={() =>
-                      abrir(
-                        { tipo: "cambio", inquilinoId: q.id },
-                        { habitacionId: habitaciones.find((h) => h.id !== abierta.habitacionId && !h.archivada)?.id ?? "" },
-                      )
-                    }
-                  >
-                    {t("cambiarHabitacion")}
-                  </button>
-                </>
-              ) : (
-                <button type="button" className={formulario.botonEnlace} onClick={() => abrir({ tipo: "estancia", inquilinoId: q.id })}>
-                  {t("anadirEstancia")}
-                </button>
-              )}
-              <button
-                type="button"
-                className={formulario.botonEnlace}
-                onClick={() => abrir({ tipo: "renombrar", inquilinoId: q.id }, { nombre: q.nombre })}
-              >
-                {t("renombrar")}
-              </button>
-              {borrable && (
-                <button type="button" className={formulario.botonEnlace} onClick={() => abrir({ tipo: "borrar", inquilinoId: q.id })}>
-                  {t("borrar")}
-                </button>
-              )}
-            </div>
-          ))}
-        {!q.anonimizado && <DocumentosInquilino inmuebleId={inmuebleId} inquilino={q} />}
-        {!q.anonimizado && <EnlaceInquilino inmuebleId={inmuebleId} nombreInmueble={nombreInmueble} inquilino={q} />}
+    return (
+      <li key={q.id} className={ficha.ficha}>
+        <div className={ficha.cabecera}>
+          <span className={ficha.inicial} aria-hidden="true">
+            {[...q.nombre.trim()][0]?.toLocaleUpperCase(idioma) ?? "?"}
+          </span>
+          <div className={ficha.quien}>
+            <span className={ficha.nombre}>{q.nombre}</span>
+            <span className={propias.suave}>
+              {resumen && fechaResumen
+                ? t(resumen.momento === "desde" ? "fichaDesde" : resumen.momento === "entra" ? "fichaEntra" : "fichaHasta", {
+                    habitacion: nombreHabitacion(resumen.estancia.habitacionId),
+                    fecha: formatoFecha(fechaResumen, idioma),
+                  })
+                : t("sinEstancias")}
+            </span>
+          </div>
+          {q.anonimizado && <span className={propias.etiquetaEstado}>{t("anonimizado")}</span>}
+          {acciones.length > 0 && <MenuAcciones etiqueta={t("masAccionesDe", { nombre: q.nombre })} elementos={acciones} />}
+        </div>
+        {/* R12: un inquilino anonimizado ya no se puede editar ni tiene casillas. */}
+        {!q.anonimizado && formularioDe(q)}
+        {!q.anonimizado && <CasillasInquilino inmuebleId={inmuebleId} nombreInmueble={nombreInmueble} inquilino={q} />}
       </li>
     );
   };
 
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-inquilinos">
-      <h2 id="titulo-inquilinos">{t("inquilinos")}</h2>
-      {actuales.length === 0 && (
-        <p className={propias.suave}>{antiguos.length === 0 ? t("sinInquilinos") : t("sinInquilinosActuales")}</p>
-      )}
-      <ul className={propias.lista}>{actuales.map(elemento)}</ul>
-      {antiguos.length > 0 && (
-        <details className={propias.archivadas}>
-          <summary>{t("antiguos", { n: antiguos.length })}</summary>
-          <ul className={propias.lista}>{antiguos.map(elemento)}</ul>
-        </details>
-      )}
+      <div className={estilos.cabeceraPestana}>
+        <h2 id="titulo-inquilinos">{t("inquilinos")}</h2>
+        {abierto?.tipo !== "nuevo" && (
+          <button type="button" className={formulario.botonSecundario} onClick={() => abrir({ tipo: "nuevo" })}>
+            {t("anadirInquilino")}
+          </button>
+        )}
+      </div>
 
-      {abierto?.tipo === "nuevo" ? (
+      {abierto?.tipo === "nuevo" && (
         <form className={propias.enLinea} onSubmit={enviar} noValidate>
           {error && <Aviso tipo="error">{te(error)}</Aviso>}
           <Campo etiqueta={t("nombreInquilino")} autoFocus value={nombre} onChange={(e) => setNombre(e.target.value)} />
@@ -311,12 +313,17 @@ export function Inquilinos({
           <p className={propias.suave}>{t("soloNombre")}</p>
           {botones(t("anadirInquilino"), !nombre.trim())}
         </form>
-      ) : (
-        <div>
-          <button type="button" className={formulario.botonSecundario} onClick={() => abrir({ tipo: "nuevo" })}>
-            {t("anadirInquilino")}
-          </button>
-        </div>
+      )}
+
+      {actuales.length === 0 && (
+        <p className={propias.suave}>{antiguos.length === 0 ? t("sinInquilinos") : t("sinInquilinosActuales")}</p>
+      )}
+      <ul className={ficha.fichas}>{actuales.map(elemento)}</ul>
+      {antiguos.length > 0 && (
+        <details className={propias.archivadas}>
+          <summary>{t("antiguos", { n: antiguos.length })}</summary>
+          <ul className={ficha.fichas}>{antiguos.map(elemento)}</ul>
+        </details>
       )}
     </section>
   );
