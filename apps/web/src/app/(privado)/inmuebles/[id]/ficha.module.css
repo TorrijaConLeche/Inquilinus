@@ -1,0 +1,164 @@
+/* Ficha del inquilino con sus casillas de estado (spec 007, R16c). */
+
+.fichas {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inicial {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radio-control);
+  background: var(--primario-suave);
+  color: var(--primario-texto);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.quien {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.nombre {
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.casillas {
+  display: grid;
+  gap: 10px;
+}
+
+.filaCasillas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.casilla {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-control);
+  background: var(--fondo);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.casilla:hover {
+  border-color: var(--borde-fuerte);
+}
+
+.casilla:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Lo que falta: borde discontinuo y sin relleno, una invitación a completarlo. */
+.casilla[data-estado="falta"] {
+  border-style: dashed;
+  border-color: var(--borde-fuerte);
+  background: transparent;
+}
+
+.casilla[aria-expanded="true"] {
+  border-color: var(--primario);
+  background: var(--primario-suave);
+}
+
+.textoCasilla {
+  min-width: 0;
+  display: grid;
+}
+
+.nombreCasilla {
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}
+
+.valorCasilla {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.casilla[data-estado="falta"] .valorCasilla {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* Marca: círculo con ✓ si está, círculo discontinuo si falta, ámbar si el enlace caducó. */
+.marca {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primario);
+}
+
+.marca::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid var(--superficie);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.casilla[data-estado="falta"] .marca {
+  background: transparent;
+  border: 1.5px dashed var(--texto-suave);
+}
+
+.casilla[data-estado="aviso"] .marca {
+  background: var(--acento);
+}
+
+.casilla[data-estado="falta"] .marca::after,
+.casilla[data-estado="aviso"] .marca::after {
+  content: none;
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radio-control);
+  background: var(--fondo);
+}
+
+.panel[hidden] {
+  display: none;
+}

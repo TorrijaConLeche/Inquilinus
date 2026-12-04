@@ -1,0 +1,77 @@
+/* Menú «Más acciones» (spec 007, R16c). */
+
+.menu {
+  position: relative;
+  flex: none;
+}
+
+.disparador {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radio-control);
+  background: none;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.disparador:hover,
+.disparador[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
+  color: var(--texto);
+}
+
+.disparador:focus-visible,
+.opcion:focus-visible,
+.peligro:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.lista {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  min-width: 220px;
+  display: grid;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-control);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--texto) 14%, transparent);
+}
+
+.lista[hidden] {
+  display: none;
+}
+
+.opcion,
+.peligro {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: calc(var(--radio-control) - 4px);
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcion:hover,
+.peligro:hover {
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
+}
+
+.peligro {
+  color: var(--error);
+}

@@ -1,5 +1,5 @@
 "use client";
-import { TIPOS_DOCUMENTO, type Documento, type Inquilino, type PermisoSubida, type TipoDocumento } from "@inquilinus/contracts";
+import { type Documento, type Inquilino, type PermisoSubida, type TipoDocumento } from "@inquilinus/contracts";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
@@ -16,30 +16,11 @@ import propias from "./detalle.module.css";
 
 const TAMANO_MAXIMO = 10 * 1024 * 1024;
 
-/** Contrato, justificante y fianza de un inquilino (spec 007, R6b–R6e). */
-export function DocumentosInquilino({ inmuebleId, inquilino }: { inmuebleId: string; inquilino: Inquilino }) {
-  const t = useTranslations("Detalle");
-  const base = `/inmuebles/${inmuebleId}/inquilinos/${inquilino.id}`;
-  return (
-    <div className={propias.bloque}>
-      <span className={propias.subtitulo}>{t("documentosYFianza")}</span>
-      <span className={propias.ayudaPequena}>{t("documentoAyuda")}</span>
-      <ul className={propias.estancias}>
-        {TIPOS_DOCUMENTO.map((tipo) => (
-          <FilaDocumento
-            key={tipo}
-            base={base}
-            tipo={tipo}
-            documento={inquilino.documentos.find((d) => d.tipo === tipo) ?? null}
-          />
-        ))}
-        <FilaFianza base={base} fianza={inquilino.fianza} />
-      </ul>
-    </div>
-  );
-}
-
-function FilaDocumento({ base, tipo, documento }: { base: string; tipo: TipoDocumento; documento: Documento | null }) {
+/**
+ * Contrato o justificante de la fianza de un inquilino (spec 007, R6b y R6c), como
+ * panel de su casilla en la ficha (R16c). `base` es `/inmuebles/<id>/inquilinos/<id>`.
+ */
+export function PanelDocumento({ base, tipo, documento }: { base: string; tipo: TipoDocumento; documento: Documento | null }) {
   const t = useTranslations("Detalle");
   const te = useTranslations("Errores");
   const idioma = useLocale();
@@ -94,11 +75,9 @@ function FilaDocumento({ base, tipo, documento }: { base: string; tipo: TipoDocu
   const errorVisible = error ?? borrado.error;
 
   return (
-    <li className={propias.documento}>
+    <div className={propias.documento}>
       <div className={propias.fila}>
         <span>
-          {nombreTipo}
-          {": "}
           {documento ? (
             <a href={`/api${base}/documentos/${tipo}`} target="_blank" rel="noopener noreferrer" className={formulario.enlace}>
               {documento.nombre}
@@ -148,11 +127,13 @@ function FilaDocumento({ base, tipo, documento }: { base: string; tipo: TipoDocu
       )}
 
       {errorVisible && <Aviso tipo="error">{te(errorVisible)}</Aviso>}
-    </li>
+      <span className={propias.ayudaPequena}>{t("documentoAyuda")}</span>
+    </div>
   );
 }
 
-function FilaFianza({ base, fianza }: { base: string; fianza: Inquilino["fianza"] }) {
+/** La fianza de un inquilino (spec 007, R6d y R6e), como panel de su casilla en la ficha (R16c). */
+export function PanelFianza({ base, fianza }: { base: string; fianza: Inquilino["fianza"] }) {
   const t = useTranslations("Detalle");
   const te = useTranslations("Errores");
   const idioma = useLocale();
@@ -219,11 +200,9 @@ function FilaFianza({ base, fianza }: { base: string; fianza: Inquilino["fianza"
   );
 
   return (
-    <li className={propias.documento}>
+    <div className={propias.documento}>
       <div className={propias.fila}>
         <span>
-          {t("fianza")}
-          {": "}
           {resumen ?? <span className={propias.suave}>{t("sinFianza")}</span>}
         </span>
         {abierto === null && (
@@ -332,6 +311,6 @@ function FilaFianza({ base, fianza }: { base: string; fianza: Inquilino["fianza"
           </div>
         </form>
       )}
-    </li>
+    </div>
   );
 }

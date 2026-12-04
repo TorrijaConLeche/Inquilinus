@@ -43,3 +43,41 @@ export function resumenMes(conceptos: { importe: number; pagadoEn: string | null
     pendiente: conceptos.filter((c) => !c.pagadoEn).reduce((suma, c) => suma + c.importe, 0),
   };
 }
+
+/** R16c: el estado de las cuatro casillas de la ficha de un inquilino. */
+export type EstadoEnlace = "activo" | "caducado" | "falta";
+export type CasillasInquilino = {
+  contrato: boolean;
+  fianza: { importe: number; devuelta: boolean } | null;
+  justificante: boolean;
+  enlace: EstadoEnlace;
+};
+
+export function casillasInquilino(inquilino: {
+  documentos: readonly { tipo: string }[];
+  fianza: { importe: number; devueltaEn: string | null } | null;
+  enlace: { disponible: boolean } | null;
+}): CasillasInquilino {
+  return {
+    contrato: inquilino.documentos.some((d) => d.tipo === "contrato"),
+    fianza: inquilino.fianza && { importe: inquilino.fianza.importe, devuelta: inquilino.fianza.devueltaEn !== null },
+    justificante: inquilino.documentos.some((d) => d.tipo === "justificante_fianza"),
+    enlace: inquilino.enlace === null ? "falta" : inquilino.enlace.disponible ? "activo" : "caducado",
+  };
+}
+
+/**
+ * R16c: la estancia que resume la ficha. La de hoy («desde»); si no hay, la próxima
+ * («entra»); si no, la última que terminó («hasta»).
+ */
+export function estanciaDeFicha<E extends { entrada: string; salida: string | null }>(
+  estancias: readonly E[],
+  hoy: string,
+): { estancia: E; momento: "desde" | "entra" | "hasta" } | null {
+  const hoyEn = estancias.find((e) => e.entrada <= hoy && (e.salida === null || e.salida >= hoy));
+  if (hoyEn) return { estancia: hoyEn, momento: "desde" };
+  const proxima = [...estancias].filter((e) => e.entrada > hoy).sort((a, b) => a.entrada.localeCompare(b.entrada))[0];
+  if (proxima) return { estancia: proxima, momento: "entra" };
+  const ultima = [...estancias].sort((a, b) => (b.salida ?? "").localeCompare(a.salida ?? ""))[0];
+  return ultima ? { estancia: ultima, momento: "hasta" } : null;
+}
