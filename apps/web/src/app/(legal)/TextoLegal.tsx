@@ -3,6 +3,7 @@ import { esIdioma, IDIOMA_POR_DEFECTO } from "@inquilinus/contracts/idiomas";
 import { marked } from "marked";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { Marca } from "../../componentes/Marca";
 import { textoLegal, type DocumentoLegal } from "../../contenido/legal";
 import estilos from "./legal.module.css";
 
@@ -18,7 +19,7 @@ export async function TextoLegal({ documento }: { documento: DocumentoLegal }) {
     <main className={estilos.pagina}>
       <article className={estilos.documento}>
         <Link href="/" className={estilos.marca}>
-          {t("marca")}
+          <Marca texto={t("marca")} />
         </Link>
         <h1 className={estilos.titulo}>{t(`${documento}.titulo`)}</h1>
         <p className={estilos.version}>{t("version", { version: VERSION_TERMINOS })}</p>

@@ -1,18 +1,18 @@
-/* Tokens de la paleta Salvia (docs/estilo.md). Los componentes solo usan
+/* Tokens de la identidad Patio (docs/estilo.md). Los componentes solo usan
    estas variables, nunca colores sueltos. */
 :root {
   color-scheme: light;
-  --primario: #2f7d6b;
-  --primario-suave: #e6f2ee;
-  --primario-texto: #1e5447;
-  --acento: #e9b872;
-  --fondo: #f7f6f2;
+  --primario: #1f6e5c;
+  --primario-suave: #e2f0ea;
+  --primario-texto: #164f42;
+  --acento: #e3b83f;
+  --fondo: #f3f6f3;
   --superficie: #ffffff;
-  --texto: #1f2a27;
-  --texto-suave: #5e6b67;
+  --texto: #16231f;
+  --texto-suave: #56655f;
   --borde: color-mix(in srgb, var(--texto) 12%, transparent);
   /* Bordes de campos y botones secundarios: más visibles que --borde. */
-  --borde-fuerte: color-mix(in srgb, var(--texto) 28%, transparent);
+  --borde-fuerte: color-mix(in srgb, var(--texto) 50%, transparent);
   /* Texto sobre --primario (docs/estilo.md: es --superficie). */
   --sobre-primario: var(--superficie);
   --error: #b3403a;
@@ -39,10 +39,15 @@
   --gasto-granate-suave: #f6e1e6;
   --alquiler: #6b7270;
   --alquiler-suave: #ecedec;
+  /* Barra de reparto y logo (docs/estilo.md, «Barra de reparto»). */
+  --reparto-1: #1f6e5c;
+  --reparto-2: #e3b83f;
+  --reparto-3: #4a9e86;
+  --reparto-sin-ocupar: #d5dcd9;
 
-  --radio-control: 8px;
-  --radio-tarjeta: 12px;
-  --radio-ventana: 16px;
+  --radio-control: 10px;
+  --radio-tarjeta: 16px;
+  --radio-ventana: 24px;
 }
 
 /* Modo oscuro: sigue al dispositivo salvo que el usuario fije el claro
@@ -50,13 +55,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
     color-scheme: dark;
-    --primario: #5cc0a6;
-    --primario-suave: #24433b;
-    --primario-texto: #bfebdd;
-    --fondo: #141a18;
-    --superficie: #1c2421;
-    --texto: #eef3f1;
-    --texto-suave: #9daea8;
+    --primario: #6ccbb0;
+    --primario-suave: #1f3d35;
+    --primario-texto: #c4eedf;
+    --fondo: #0f1714;
+    --superficie: #18221e;
+    --texto: #eaf2ee;
+    --texto-suave: #98aba4;
     --error: #f2a49c;
     --error-suave: #3a2422;
     --entrada: #6fd18a;
@@ -79,18 +84,23 @@
     --gasto-granate-suave: #45191e;
     --alquiler: #a7afac;
     --alquiler-suave: #2a302e;
+    /* Barra de reparto y logo (docs/estilo.md, «Barra de reparto»). */
+    --reparto-1: #c4eedf;
+    --reparto-2: #e3b83f;
+    --reparto-3: #3e9e84;
+    --reparto-sin-ocupar: #34413c;
   }
 }
 
 :root[data-tema="oscuro"] {
   color-scheme: dark;
-  --primario: #5cc0a6;
-  --primario-suave: #24433b;
-  --primario-texto: #bfebdd;
-  --fondo: #141a18;
-  --superficie: #1c2421;
-  --texto: #eef3f1;
-  --texto-suave: #9daea8;
+  --primario: #6ccbb0;
+  --primario-suave: #1f3d35;
+  --primario-texto: #c4eedf;
+  --fondo: #0f1714;
+  --superficie: #18221e;
+  --texto: #eaf2ee;
+  --texto-suave: #98aba4;
   --error: #f2a49c;
   --error-suave: #3a2422;
   --entrada: #6fd18a;
@@ -113,6 +123,11 @@
   --gasto-granate-suave: #45191e;
   --alquiler: #a7afac;
   --alquiler-suave: #2a302e;
+  /* Barra de reparto y logo (docs/estilo.md, «Barra de reparto»). */
+  --reparto-1: #c4eedf;
+  --reparto-2: #e3b83f;
+  --reparto-3: #3e9e84;
+  --reparto-sin-ocupar: #34413c;
 }
 
 *,
@@ -130,17 +145,22 @@ body {
   min-height: 100dvh;
   background: var(--fondo);
   color: var(--texto);
-  font-family: var(--fuente-figtree), system-ui, sans-serif;
+  font-family: var(--fuente), system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
 h2,
 h3,
 strong {
   font-weight: 600;
+}
+
+/* Títulos de página: el peso grande de la marca (docs/estilo.md, «Tipografía»). */
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 a {

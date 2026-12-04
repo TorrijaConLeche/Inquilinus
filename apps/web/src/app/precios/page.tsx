@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import formulario from "../../componentes/formulario.module.css";
+import { Marca } from "../../componentes/Marca";
 import { preciosDePlanes } from "../../lib/precios";
 import { usuarioActual } from "../../servidor/api";
 import estilos from "./precios.module.css";
@@ -24,7 +25,7 @@ export default async function Precios() {
     <main className={estilos.pagina}>
       <div className={estilos.contenedor}>
         <Link href="/" className={estilos.marca}>
-          {t("marca")}
+          <Marca texto={t("marca")} />
         </Link>
         <h1 className={estilos.titulo}>{t("titulo")}</h1>
         <p className={estilos.lema}>{t("lema")}</p>

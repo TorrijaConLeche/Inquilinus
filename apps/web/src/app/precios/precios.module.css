@@ -14,9 +14,8 @@
 }
 
 .marca {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--primario);
+  justify-self: start;
+  width: fit-content;
   text-decoration: none;
 }
 

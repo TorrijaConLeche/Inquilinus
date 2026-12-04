@@ -4,13 +4,13 @@
     "descripcion": "Manage your rentals and split utility bills among your tenants."
   },
   "Comun": {
-    "marca": "Inquilinus",
+    "marca": "inquilinus",
     "mostrarContrasena": "Show password",
     "ocultarContrasena": "Hide password",
     "cerrar": "Close"
   },
   "Inicio": {
-    "titulo": "Inquilinus",
+    "titulo": "inquilinus",
     "lema": "Your rentals in order, with bills split clearly.",
     "entrar": "Sign in",
     "crearCuenta": "Create account",
@@ -148,7 +148,7 @@
     "eleccionNoDisponible": "You've already chosen your active properties on this plan."
   },
   "Privado": {
-    "marca": "Inquilinus",
+    "marca": "inquilinus",
     "navegacion": "Main navigation",
     "panel": "Dashboard",
     "ajustes": "Settings",
@@ -260,7 +260,7 @@
     "terminos": {
       "titulo": "Terms of use"
     },
-    "marca": "Inquilinus",
+    "marca": "inquilinus",
     "version": "Version {version}"
   },
   "Inmuebles": {
@@ -792,6 +792,7 @@
     "revocarAviso": "The link will stop working. You can create another one whenever you like."
   },
   "Vista": {
+    "marca": "inquilinus",
     "titulo": "Your rental",
     "noDisponible": "This link is no longer available",
     "noDisponibleTexto": "If you need to see your payments, ask your landlord for a new link.",
@@ -878,7 +879,7 @@
     "inmuebles": "Properties"
   },
   "Precios": {
-    "marca": "Inquilinus",
+    "marca": "inquilinus",
     "titulo": "Pricing",
     "lema": "Start free with one property. Move to Plus or Advanced when you have more.",
     "para": {
