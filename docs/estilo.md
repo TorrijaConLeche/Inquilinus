@@ -6,7 +6,7 @@ La web aplica esta versión en la tarea 7.3c. Hasta entonces sigue con la versi�
 
 ## Nombre
 
-**Inquilinus** (del latín, "inquilino"). Marca comprobada en OEPM y EUIPO (tarea 1.1). Dominio: `inquilinus.es` (registrado en DonDominio); la dirección de la app es `https://www.inquilinus.es` y `inquilinus.es` redirige a ella. En textos y en el logo la marca se escribe «inquilinus.es». `inquilinus.com` está ocupado y la alternativa se decide en la tarea 6.9.
+**Inquilinus** (del latín, "inquilino"). Marca comprobada en OEPM y EUIPO (tarea 1.1). Dominio: `inquilinus.es` (registrado en DonDominio); la dirección de la app es `https://www.inquilinus.es` y `inquilinus.es` redirige a ella. En textos la marca se escribe «inquilinus.es»; en el logo, solo «inquilinus». `inquilinus.com` está ocupado y la alternativa se decide en la tarea 6.9.
 
 ## Tono
 
@@ -26,7 +26,7 @@ Evolución de Salvia con más carácter. El verde se vuelve más hondo y aparece
 Provisional, hasta la tarea 7.3d (un logo propio y más personal dentro de esta identidad):
 
 - **Símbolo:** un cuadrado de esquinas redondeadas (radio de 9/40 del lado) partido en tres franjas verticales de distinto ancho, como una factura repartida. De izquierda a derecha, anchos 19, 11 y 6 sobre 40, con 2 de separación, en `reparto-1`, `reparto-2` y `reparto-3`. En oscuro usa los valores oscuros de esos tokens.
-- **Nombre:** «inquilinus.es» en minúsculas, Bricolage Grotesque 800, espaciado de letra un poco negativo (−0,03 em), color `texto`.
+- **Nombre:** «inquilinus» en minúsculas y sin el dominio, Bricolage Grotesque 800, espaciado de letra un poco negativo (−0,03 em), color `texto`.
 - El símbolo va a la izquierda del nombre, con una separación de un cuarto de su alto. Tamaño mínimo del símbolo: 20 px.
 - El símbolo solo sirve también de favicon.
 - La puerta en arco de la dirección A se descartó.
