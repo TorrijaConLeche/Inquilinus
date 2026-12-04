@@ -1,35 +1,80 @@
 # Estilo visual e idiomas
 
-Estado: aprobado
+Estado: aprobado (versión 2, identidad «Patio», tarea 7.3b)
+
+La web aplica esta versión en la tarea 7.3c. Hasta entonces sigue con la versión 1 (paleta Salvia y Figtree). Lo que cambia está en «Cambios respecto a Salvia».
 
 ## Nombre
 
-**Inquilinus** (del latín, "inquilino"). Marca comprobada en OEPM y EUIPO (tarea 1.1). Dominio: `inquilinus.es` (registrado en DonDominio); la dirección de la app es `https://www.inquilinus.es` y `inquilinus.es` redirige a ella. En textos y en el logo la marca se escribe «inquilinus.es». `inquilinus.com` está ocupado y la alternativa se decide en la tarea 6.9.
+**Inquilinus** (del latín, "inquilino"). Marca comprobada en OEPM y EUIPO (tarea 1.1). Dominio: `inquilinus.es` (registrado en DonDominio); la dirección de la app es `https://www.inquilinus.es` y `inquilinus.es` redirige a ella. En textos la marca se escribe «inquilinus.es»; en el logo, solo «inquilinus». `inquilinus.com` está ocupado y la alternativa se decide en la tarea 6.9.
 
 ## Tono
 
 Amable, serio y moderno. La app habla claro y sin tecnicismos, transmite calma con el dinero y nunca culpa a nadie ("Pendiente", no "Impagado").
 
-## Paleta: Salvia
+## Identidad: Patio
+
+Evolución de Salvia con más carácter. El verde se vuelve más hondo y aparece un amarillo limón, como el de un patio con su limonero: tranquila, cercana y reconocible. Se eligió entre tres direcciones (A Patio, B Reparto, C Llave) que se compararon con la paleta en claro y oscuro, una factura repartida y un cobro. Se queda con los colores y la forma de A y toma de B la tipografía, el logo y la barra de reparto.
+
+- El verde es el color de la acción: botones, enlaces y lo que está activo.
+- El limón es un detalle, nunca texto ni fondo grande: tramos del reparto, avisos de atraso, el logo.
+- La marca es lo que hace la app: repartir. El logo y la barra de reparto comparten la misma idea y los mismos colores.
+- Superficies limpias, bordes finos y cifras bien alineadas. La personalidad la ponen el color, la tipografía y la barra de reparto, no la decoración.
+
+## Logo
+
+Provisional, hasta la tarea 7.3d (un logo propio y más personal dentro de esta identidad):
+
+- **Símbolo:** un cuadrado de esquinas redondeadas (radio de 9/40 del lado) partido en tres franjas verticales de distinto ancho, como una factura repartida. De izquierda a derecha, anchos 19, 11 y 6 sobre 40, con 2 de separación, en `reparto-1`, `reparto-2` y `reparto-3`. En oscuro usa los valores oscuros de esos tokens.
+- **Nombre:** «inquilinus» en minúsculas y sin el dominio, Bricolage Grotesque 800, espaciado de letra un poco negativo (−0,03 em), color `texto`.
+- El símbolo va a la izquierda del nombre, con una separación de un cuarto de su alto. Tamaño mínimo del símbolo: 20 px.
+- El símbolo solo sirve también de favicon.
+- La puerta en arco de la dirección A se descartó.
+
+## Paleta: Patio
 
 | Token | Claro | Oscuro | Uso |
 | --- | --- | --- | --- |
-| `primario` | `#2F7D6B` | `#5CC0A6` | Botones, enlaces, elementos activos |
-| `primario-suave` | `#E6F2EE` | `#24433B` | Fondos de etiquetas y avisos suaves |
-| `primario-texto` | `#1E5447` | `#BFEBDD` | Texto sobre `primario-suave` |
-| `acento` | `#E9B872` | `#E9B872` | Detalles puntuales, nunca texto |
-| `fondo` | `#F7F6F2` | `#141A18` | Fondo de página |
-| `superficie` | `#FFFFFF` | `#1C2421` | Tarjetas y ventanas |
-| `texto` | `#1F2A27` | `#EEF3F1` | Texto principal |
-| `texto-suave` | `#5E6B67` | `#9DAEA8` | Texto secundario |
-| `borde-fuerte` | `texto` al 28 % | `texto` al 28 % | Bordes de campos y botones secundarios |
+| `primario` | `#1F6E5C` | `#6CCBB0` | Botones, enlaces, elementos activos |
+| `primario-suave` | `#E2F0EA` | `#1F3D35` | Fondos de etiquetas, avisos de éxito |
+| `primario-texto` | `#164F42` | `#C4EEDF` | Texto sobre `primario-suave` |
+| `acento` | `#E3B83F` | `#E3B83F` | Detalles puntuales, nunca texto |
+| `fondo` | `#F3F6F3` | `#0F1714` | Fondo de página |
+| `superficie` | `#FFFFFF` | `#18221E` | Tarjetas y ventanas |
+| `texto` | `#16231F` | `#EAF2EE` | Texto principal |
+| `texto-suave` | `#56655F` | `#98ABA4` | Texto secundario |
+| `borde` | `texto` al 12 % | `texto` al 12 % | Separadores y bordes de tarjetas (decorativos) |
+| `borde-fuerte` | `texto` al 50 % | `texto` al 50 % | Bordes de campos y botones secundarios |
 | `sobre-primario` | = `superficie` | = `superficie` | Texto sobre `primario` |
 | `error` | `#B3403A` | `#F2A49C` | Textos y bordes de error |
 | `error-suave` | `#FBECEB` | `#3A2422` | Fondo de los avisos de error |
+| `entrada` | `#2E8540` | `#6FD18A` | Entradas en el timeline (spec 006, R5) |
+| `salida` | = `error` | = `error` | Salidas en el timeline (spec 006, R5) |
 
-- El texto sobre `primario` es `superficie` (blanco en claro). El contraste cumple WCAG AA.
+- Los mismos nombres de token que en la versión 1: la 7.3c cambia valores, no componentes.
+- `borde` y `borde-fuerte` se definen con `color-mix` sobre `texto`, así se adaptan solos al tema.
 - Los colores de los tipos de gasto (spec 006, R7) son una paleta aparte, distinta de `primario` y del color reservado al alquiler. Ver «Colores de gasto».
-- Estados: éxito, aviso y error con sus propios tokens, siempre acompañados de texto o icono (spec 006, R9).
+- Estados: éxito (`primario-suave` con `primario-texto`), aviso (`acento` al 30 % con `texto`) y error (`error-suave` con `error`), siempre con texto o icono, nunca solo el color (spec 006, R9).
+
+### Contraste comprobado (WCAG 2.1 AA)
+
+Texto normal al menos 4,5:1; bordes de campos y elementos gráficos al menos 3:1 (WCAG 1.4.11).
+
+| Par | Claro | Oscuro |
+| --- | --- | --- |
+| `texto` sobre `fondo` / `superficie` | 14,9 / 16,2 | 16,0 / 14,3 |
+| `texto-suave` sobre `fondo` / `superficie` | 5,6 / 6,1 | 7,5 / 6,8 |
+| `primario` (enlaces) sobre `fondo` / `superficie` | 5,6 / 6,1 | 9,4 / 8,4 |
+| `primario` sobre `primario-suave` | 5,2 | 6,1 |
+| `sobre-primario` sobre `primario` (botones) | 6,1 | 8,4 |
+| `primario-texto` sobre `primario-suave` | 8,0 | 9,4 |
+| `error` sobre `fondo` / `superficie` | 5,2 / 5,7 | 9,2 / 8,2 |
+| `error` sobre `error-suave` | 4,9 | 7,3 |
+| `texto` sobre `acento` al 30 % | 13,5 | 7,3 |
+| `entrada` sobre `fondo` / `superficie` (gráfico) | 4,2 / 4,6 | 9,7 / 8,7 |
+| `borde-fuerte` sobre `superficie` / `fondo` (gráfico) | 3,2 / 3,1 | 4,6 / 4,8 |
+
+`acento` no lleva texto encima ni se usa como texto (1,9:1 sobre blanco). La versión 1 tenía `borde-fuerte` al 28 %, por debajo de 3:1; ahora es al 50 %.
 
 ## Colores de gasto
 
@@ -47,21 +92,58 @@ Cada color tiene dos tokens: `gasto-<color>` (puntos, bordes y marcas) y `gasto-
 | `granate` | `#9B2C45` | `#F6E1E6` | `#E5606E` | `#45191E` |
 | `alquiler` | `#6B7270` | `#ECEDEC` | `#A7AFAC` | `#2A302E` |
 
+- Los valores no cambian respecto a la versión 1. Se han vuelto a comprobar con las nuevas `superficie` y `texto` y siguen cumpliendo.
 - Los colores fuertes contrastan al menos 3:1 con `superficie` (elementos gráficos, WCAG 1.4.11); `texto` sobre cada `-suave` contrasta al menos 4,5:1. Lo comprueba un test de la web.
+- Ninguno coincide con `primario` (R7). El más cercano es `turquesa`, que tira a azul frente al verde de `primario` y siempre va con su nombre.
 - El color nunca va solo: siempre acompaña al nombre del tipo de gasto (spec 006, R9).
+
+## Barra de reparto
+
+El elemento propio de la marca, tomado de la dirección B: una barra gruesa partida en tramos, uno por parte del reparto, del ancho proporcional a su importe.
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `reparto-1` | `#1F6E5C` | `#C4EEDF` | Primer tramo (y franja ancha del logo) |
+| `reparto-2` | `#E3B83F` | `#E3B83F` | Segundo tramo (y franja media del logo) |
+| `reparto-3` | `#4A9E86` | `#3E9E84` | Tercer tramo (y franja estrecha del logo) |
+| `reparto-sin-ocupar` | `#D5DCD9` | `#34413C` | Días sin nadie, que asume la propietaria |
+
+- **Dónde:** en el reparto de una factura que ve la propietaria (spec 001, R10–R14). **Nunca** en el enlace del inquilino: allí no se ve lo que pagan los demás (spec 004).
+- **Forma:** 24 px de alto, esquinas de 6 px, 3 px de separación entre tramos. Los tramos van en el mismo orden que la lista de partes y usan `reparto-1`, `reparto-2` y `reparto-3` en ciclo; con más de tres partes el color se repite, pero nunca en dos tramos vecinos.
+- **Nunca va sola:** debajo está la lista de partes, y cada fila lleva un cuadrado de 12 px con el color de su tramo, el nombre y el importe. La barra es un apoyo visual: toda la información está en texto, así que va oculta para lectores de pantalla y sus tramos claros no necesitan 3:1 con la superficie.
+- Los tramos vecinos se distinguen también por su claridad, no solo por el tono (entre 1,5:1 y 3,3:1 entre sí).
 
 ## Modo oscuro
 
-Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en los ajustes. Todos los colores se usan a través de tokens; nunca valores sueltos en los componentes.
+Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en los ajustes. Todos los colores se usan a través de tokens; nunca valores sueltos en los componentes. El oscuro no es negro puro: fondo y superficie llevan un poco del verde de la marca.
 
 ## Tipografía
 
-- **Figtree** (Google Fonts, autoalojada), pesos 400 y 600.
+- **Bricolage Grotesque** (Google Fonts, licencia OFL), autoalojada con `next/font` como hoy: se descarga al compilar y la sirve la propia app, sin peticiones a Google.
+- Fuente variable con tamaño óptico (`opsz`): en tamaños pequeños es sobria y legible, y en los grandes gana carácter sola.
+- Pesos: 400 para el texto, 600 para títulos de tarjeta, botones e importes, y 800 para los títulos de página y el nombre del logo.
+- La variable CSS pasa a llamarse `--fuente` (antes `--fuente-figtree`), para no atarla a una familia concreta.
 - Cifras tabulares (`font-variant-numeric: tabular-nums`) en importes y tablas, para que las columnas se alineen.
+- Escala: 14 px texto auxiliar, 16 px texto, 20 px títulos de tarjeta, 26–28 px importes destacados, 34–40 px títulos de página. Títulos de 800 con un espaciado de letra un poco negativo (−0,02 em).
 
 ## Forma
 
-Esquinas redondeadas (8 px en controles, 12 px en tarjetas, 16 px en ventanas), bordes finos, sin sombras marcadas ni degradados.
+- Esquinas redondeadas: 10 px en controles (`radio-control`), 16 px en tarjetas (`radio-tarjeta`) y 24 px en ventanas (`radio-ventana`).
+- Bordes finos de 1 px, sin sombras marcadas ni degradados.
+- Controles de al menos 44 px de alto.
+- La barra de reparto lleva su propia forma (ver «Barra de reparto»).
+
+## Cambios respecto a Salvia (para la 7.3c)
+
+- Nuevos valores de `primario`, `primario-suave`, `primario-texto`, `acento`, `fondo`, `superficie`, `texto` y `texto-suave` en claro y oscuro.
+- `borde-fuerte` del 28 % al 50 % de `texto`.
+- `error`, `error-suave`, `entrada`, `salida` y los colores de gasto no cambian.
+- Radios de 8, 12 y 16 px a 10, 16 y 24 px.
+- Figtree pasa a Bricolage Grotesque; `--fuente-figtree` pasa a `--fuente`.
+- Tokens nuevos: `reparto-1`, `reparto-2`, `reparto-3` y `reparto-sin-ocupar`.
+- Logo provisional (símbolo de franjas y nombre) en la cabecera, en el enlace del inquilino y como favicon.
+- Barra de reparto en el reparto de cada factura.
+- El test de colores de la web añade las comprobaciones de la tabla de contraste.
 
 ## Idiomas
 
