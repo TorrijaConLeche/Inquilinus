@@ -3,6 +3,7 @@ import type { ColorGasto, ParteReparto } from "@inquilinus/contracts";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Aviso } from "../../../../componentes/Aviso";
+import { MarcaTramo, type Tramo } from "../../../../componentes/BarraReparto";
 import { PuntoColor } from "../../../../componentes/ColorGasto";
 import formulario from "../../../../componentes/formulario.module.css";
 import { formatoEuros } from "../../../../lib/dinero";
@@ -22,6 +23,7 @@ export function FilaParte({
   parte,
   etiqueta,
   color,
+  tramo,
   detalle,
   hoy,
 }: {
@@ -30,6 +32,8 @@ export function FilaParte({
   etiqueta: string;
   /** Spec 006, R8: el color de su tipo de gasto, si la etiqueta lo nombra. */
   color?: ColorGasto | null;
+  /** Su tramo en la barra de reparto de encima, si la hay (docs/estilo.md). */
+  tramo?: Tramo;
   detalle?: string;
   hoy: string;
 }) {
@@ -47,6 +51,7 @@ export function FilaParte({
         <div className={estilos.concepto}>
           <span className={estilos.etiquetaParte}>
             {color !== undefined && <PuntoColor color={color} />}
+            {tramo !== undefined && <MarcaTramo tramo={tramo} />}
             {etiqueta}
           </span>
           <span className={estilos.marcas}>

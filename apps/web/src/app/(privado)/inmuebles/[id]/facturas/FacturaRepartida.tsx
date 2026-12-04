@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Aviso } from "../../../../../componentes/Aviso";
+import { BarraReparto, ConTramo, tramosReparto } from "../../../../../componentes/BarraReparto";
 import { NombreGasto } from "../../../../../componentes/ColorGasto";
 import formulario from "../../../../../componentes/formulario.module.css";
 import { pedirApi } from "../../../../../lib/api-cliente";
@@ -48,6 +49,7 @@ export function FacturaRepartida({
   const ruta = `/inmuebles/${inmuebleId}/facturas/${factura.id}`;
   const reparto = factura.reparto!;
   const hayPagos = reparto.partes.some((p) => p.pagadoEn);
+  const tramos = tramosReparto(reparto.partes.map((p) => p.importe));
   const nombre = (id: string) => inquilinos.find((q) => q.id === id)?.nombre ?? "—";
 
   const accion = async (cual: "recalcular" | "deshacer", confirmar: boolean) => {
@@ -97,13 +99,15 @@ export function FacturaRepartida({
         </Aviso>
       )}
 
+      <BarraReparto partes={reparto.partes.map((p) => p.importe)} sinOcupar={reparto.sinOcupar.importe} />
       <ul className={cobros.cobros}>
-        {reparto.partes.map((p) => (
+        {reparto.partes.map((p, i) => (
           <FilaParte
             key={p.id}
             inmuebleId={inmuebleId}
             parte={p}
             etiqueta={nombre(p.inquilinoId)}
+            tramo={tramos[i] ?? null}
             detalle={t("dias", { n: p.dias })}
             hoy={hoy}
           />
@@ -111,7 +115,9 @@ export function FacturaRepartida({
       </ul>
       {reparto.sinOcupar.importe > 0 && (
         <span className={propias.suave}>
-          {t("sinOcupar", { importe: formatoEuros(reparto.sinOcupar.importe, idioma), n: reparto.sinOcupar.dias })}
+          <ConTramo tramo="sinOcupar">
+            {t("sinOcupar", { importe: formatoEuros(reparto.sinOcupar.importe, idioma), n: reparto.sinOcupar.dias })}
+          </ConTramo>
         </span>
       )}
 

@@ -9,6 +9,7 @@ import { NombreGasto, PuntoColor } from "../../../componentes/ColorGasto";
 import formulario from "../../../componentes/formulario.module.css";
 import { Timeline, type SeleccionTimeline } from "../../../componentes/timeline/Timeline";
 import { Ventana } from "../../../componentes/Ventana";
+import { Marca } from "../../../componentes/Marca";
 import { formatoEuros } from "../../../lib/dinero";
 import { formatoFecha, formatoMes } from "../../../lib/fechas";
 import { guardarPreferencia } from "../../../lib/preferencias";
@@ -118,7 +119,7 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
   return (
     <main className={estilos.pagina}>
       <div className={estilos.barra}>
-        <span className={estilos.marca}>Inquilinus</span>
+        <Marca texto={t("marca")} />
         <div className={estilos.idiomas} role="group" aria-label={t("idioma")}>
           {IDIOMAS.map((i) => (
             <button key={i} type="button" aria-pressed={idioma === i} onClick={() => cambiarIdioma(i)}>

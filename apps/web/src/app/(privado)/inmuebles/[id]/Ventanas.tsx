@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Aviso } from "../../../../componentes/Aviso";
+import { BarraReparto, ConTramo, tramosReparto } from "../../../../componentes/BarraReparto";
 import { NombreGasto } from "../../../../componentes/ColorGasto";
 import formulario from "../../../../componentes/formulario.module.css";
 import { Ventana } from "../../../../componentes/Ventana";
@@ -416,12 +417,15 @@ export function VentanaFactura({
           <div className={propias.bloque}>
             <h3 className={propias.subtitulo}>{t("reparto")}</h3>
             {error && <Aviso tipo="error">{te(error)}</Aviso>}
+            <BarraReparto partes={resultado.datos.partes.map((p) => p.importe)} sinOcupar={resultado.datos.sinOcupar.importe} />
             <ul className={cobros.cobros}>
-              {resultado.datos.partes.map((p) => (
+              {resultado.datos.partes.map((p, i, partes) => (
                 <li key={p.id} className={cobros.cobro}>
                   <div className={cobros.lineaCobro}>
                     <div className={cobros.concepto}>
-                      <strong>{nombreInquilino(p.inquilinoId)}</strong>
+                      <ConTramo tramo={tramosReparto(partes.map((q) => q.importe))[i] ?? null}>
+                        <strong>{nombreInquilino(p.inquilinoId)}</strong>
+                      </ConTramo>
                       <span>
                         {euros(p.importe)} · {t("dias", { n: p.dias })}
                       </span>
@@ -444,7 +448,9 @@ export function VentanaFactura({
             </ul>
             {resultado.datos.sinOcupar.importe > 0 && (
               <span className={propias.suave}>
-                {t("sinOcupar", { importe: euros(resultado.datos.sinOcupar.importe), n: resultado.datos.sinOcupar.dias })}
+                <ConTramo tramo="sinOcupar">
+                  {t("sinOcupar", { importe: euros(resultado.datos.sinOcupar.importe), n: resultado.datos.sinOcupar.dias })}
+                </ConTramo>
               </span>
             )}
           </div>

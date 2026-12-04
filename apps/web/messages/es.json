@@ -4,13 +4,13 @@
     "descripcion": "Gestiona tus alquileres y reparte las facturas de suministros entre tus inquilinos."
   },
   "Comun": {
-    "marca": "Inquilinus",
+    "marca": "inquilinus.es",
     "mostrarContrasena": "Mostrar contraseña",
     "ocultarContrasena": "Ocultar contraseña",
     "cerrar": "Cerrar"
   },
   "Inicio": {
-    "titulo": "Inquilinus",
+    "titulo": "inquilinus.es",
     "lema": "Tus alquileres en orden, con las facturas repartidas de forma clara.",
     "entrar": "Entrar",
     "crearCuenta": "Crear cuenta",
@@ -148,7 +148,7 @@
     "eleccionNoDisponible": "Ya elegiste tus inmuebles activos con este plan."
   },
   "Privado": {
-    "marca": "Inquilinus",
+    "marca": "inquilinus.es",
     "navegacion": "Navegación principal",
     "panel": "Panel",
     "ajustes": "Ajustes",
@@ -260,7 +260,7 @@
     "terminos": {
       "titulo": "Términos de uso"
     },
-    "marca": "Inquilinus",
+    "marca": "inquilinus.es",
     "version": "Versión {version}"
   },
   "Inmuebles": {
@@ -792,6 +792,7 @@
     "revocarAviso": "El enlace dejará de funcionar. Podrás generar otro cuando quieras."
   },
   "Vista": {
+    "marca": "inquilinus.es",
     "titulo": "Tu alquiler",
     "noDisponible": "Este enlace ya no está disponible",
     "noDisponibleTexto": "Si necesitas ver tus pagos, pide un enlace nuevo a quien te alquila.",
@@ -878,7 +879,7 @@
     "inmuebles": "Inmuebles"
   },
   "Precios": {
-    "marca": "Inquilinus",
+    "marca": "inquilinus.es",
     "titulo": "Precios",
     "lema": "Empieza gratis con un inmueble. Pasa a Plus o a Advanced cuando tengas más.",
     "para": {

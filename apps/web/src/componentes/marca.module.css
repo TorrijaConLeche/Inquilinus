@@ -1,0 +1,44 @@
+/* Logo provisional (docs/estilo.md, «Logo»). Todo se mide en em: crece con font-size. */
+
+.marca {
+  --lado: 1.2em;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lado) / 4);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.grande {
+  font-size: 2.25rem;
+}
+
+/* Lado 40: franjas de 19, 11 y 6 con 2 de separación y esquinas de 9. */
+.simbolo {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: calc(var(--lado) * 2 / 40);
+  width: var(--lado);
+  height: var(--lado);
+  border-radius: calc(var(--lado) * 9 / 40);
+  overflow: hidden;
+}
+
+.simbolo > span:nth-child(1) {
+  flex: 19;
+  background: var(--reparto-1);
+}
+
+.simbolo > span:nth-child(2) {
+  flex: 11;
+  background: var(--reparto-2);
+}
+
+.simbolo > span:nth-child(3) {
+  flex: 6;
+  background: var(--reparto-3);
+}

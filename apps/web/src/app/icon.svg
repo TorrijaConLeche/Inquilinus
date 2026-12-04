@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Símbolo del logo provisional (docs/estilo.md, «Logo»). Un favicon no ve los
+       tokens de la página: copia los valores de reparto-1, reparto-2 y reparto-3. -->
+  <style>
+    .r1 { fill: #1f6e5c; }
+    .r2 { fill: #e3b83f; }
+    .r3 { fill: #4a9e86; }
+    @media (prefers-color-scheme: dark) {
+      .r1 { fill: #c4eedf; }
+      .r3 { fill: #3e9e84; }
+    }
+  </style>
+  <clipPath id="borde">
+    <rect width="40" height="40" rx="9" />
+  </clipPath>
+  <g clip-path="url(#borde)">
+    <rect class="r1" width="19" height="40" />
+    <rect class="r2" x="21" width="11" height="40" />
+    <rect class="r3" x="34" width="6" height="40" />
+  </g>
+</svg>

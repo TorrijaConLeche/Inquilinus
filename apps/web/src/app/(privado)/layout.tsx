@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import { Marca } from "../../componentes/Marca";
 import { usuarioActual } from "../../servidor/api";
 import { BotonCerrarSesion } from "./BotonCerrarSesion";
 import estilos from "./privado.module.css";
@@ -14,7 +15,7 @@ export default async function LayoutPrivado({ children }: { children: ReactNode 
     <>
       <header className={estilos.cabecera}>
         <Link href="/panel" className={estilos.marca}>
-          {t("marca")}
+          <Marca texto={t("marca")} />
         </Link>
         <nav className={estilos.navegacion} aria-label={t("navegacion")}>
           <Link href="/panel">{t("panel")}</Link>
