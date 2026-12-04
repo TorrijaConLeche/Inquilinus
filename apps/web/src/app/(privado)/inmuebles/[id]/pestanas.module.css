@@ -1,4 +1,7 @@
-/* Spec 007, R15: fila de pestañas; en pantallas estrechas se desliza en horizontal. */
+/*
+ * Spec 007, R15 y R15b; docs/estilo.md, «Pestañas». La activa lleva debajo las tres franjas
+ * del logo. En pantallas estrechas la fila se desliza en horizontal.
+ */
 
 .pestanas {
   margin-top: -8px;
@@ -20,28 +23,88 @@
 }
 
 .pestanas a {
+  position: relative;
   display: flex;
   align-items: center;
-  min-height: 44px;
+  gap: 8px;
+  min-height: 48px;
   padding: 0 12px;
-  border-bottom: 3px solid transparent;
   color: var(--texto-suave);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.pestanas a:hover {
-  color: var(--texto);
-}
-
+.pestanas a:hover,
 .pestanas a[aria-current="page"] {
   color: var(--texto);
-  border-bottom-color: var(--primario);
 }
 
 .pestanas a:focus-visible {
   outline: 2px solid var(--primario);
   outline-offset: -2px;
   border-radius: var(--radio-control);
+}
+
+/* Las tres franjas del logo (19, 11 y 6), que crecen al llegar a la pestaña. */
+.franjas {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 4px;
+  display: flex;
+  gap: 2px;
+  transform-origin: left;
+  animation: crecer 0.25s ease-out;
+}
+
+.franjas span {
+  border-radius: 2px;
+}
+
+.franjas span:nth-child(1) {
+  flex: 19;
+  background: var(--reparto-1);
+}
+
+.franjas span:nth-child(2) {
+  flex: 11;
+  background: var(--reparto-2);
+}
+
+.franjas span:nth-child(3) {
+  flex: 6;
+  background: var(--reparto-3);
+}
+
+@keyframes crecer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .franjas {
+    animation: none;
+  }
+}
+
+/* R15b: cuántas cosas pendientes hay; el número es texto oscuro sobre ámbar. */
+.aviso {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }

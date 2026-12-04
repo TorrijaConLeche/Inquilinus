@@ -950,6 +950,8 @@
     "facturas": "Bills",
     "inquilinos": "Tenants and rooms",
     "gastos": "Expenses",
-    "ajustes": "Settings"
+    "ajustes": "Settings",
+    "avisoFacturas": "{n, plural, one {(# bill to review)} other {(# bills to review)}}",
+    "avisoCobros": "{n, plural, one {(# overdue payment)} other {(# overdue payments)}}"
   }
 }

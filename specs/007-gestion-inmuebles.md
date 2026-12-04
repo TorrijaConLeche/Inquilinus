@@ -105,4 +105,4 @@ Dar de alta y mantener inmuebles, habitaciones, tipos de gasto, inquilinos y sus
 - [ ] Avisos de plazos de conservación (R14), con la tarea 6.6b
 - [x] Detalle en pestañas (R15) y Facturas por vistas y plegables (R16, R16b), con la tarea 7.3c; tests C22–C24
 - [x] Ficha del inquilino con casillas de estado (R16c), con la tarea 7.3c; test C25
-- [ ] Pestañas con las franjas del logo (R15) y avisos de lo pendiente (R15b), con la tarea 7.3c; test C26
+- [x] Pestañas con las franjas del logo (R15) y avisos de lo pendiente (R15b), con la tarea 7.3c; test C26
