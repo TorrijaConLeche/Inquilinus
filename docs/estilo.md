@@ -1,6 +1,8 @@
 # Estilo visual e idiomas
 
-Estado: aprobado
+Estado: aprobado (versión 2, identidad «Patio», tarea 7.3b)
+
+La web aplica esta versión en la tarea 7.3c. Hasta entonces sigue con la versión 1 (paleta Salvia y Figtree). Lo que cambia está en «Cambios respecto a Salvia».
 
 ## Nombre
 
@@ -10,26 +12,64 @@ Estado: aprobado
 
 Amable, serio y moderno. La app habla claro y sin tecnicismos, transmite calma con el dinero y nunca culpa a nadie ("Pendiente", no "Impagado").
 
-## Paleta: Salvia
+## Identidad: Patio
+
+Evolución de Salvia con más carácter. El verde se vuelve más hondo y aparece un amarillo limón, como el de un patio con su limonero: tranquila, cercana y reconocible. Se eligió entre tres direcciones (A Patio, B Reparto, C Llave) que se compararon con la paleta en claro y oscuro, una factura repartida y un cobro.
+
+- El verde es el color de la acción: botones, enlaces y lo que está activo.
+- El limón es un detalle, nunca texto ni fondo grande: marcas del reparto, avisos de atraso, el logo.
+- Superficies limpias, bordes finos y cifras bien alineadas. La personalidad la ponen el color y la tipografía, no la decoración.
+
+## Logo
+
+Pendiente (tarea 7.3d): un logo propio y más personal, dentro de esta identidad. La propuesta de la dirección A (puerta en arco con una i) se descartó.
+
+Mientras tanto la marca se escribe como texto: «inquilinus.es» en Instrument Sans 600 y color `primario`.
+
+## Paleta: Patio
 
 | Token | Claro | Oscuro | Uso |
 | --- | --- | --- | --- |
-| `primario` | `#2F7D6B` | `#5CC0A6` | Botones, enlaces, elementos activos |
-| `primario-suave` | `#E6F2EE` | `#24433B` | Fondos de etiquetas y avisos suaves |
-| `primario-texto` | `#1E5447` | `#BFEBDD` | Texto sobre `primario-suave` |
-| `acento` | `#E9B872` | `#E9B872` | Detalles puntuales, nunca texto |
-| `fondo` | `#F7F6F2` | `#141A18` | Fondo de página |
-| `superficie` | `#FFFFFF` | `#1C2421` | Tarjetas y ventanas |
-| `texto` | `#1F2A27` | `#EEF3F1` | Texto principal |
-| `texto-suave` | `#5E6B67` | `#9DAEA8` | Texto secundario |
-| `borde-fuerte` | `texto` al 28 % | `texto` al 28 % | Bordes de campos y botones secundarios |
+| `primario` | `#1F6E5C` | `#6CCBB0` | Botones, enlaces, elementos activos |
+| `primario-suave` | `#E2F0EA` | `#1F3D35` | Fondos de etiquetas, avisos de éxito |
+| `primario-texto` | `#164F42` | `#C4EEDF` | Texto sobre `primario-suave` |
+| `acento` | `#E3B83F` | `#E3B83F` | Detalles puntuales, nunca texto |
+| `fondo` | `#F3F6F3` | `#0F1714` | Fondo de página |
+| `superficie` | `#FFFFFF` | `#18221E` | Tarjetas y ventanas |
+| `texto` | `#16231F` | `#EAF2EE` | Texto principal |
+| `texto-suave` | `#56655F` | `#98ABA4` | Texto secundario |
+| `borde` | `texto` al 12 % | `texto` al 12 % | Separadores y bordes de tarjetas (decorativos) |
+| `borde-fuerte` | `texto` al 50 % | `texto` al 50 % | Bordes de campos y botones secundarios |
 | `sobre-primario` | = `superficie` | = `superficie` | Texto sobre `primario` |
 | `error` | `#B3403A` | `#F2A49C` | Textos y bordes de error |
 | `error-suave` | `#FBECEB` | `#3A2422` | Fondo de los avisos de error |
+| `entrada` | `#2E8540` | `#6FD18A` | Entradas en el timeline (spec 006, R5) |
+| `salida` | = `error` | = `error` | Salidas en el timeline (spec 006, R5) |
 
-- El texto sobre `primario` es `superficie` (blanco en claro). El contraste cumple WCAG AA.
+- Los mismos nombres de token que en la versión 1: la 7.3c cambia valores, no componentes.
+- `borde` y `borde-fuerte` se definen con `color-mix` sobre `texto`, así se adaptan solos al tema.
 - Los colores de los tipos de gasto (spec 006, R7) son una paleta aparte, distinta de `primario` y del color reservado al alquiler. Ver «Colores de gasto».
-- Estados: éxito, aviso y error con sus propios tokens, siempre acompañados de texto o icono (spec 006, R9).
+- Estados: éxito (`primario-suave` con `primario-texto`), aviso (`acento` al 30 % con `texto`) y error (`error-suave` con `error`), siempre con texto o icono, nunca solo el color (spec 006, R9).
+
+### Contraste comprobado (WCAG 2.1 AA)
+
+Texto normal al menos 4,5:1; bordes de campos y elementos gráficos al menos 3:1 (WCAG 1.4.11).
+
+| Par | Claro | Oscuro |
+| --- | --- | --- |
+| `texto` sobre `fondo` / `superficie` | 14,9 / 16,2 | 16,0 / 14,3 |
+| `texto-suave` sobre `fondo` / `superficie` | 5,6 / 6,1 | 7,5 / 6,8 |
+| `primario` (enlaces) sobre `fondo` / `superficie` | 5,6 / 6,1 | 9,4 / 8,4 |
+| `primario` sobre `primario-suave` | 5,2 | 6,1 |
+| `sobre-primario` sobre `primario` (botones) | 6,1 | 8,4 |
+| `primario-texto` sobre `primario-suave` | 8,0 | 9,4 |
+| `error` sobre `fondo` / `superficie` | 5,2 / 5,7 | 9,2 / 8,2 |
+| `error` sobre `error-suave` | 4,9 | 7,3 |
+| `texto` sobre `acento` al 30 % | 13,5 | 7,3 |
+| `entrada` sobre `fondo` / `superficie` (gráfico) | 4,2 / 4,6 | 9,7 / 8,7 |
+| `borde-fuerte` sobre `superficie` / `fondo` (gráfico) | 3,2 / 3,1 | 4,6 / 4,8 |
+
+`acento` no lleva texto encima ni se usa como texto (1,9:1 sobre blanco). La versión 1 tenía `borde-fuerte` al 28 %, por debajo de 3:1; ahora es al 50 %.
 
 ## Colores de gasto
 
@@ -47,21 +87,38 @@ Cada color tiene dos tokens: `gasto-<color>` (puntos, bordes y marcas) y `gasto-
 | `granate` | `#9B2C45` | `#F6E1E6` | `#E5606E` | `#45191E` |
 | `alquiler` | `#6B7270` | `#ECEDEC` | `#A7AFAC` | `#2A302E` |
 
+- Los valores no cambian respecto a la versión 1. Se han vuelto a comprobar con las nuevas `superficie` y `texto` y siguen cumpliendo.
 - Los colores fuertes contrastan al menos 3:1 con `superficie` (elementos gráficos, WCAG 1.4.11); `texto` sobre cada `-suave` contrasta al menos 4,5:1. Lo comprueba un test de la web.
+- Ninguno coincide con `primario` (R7). El más cercano es `turquesa`, que tira a azul frente al verde de `primario` y siempre va con su nombre.
 - El color nunca va solo: siempre acompaña al nombre del tipo de gasto (spec 006, R9).
 
 ## Modo oscuro
 
-Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en los ajustes. Todos los colores se usan a través de tokens; nunca valores sueltos en los componentes.
+Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en los ajustes. Todos los colores se usan a través de tokens; nunca valores sueltos en los componentes. El oscuro no es negro puro: fondo y superficie llevan un poco del verde de la marca.
 
 ## Tipografía
 
-- **Figtree** (Google Fonts, autoalojada), pesos 400 y 600.
-- Cifras tabulares (`font-variant-numeric: tabular-nums`) en importes y tablas, para que las columnas se alineen.
+- **Instrument Sans** (Google Fonts, licencia OFL), autoalojada con `next/font` como hoy: se descarga al compilar y la sirve la propia app, sin peticiones a Google.
+- Fuente variable con los ejes de peso (`wght`) y anchura (`wdth`). En la interfaz se usan los pesos 400 (texto) y 600 (títulos, botones, importes destacados), con anchura normal. La anchura estrecha queda reservada para el logo (7.3d).
+- La variable CSS pasa a llamarse `--fuente` (antes `--fuente-figtree`), para no atarla a una familia concreta.
+- Cifras tabulares (`font-variant-numeric: tabular-nums`) en importes y tablas, para que las columnas se alineen. La 7.3c comprueba que se aplican con Instrument Sans.
+- Escala: 14 px texto auxiliar, 16 px texto, 20 px títulos de tarjeta, 26–28 px importes destacados, 34–40 px títulos de página. Títulos grandes con un espaciado de letra un poco negativo (−0,5 px).
 
 ## Forma
 
-Esquinas redondeadas (8 px en controles, 12 px en tarjetas, 16 px en ventanas), bordes finos, sin sombras marcadas ni degradados.
+- Esquinas redondeadas: 10 px en controles (`radio-control`), 16 px en tarjetas (`radio-tarjeta`) y 24 px en ventanas (`radio-ventana`).
+- Bordes finos de 1 px, sin sombras marcadas ni degradados.
+- Controles de al menos 44 px de alto.
+- La barra del reparto (quién paga qué parte de una factura) es fina y con esquinas redondeadas, con una separación pequeña entre tramos.
+
+## Cambios respecto a Salvia (para la 7.3c)
+
+- Nuevos valores de `primario`, `primario-suave`, `primario-texto`, `acento`, `fondo`, `superficie`, `texto` y `texto-suave` en claro y oscuro.
+- `borde-fuerte` del 28 % al 50 % de `texto`.
+- `error`, `error-suave`, `entrada`, `salida` y los colores de gasto no cambian.
+- Radios de 8, 12 y 16 px a 10, 16 y 24 px.
+- Figtree pasa a Instrument Sans; `--fuente-figtree` pasa a `--fuente`.
+- El test de colores de la web añade las comprobaciones de la tabla de contraste.
 
 ## Idiomas
 
