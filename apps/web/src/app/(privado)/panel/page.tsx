@@ -167,7 +167,7 @@ export default async function PanelPrincipal() {
                                 </span>
                                 <span className={propias.enlaces}>
                                   <Link
-                                    href={`/inmuebles/${inmueble.inmuebleId}/facturas#factura-${p.facturaId}`}
+                                    href={`/inmuebles/${inmueble.inmuebleId}/facturas?vista=todas#factura-${p.facturaId}`}
                                     className={formulario.enlace}
                                   >
                                     {t("verCalculo")}

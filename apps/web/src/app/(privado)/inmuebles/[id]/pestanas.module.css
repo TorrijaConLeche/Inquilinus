@@ -1,0 +1,47 @@
+/* Spec 007, R15: fila de pestañas; en pantallas estrechas se desliza en horizontal. */
+
+.pestanas {
+  margin-top: -8px;
+  border-bottom: 1px solid var(--borde);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pestanas::-webkit-scrollbar {
+  display: none;
+}
+
+.pestanas ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pestanas a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-bottom: 3px solid transparent;
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pestanas a:hover {
+  color: var(--texto);
+}
+
+.pestanas a[aria-current="page"] {
+  color: var(--texto);
+  border-bottom-color: var(--primario);
+}
+
+.pestanas a:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: -2px;
+  border-radius: var(--radio-control);
+}

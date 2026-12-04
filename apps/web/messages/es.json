@@ -470,8 +470,6 @@
     "borrarInmueble": "Borrar inmueble",
     "borrarInmuebleDefinitivo": "Borrar para siempre",
     "escribeNombre": "Para confirmar, escribe «{nombre}»",
-    "verCobros": "Cobros",
-    "verFacturas": "Facturas",
     "color": "Color",
     "colorUsado": "lo usa {nombres}"
   },
@@ -529,7 +527,10 @@
     "recalcularEditado": "Cambiaste este cobro a mano. ¿Recalcularlo y perder ese cambio?",
     "sinEstancia": "Este inquilino ya no vivió aquí ese mes, así que no le corresponde este cobro. ¿Quitarlo?",
     "gastoDe": "{tipo} ({inicio} – {fin})",
-    "repartidaEn": "Repartida en {mes}"
+    "repartidaEn": "Repartida en {mes}",
+    "atrasadosResumen": "{n, plural, one {# sin cobrar} other {# sin cobrar}}, {total}",
+    "resumenFalta": "Faltan {importe}",
+    "resumenPagado": "Pagado"
   },
   "Facturas": {
     "titulo": "Facturas",
@@ -587,7 +588,14 @@
     "deshacerSinPagos": "¿Deshacer la confirmación? Se borrará su reparto y la factura volverá a «Por revisar».",
     "deshacerConPagos": "¿Deshacer la confirmación? Se borrará su reparto, también las partes que ya están cobradas (esos cobros se pierden), y la factura volverá a «Por revisar».",
     "enLiquidacion": "En «{nombre}»",
-    "sinIaPorLimite": "{n, plural, one {# factura se queda} other {# facturas se quedan}} para rellenar a mano: has agotado las lecturas con IA de tu plan este mes."
+    "sinIaPorLimite": "{n, plural, one {# factura se queda} other {# facturas se quedan}} para rellenar a mano: has agotado las lecturas con IA de tu plan este mes.",
+    "vistas": "Vistas de facturas",
+    "vistaRevisar": "Por revisar ({n})",
+    "vistaLiquidaciones": "Liquidaciones",
+    "vistaTodas": "Todas las facturas",
+    "partesPagadas": "{pagadas} de {total} pagadas",
+    "cerrarSubida": "Cerrar",
+    "nadaConfirmado": "Aún no hay facturas repartidas."
   },
   "Liquidaciones": {
     "estados": {
@@ -621,7 +629,10 @@
     "anadirFacturas": "Añadir facturas",
     "renombrar": "Cambiar nombre",
     "borrar": "Borrar",
-    "borrarAviso": "Sus facturas quedarán sueltas y se cobrarán por separado. No se pierde ningún pago."
+    "borrarAviso": "Sus facturas quedarán sueltas y se cobrarán por separado. No se pierde ningún pago.",
+    "hanPagado": "{pagados} de {total} han pagado",
+    "facturasDe": "Facturas",
+    "quitarDeLiquidacion": "Quitar de la liquidación"
   },
   "Timeline": {
     "titulo": "Línea de tiempo",
@@ -767,7 +778,8 @@
       "enlace_revocado": "Enlace de {inquilino} revocado",
       "descarga_habilitada": "Descarga de facturas habilitada en el enlace de {inquilino}",
       "descarga_deshabilitada": "Descarga de facturas deshabilitada en el enlace de {inquilino}"
-    }
+    },
+    "volverResumen": "Volver al resumen"
   },
   "Enlace": {
     "titulo": "Enlace para el inquilino",
@@ -916,5 +928,14 @@
     },
     "terminos": "Términos de uso",
     "privacidad": "Política de privacidad"
+  },
+  "Pestanas": {
+    "navegacion": "Secciones del inmueble",
+    "resumen": "Resumen",
+    "cobros": "Cobros",
+    "facturas": "Facturas",
+    "inquilinos": "Inquilinos y habitaciones",
+    "gastos": "Gastos",
+    "ajustes": "Ajustes"
   }
 }

@@ -48,11 +48,67 @@
   border: 0;
 }
 
-.facturasLiquidacion {
-  display: grid;
+/* Spec 007, R16b: título de una factura plegada (tipo y periodo). */
+.tituloFactura {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.tituloFactura > span + span {
+  font-weight: 400;
+}
+
+/* Spec 007, R16: «Subir facturas» y las vistas. */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vistas {
+  display: inline-flex;
+  flex-wrap: wrap;
   gap: 4px;
+  padding: 4px;
+  border-radius: var(--radio-control);
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
+}
+
+.vistas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: calc(var(--radio-control) - 2px);
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vistas a:hover {
+  color: var(--texto);
+}
+
+.vistas a[aria-current="page"] {
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: 0 0 0 1px var(--borde);
+}
+
+.vistas a:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.listaPlegable {
+  display: grid;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9375rem;
 }

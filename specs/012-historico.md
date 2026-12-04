@@ -10,7 +10,7 @@ Cada inmueble tiene un **histórico** con todo lo que ha pasado: cobros, pagos, 
 
 **Qué se registra**
 
-- **R1** — Cada inmueble tiene su histórico. Se abre desde el detalle del inmueble (pantalla 2) y sustituye a la lista de movimientos bajo el timeline (spec 006, R13).
+- **R1** — Cada inmueble tiene su histórico. Se abre desde la pestaña Resumen del detalle del inmueble (pantalla 2, spec 007, R15) y sustituye a la lista de movimientos bajo el timeline (spec 006, R13).
 - **R1b** — Bajo el timeline se ven las últimas actividades y un enlace «Ver todo el histórico» a su pantalla, con los filtros, el resumen y la agrupación por mes.
 - **R2** — El histórico incluye estos tipos de actividad, cada uno con su fecha y su detalle:
 

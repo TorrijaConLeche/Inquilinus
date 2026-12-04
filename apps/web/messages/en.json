@@ -470,8 +470,6 @@
     "borrarInmueble": "Delete property",
     "borrarInmuebleDefinitivo": "Delete forever",
     "escribeNombre": "To confirm, type “{nombre}”",
-    "verCobros": "Payments",
-    "verFacturas": "Bills",
     "color": "Colour",
     "colorUsado": "used by {nombres}"
   },
@@ -529,7 +527,10 @@
     "recalcularEditado": "You changed this payment by hand. Recalculate it and lose that change?",
     "sinEstancia": "This tenant didn't live here that month, so this payment doesn't apply. Remove it?",
     "gastoDe": "{tipo} ({inicio} – {fin})",
-    "repartidaEn": "Split in {mes}"
+    "repartidaEn": "Split in {mes}",
+    "atrasadosResumen": "{n, plural, one {# unpaid} other {# unpaid}}, {total}",
+    "resumenFalta": "{importe} to go",
+    "resumenPagado": "Paid"
   },
   "Facturas": {
     "titulo": "Bills",
@@ -587,7 +588,14 @@
     "deshacerSinPagos": "Undo the confirmation? Its split will be deleted and the bill will go back to “To review”.",
     "deshacerConPagos": "Undo the confirmation? Its split will be deleted, including shares already collected (those payments are lost), and the bill will go back to “To review”.",
     "enLiquidacion": "In “{nombre}”",
-    "sinIaPorLimite": "{n, plural, one {# bill is} other {# bills are}} left for you to fill in by hand: you've used up your plan's AI readings for this month."
+    "sinIaPorLimite": "{n, plural, one {# bill is} other {# bills are}} left for you to fill in by hand: you've used up your plan's AI readings for this month.",
+    "vistas": "Bill views",
+    "vistaRevisar": "To review ({n})",
+    "vistaLiquidaciones": "Settlements",
+    "vistaTodas": "All bills",
+    "partesPagadas": "{pagadas} of {total} paid",
+    "cerrarSubida": "Close",
+    "nadaConfirmado": "No split bills yet."
   },
   "Liquidaciones": {
     "estados": {
@@ -621,7 +629,10 @@
     "anadirFacturas": "Add bills",
     "renombrar": "Rename",
     "borrar": "Delete",
-    "borrarAviso": "Its bills will become standalone and be collected separately. No payment is lost."
+    "borrarAviso": "Its bills will become standalone and be collected separately. No payment is lost.",
+    "hanPagado": "{pagados} of {total} have paid",
+    "facturasDe": "Bills",
+    "quitarDeLiquidacion": "Remove from settlement"
   },
   "Timeline": {
     "titulo": "Timeline",
@@ -767,7 +778,8 @@
       "enlace_revocado": "{inquilino}'s link revoked",
       "descarga_habilitada": "Bill downloads enabled on {inquilino}'s link",
       "descarga_deshabilitada": "Bill downloads disabled on {inquilino}'s link"
-    }
+    },
+    "volverResumen": "Back to overview"
   },
   "Enlace": {
     "titulo": "Link for the tenant",
@@ -916,5 +928,14 @@
     },
     "terminos": "Terms of use",
     "privacidad": "Privacy policy"
+  },
+  "Pestanas": {
+    "navegacion": "Property sections",
+    "resumen": "Overview",
+    "cobros": "Payments",
+    "facturas": "Bills",
+    "inquilinos": "Tenants and rooms",
+    "gastos": "Expenses",
+    "ajustes": "Settings"
   }
 }

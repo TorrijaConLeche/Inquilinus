@@ -143,3 +143,17 @@
   border: 0;
   border-top: 1px solid var(--borde);
 }
+
+/* Spec 007, R15: título de una pantalla dentro de una pestaña del inmueble, con su enlace al lado. */
+.cabeceraPestana {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.tituloPestana {
+  margin: 0;
+  font-size: 1.25rem;
+}

@@ -155,10 +155,10 @@ Primero una versión mínima para uso propio; solo cuando funcione en el día a 
 ## Pantallas del MVP
 
 1. Panel principal: total pendiente y cobrado del mes, pendientes por inmueble e inquilino, avisos y una tarjeta por inmueble (spec 009).
-2. Detalle del inmueble: timeline horizontal con alquiler, gastos e inquilinos, ventanas de detalle al pulsar y lista de movimientos (spec 006).
+2. Detalle del inmueble, en pestañas (spec 007, R15): Resumen con el timeline horizontal de alquiler, gastos e inquilinos, ventanas de detalle al pulsar y últimas actividades (spec 006 y 012); Cobros; Facturas; Inquilinos y habitaciones; Gastos; Ajustes.
 3. Ficha del inquilino: datos, documentos, fianza, cobros y enlace.
 4. Subir factura → revisar lo leído por la IA → ver el reparto y confirmar.
-5. Cobros del inmueble: por mes, quién ha pagado alquiler y gastos, con marcado en un toque y "Todo pagado" (spec 009).
+5. Cobros del inmueble (pestaña del detalle): por mes, quién ha pagado alquiler y gastos, con marcado en un toque y "Todo pagado" (spec 009).
 6. Vista pública del inquilino (el enlace).
 
 ## Metodología

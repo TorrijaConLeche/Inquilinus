@@ -2,7 +2,7 @@ import { hoyEnMadrid } from "@inquilinus/api";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import formulario from "../../../../../componentes/formulario.module.css";
+import { vistaFacturas, VISTAS_FACTURAS } from "../../../../../lib/detalle-inmueble";
 import { facturasDe, usuarioActual } from "../../../../../servidor/api";
 import privado from "../../../privado.module.css";
 import propias from "../detalle.module.css";
@@ -10,7 +10,8 @@ import { ConfirmarTodas } from "./ConfirmarTodas";
 import { FacturaRepartida } from "./FacturaRepartida";
 import { FilaFactura } from "./FilaFactura";
 import { NuevaLiquidacion, PropuestaLiquidacion, TarjetaLiquidacion } from "./Liquidaciones";
-import { SubirFacturas } from "./SubirFacturas";
+import estilos from "./facturas.module.css";
+import { SubidaFacturas } from "./SubidaFacturas";
 
 export async function generateMetadata() {
   const t = await getTranslations("Facturas");
@@ -19,8 +20,17 @@ export async function generateMetadata() {
 
 const POR_REVISAR = ["subida", "propuesta", "error_extraccion"];
 
-/** Facturas del inmueble (spec 003): subir PDF, revisar y confirmar, y las ya confirmadas. */
-export default async function FacturasInmueble({ params }: { params: Promise<{ id: string }> }) {
+/**
+ * Pestaña Facturas del inmueble (spec 003; spec 007, R16 y R16b): «Subir facturas» arriba y
+ * tres vistas, Por revisar, Liquidaciones y Todas las facturas, con filas plegables.
+ */
+export default async function FacturasInmueble({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ vista?: string }>;
+}) {
   const t = await getTranslations("Facturas");
   const tl = await getTranslations("Liquidaciones");
   const usuario = await usuarioActual();
@@ -48,51 +58,54 @@ export default async function FacturasInmueble({ params }: { params: Promise<{ i
     .filter((p) => p.facturaIds.length >= 2)
     .sort((a, b) => subidaDe(b.lote).localeCompare(subidaDe(a.lote)));
   const nombreLiquidacion = (id: string | null) => liquidaciones.find((l) => l.id === id)?.nombre ?? null;
+  const vista = vistaFacturas((await searchParams).vista, porRevisar.length);
+  const nombresVista = { revisar: t("vistaRevisar", { n: porRevisar.length }), liquidaciones: tl("titulo"), todas: t("vistaTodas") };
 
   return (
     <>
-      <p>
-        <Link href={`/inmuebles/${inmueble.id}`} className={formulario.enlace}>
-          ← {inmueble.nombre}
-        </Link>
-      </p>
-      <h1 className={privado.titulo}>{t("titulo")}</h1>
+      <div className={estilos.cabecera}>
+        <nav className={estilos.vistas} aria-label={t("vistas")}>
+          {VISTAS_FACTURAS.map((v) => (
+            <Link key={v} href={`/inmuebles/${inmueble.id}/facturas?vista=${v}`} aria-current={v === vista ? "page" : undefined}>
+              {nombresVista[v]}
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <SubidaFacturas inmuebleId={inmueble.id} abierta={facturas.length === 0} />
 
-      <section className={privado.seccion} aria-labelledby="titulo-subir">
-        <h2 id="titulo-subir">{t("subirTitulo")}</h2>
-        <p className={propias.suave}>{t("subirExplicacion")}</p>
-        <SubirFacturas inmuebleId={inmueble.id} />
-      </section>
+      {vista === "revisar" && (
+        <section className={privado.seccion} aria-labelledby="titulo-revisar">
+          <h2 id="titulo-revisar">{t("porRevisar")}</h2>
+          {porRevisar.length === 0 ? (
+            <p className={propias.suave}>{t("nadaPorRevisar")}</p>
+          ) : (
+            <>
+              <p className={propias.suave}>{t("revisarExplicacion")}</p>
+              {porRevisar.length > 1 && <ConfirmarTodas inmuebleId={inmueble.id} />}
+              <ul className={propias.lista}>
+                {porRevisar.map((f) => (
+                  <FilaFactura key={f.id} inmuebleId={inmueble.id} factura={f} tiposGasto={tiposGasto} />
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
 
-      <section className={privado.seccion} aria-labelledby="titulo-revisar">
-        <h2 id="titulo-revisar">{t("porRevisar")}</h2>
-        {porRevisar.length === 0 ? (
-          <p className={propias.suave}>{t("nadaPorRevisar")}</p>
-        ) : (
-          <>
-            <p className={propias.suave}>{t("revisarExplicacion")}</p>
-            {porRevisar.length > 1 && <ConfirmarTodas inmuebleId={inmueble.id} />}
-            <ul className={propias.lista}>
-              {porRevisar.map((f) => (
-                <FilaFactura key={f.id} inmuebleId={inmueble.id} factura={f} tiposGasto={tiposGasto} />
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
-
-      {(liquidaciones.length > 0 || sueltas.length > 0) && (
+      {vista === "liquidaciones" && (
         <section className={privado.seccion} aria-labelledby="titulo-liquidaciones">
           <h2 id="titulo-liquidaciones">{tl("titulo")}</h2>
           <p className={propias.suave}>{tl("explicacion")}</p>
           <PropuestaLiquidacion inmuebleId={inmueble.id} propuestas={propuestas} sueltas={sueltas} tiposGasto={tiposGasto} />
           {liquidaciones.length > 0 && (
-            <ul className={propias.lista}>
+            <ul className={estilos.listaPlegable}>
               {[...liquidaciones].reverse().map((l) => (
                 <TarjetaLiquidacion
                   key={l.id}
                   inmuebleId={inmueble.id}
                   liquidacion={l}
+                  facturas={confirmadas.filter((f) => f.liquidacionId === l.id && f.reparto)}
                   sueltas={sueltas}
                   tiposGasto={tiposGasto}
                   inquilinos={inquilinos}
@@ -105,26 +118,32 @@ export default async function FacturasInmueble({ params }: { params: Promise<{ i
         </section>
       )}
 
-      {confirmadas.length > 0 && (
+      {vista === "todas" && (
         <section className={privado.seccion} aria-labelledby="titulo-confirmadas">
           <h2 id="titulo-confirmadas">{t("confirmadasTitulo")}</h2>
-          <p className={propias.suave}>{t("confirmadasExplicacion")}</p>
-          <ul className={propias.lista}>
-            {confirmadas.map((f) =>
-              f.reparto ? (
-                <FacturaRepartida
-                  key={f.id}
-                  inmuebleId={inmueble.id}
-                  factura={f}
-                  tipo={nombreTipo(f.tipoGastoId)}
-                  color={tiposGasto.find((tg) => tg.id === f.tipoGastoId)?.color ?? null}
-                  inquilinos={inquilinos}
-                  liquidacion={nombreLiquidacion(f.liquidacionId)}
-                  hoy={hoy}
-                />
-              ) : null,
-            )}
-          </ul>
+          {confirmadas.length === 0 ? (
+            <p className={propias.suave}>{t("nadaConfirmado")}</p>
+          ) : (
+            <>
+              <p className={propias.suave}>{t("confirmadasExplicacion")}</p>
+              <ul className={estilos.listaPlegable}>
+                {confirmadas.map((f) =>
+                  f.reparto ? (
+                    <FacturaRepartida
+                      key={f.id}
+                      inmuebleId={inmueble.id}
+                      factura={f}
+                      tipo={nombreTipo(f.tipoGastoId)}
+                      color={tiposGasto.find((tg) => tg.id === f.tipoGastoId)?.color ?? null}
+                      inquilinos={inquilinos}
+                      liquidacion={nombreLiquidacion(f.liquidacionId)}
+                      hoy={hoy}
+                    />
+                  ) : null,
+                )}
+              </ul>
+            </>
+          )}
         </section>
       )}
     </>

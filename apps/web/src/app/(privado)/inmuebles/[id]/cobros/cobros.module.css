@@ -17,8 +17,47 @@
   text-transform: uppercase;
 }
 
-.atrasados {
-  border-color: var(--acento);
+/* Spec 009, R6 y R11: los totales del mes, arriba, en una fila. */
+.resumenMes {
+  display: grid;
+  gap: 8px;
+}
+
+.totales {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.totales > div {
+  padding: 12px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+.totales dt {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.totales dd {
+  margin: 2px 0 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spec 009, R8: la fila plegable de cada inquilino y su formulario de otra fecha. */
+.grupo {
+  display: grid;
+  gap: 8px;
+}
+
+.totalInquilino {
+  color: var(--texto);
+  font-weight: 600;
 }
 
 .cobros {

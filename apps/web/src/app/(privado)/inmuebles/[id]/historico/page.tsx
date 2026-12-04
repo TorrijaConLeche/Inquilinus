@@ -45,12 +45,13 @@ export default async function HistoricoInmueble({
 
   return (
     <>
-      <p>
+      {/* Spec 007, R15: forma parte de la pestaña Resumen, bajo el nombre del inmueble. */}
+      <div className={privado.cabeceraPestana}>
+        <h2 className={privado.tituloPestana}>{t("titulo")}</h2>
         <Link href={`/inmuebles/${id}`} className={formulario.enlace}>
-          ← {detalle.inmueble.nombre}
+          {t("volverResumen")}
         </Link>
-      </p>
-      <h1 className={privado.titulo}>{t("titulo")}</h1>
+      </div>
       <PantallaHistorico
         inmuebleId={id}
         datos={datos}

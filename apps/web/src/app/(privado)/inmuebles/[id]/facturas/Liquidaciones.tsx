@@ -1,5 +1,5 @@
 "use client";
-import type { EdicionLiquidacion, Inquilino, Liquidacion, TipoGasto } from "@inquilinus/contracts";
+import type { EdicionLiquidacion, Factura, Inquilino, Liquidacion, TipoGasto } from "@inquilinus/contracts";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -7,6 +7,7 @@ import { Aviso } from "../../../../../componentes/Aviso";
 import { Campo } from "../../../../../componentes/Campo";
 import { PuntoColor } from "../../../../../componentes/ColorGasto";
 import formulario from "../../../../../componentes/formulario.module.css";
+import { Plegable } from "../../../../../componentes/Plegable";
 import { pedirApi } from "../../../../../lib/api-cliente";
 import { formatoEuros } from "../../../../../lib/dinero";
 import type { ClaveError } from "../../../../../lib/errores";
@@ -14,6 +15,7 @@ import { formatoFecha } from "../../../../../lib/fechas";
 import cobros from "../cobros/cobros.module.css";
 import propias from "../detalle.module.css";
 import { LineaLiquidacion } from "../LineaLiquidacion";
+import { FacturaRepartida } from "./FacturaRepartida";
 import estilos from "./facturas.module.css";
 
 /** Una factura del inmueble como se elige o se lista en una liquidación. */
@@ -298,6 +300,7 @@ export function NuevaLiquidacion({
 export function TarjetaLiquidacion({
   inmuebleId,
   liquidacion,
+  facturas,
   sueltas,
   tiposGasto,
   inquilinos,
@@ -305,6 +308,8 @@ export function TarjetaLiquidacion({
 }: {
   inmuebleId: string;
   liquidacion: Liquidacion;
+  /** Spec 007, R16b: sus facturas repartidas, cada una plegable dentro de la liquidación. */
+  facturas: Factura[];
   sueltas: FacturaElegible[];
   tiposGasto: TipoGasto[];
   inquilinos: Inquilino[];
@@ -314,7 +319,6 @@ export function TarjetaLiquidacion({
   const te = useTranslations("Errores");
   const idioma = useLocale();
   const router = useRouter();
-  const etiqueta = useEtiquetaFactura(tiposGasto);
   const ruta = `/inmuebles/${inmuebleId}/liquidaciones/${liquidacion.id}`;
   const [modo, setModo] = useState<"nada" | "renombrar" | "anadir" | "borrar">("nada");
   const [nombre, setNombre] = useState(liquidacion.nombre);
@@ -325,6 +329,10 @@ export function TarjetaLiquidacion({
   const nombreInquilino = (id: string) => inquilinos.find((q) => q.id === id)?.nombre ?? "—";
   const posicion = (id: string) => inquilinos.findIndex((q) => q.id === id);
   const deCadaInquilino = [...liquidacion.inquilinos].sort((a, b) => posicion(a.inquilinoId) - posicion(b.inquilinoId));
+  // Spec 007, R16b: pagada, o cuántos inquilinos han pagado de cuántos.
+  const hanPagado = liquidacion.inquilinos.filter((q) => q.estado === "pagada").length;
+  const pagadaEntera = liquidacion.inquilinos.length > 0 && hanPagado === liquidacion.inquilinos.length;
+  const tipoDe = (id: string | null) => tiposGasto.find((tg) => tg.id === id);
 
   const editar = async (edicion: EdicionLiquidacion) => {
     setEnviando(true);
@@ -358,149 +366,164 @@ export function TarjetaLiquidacion({
   };
 
   return (
-    <li className={propias.elemento} id={`liquidacion-${liquidacion.id}`}>
-      <div className={propias.fila}>
-        <strong>{liquidacion.nombre}</strong>
-        <span className={estilos.importe}>{formatoEuros(liquidacion.total, idioma)}</span>
-      </div>
-
-      <ul className={estilos.facturasLiquidacion}>
-        {liquidacion.facturas.map((f) => (
-          <li key={f.facturaId} className={propias.fila}>
-            <span>
-              <PuntoColor color={tiposGasto.find((tg) => tg.id === f.tipoGastoId)?.color ?? null} />{" "}
-              {etiqueta({ id: f.facturaId, ...f })} ·{" "}
-              <span className={estilos.importe}>{formatoEuros(f.importeTotal, idioma)}</span>
+    <li>
+      <Plegable
+        id={`liquidacion-${liquidacion.id}`}
+        titulo={liquidacion.nombre}
+        resumen={
+          <>
+            <span className={pagadaEntera ? cobros.pagado : cobros.pendiente}>
+              {pagadaEntera ? t("estados.pagada") : t("hanPagado", { pagados: hanPagado, total: liquidacion.inquilinos.length })}
             </span>
-            {/* R6b: no se puede quedar sin facturas; para eso se borra. */}
-            {liquidacion.facturas.length > 1 && (
-              <button
-                type="button"
-                className={formulario.botonEnlace}
-                disabled={enviando}
-                onClick={() => void editar({ quitar: [f.facturaId] })}
-              >
-                {t("quitar")}
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-      {liquidacion.sinOcupar > 0 && (
-        <span className={propias.suave}>
-          {t("sinOcupar", {
-            importe: formatoEuros(liquidacion.sinOcupar, idioma),
-          })}
-        </span>
-      )}
+            <span className={estilos.importe}>{formatoEuros(liquidacion.total, idioma)}</span>
+          </>
+        }
+      >
+        {liquidacion.sinOcupar > 0 && (
+          <span className={propias.suave}>
+            {t("sinOcupar", {
+              importe: formatoEuros(liquidacion.sinOcupar, idioma),
+            })}
+          </span>
+        )}
 
-      {deCadaInquilino.length > 0 && (
-        <ul className={cobros.cobros}>
-          {deCadaInquilino.map((q) => (
-            <LineaLiquidacion
-              key={q.inquilinoId}
+        {deCadaInquilino.length > 0 && (
+          <ul className={cobros.cobros}>
+            {deCadaInquilino.map((q) => (
+              <LineaLiquidacion
+                key={q.inquilinoId}
+                inmuebleId={inmuebleId}
+                liquidacion={liquidacion}
+                inquilino={q}
+                etiqueta={nombreInquilino(q.inquilinoId)}
+                tiposGasto={tiposGasto}
+                hoy={hoy}
+              />
+            ))}
+          </ul>
+        )}
+
+        <h3 className={propias.subtitulo}>{t("facturasDe")}</h3>
+        <ul className={estilos.listaPlegable}>
+          {facturas.map((f) => (
+            <FacturaRepartida
+              key={f.id}
               inmuebleId={inmuebleId}
-              liquidacion={liquidacion}
-              inquilino={q}
-              etiqueta={nombreInquilino(q.inquilinoId)}
-              tiposGasto={tiposGasto}
+              factura={f}
+              tipo={tipoDe(f.tipoGastoId)?.nombre ?? "—"}
+              color={tipoDe(f.tipoGastoId)?.color ?? null}
+              inquilinos={inquilinos}
+              liquidacion={null}
+              accionExtra={
+                // R6b: no se puede quedar sin facturas; para eso se borra.
+                liquidacion.facturas.length > 1 ? (
+                  <button
+                    type="button"
+                    className={formulario.botonEnlace}
+                    disabled={enviando}
+                    onClick={() => void editar({ quitar: [f.id] })}
+                  >
+                    {t("quitarDeLiquidacion")}
+                  </button>
+                ) : undefined
+              }
               hoy={hoy}
             />
           ))}
         </ul>
-      )}
 
-      {error && <Aviso tipo="error">{te(error)}</Aviso>}
+        {error && <Aviso tipo="error">{te(error)}</Aviso>}
 
-      {porConfirmar ? (
-        <div className={propias.confirmacion}>
-          <span>{t("cambiarConPagos")}</span>
-          <div className={propias.botones}>
-            <button type="button" className={formulario.botonSecundario} onClick={() => setPorConfirmar(null)}>
-              {t("cancelar")}
-            </button>
+        {porConfirmar ? (
+          <div className={propias.confirmacion}>
+            <span>{t("cambiarConPagos")}</span>
+            <div className={propias.botones}>
+              <button type="button" className={formulario.botonSecundario} onClick={() => setPorConfirmar(null)}>
+                {t("cancelar")}
+              </button>
+              <button
+                type="button"
+                className={formulario.boton}
+                disabled={enviando}
+                onClick={() => void editar({ ...porConfirmar, confirmar: true })}
+              >
+                {t("seguir")}
+              </button>
+            </div>
+          </div>
+        ) : modo === "renombrar" ? (
+          <form className={propias.enLinea} onSubmit={renombrar} noValidate>
+            <Campo etiqueta={t("nombre")} value={nombre} maxLength={200} onChange={(e) => setNombre(e.target.value)} />
+            <div className={propias.botones}>
+              <button type="button" className={formulario.botonSecundario} onClick={() => setModo("nada")}>
+                {t("cancelar")}
+              </button>
+              <button type="submit" className={formulario.boton} disabled={enviando}>
+                {t("guardar")}
+              </button>
+            </div>
+          </form>
+        ) : modo === "anadir" ? (
+          <ElegirFacturas
+            sueltas={sueltas}
+            inicial={[]}
+            tiposGasto={tiposGasto}
+            conNombre={false}
+            textoBoton={t("anadir")}
+            enviando={enviando}
+            onEnviar={(ids) => void editar({ anadir: ids })}
+            onCancelar={() => setModo("nada")}
+          />
+        ) : modo === "borrar" ? (
+          <div className={propias.confirmacion}>
+            <span>{t("borrarAviso")}</span>
+            <div className={propias.botones}>
+              <button type="button" className={formulario.botonSecundario} onClick={() => setModo("nada")}>
+                {t("cancelar")}
+              </button>
+              <button type="button" className={formulario.botonPeligro} disabled={enviando} onClick={() => void borrar()}>
+                {t("borrar")}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className={propias.acciones}>
             <button
               type="button"
-              className={formulario.boton}
-              disabled={enviando}
-              onClick={() => void editar({ ...porConfirmar, confirmar: true })}
+              className={formulario.botonEnlace}
+              onClick={() => {
+                setNombre(liquidacion.nombre);
+                setError(null);
+                setModo("renombrar");
+              }}
             >
-              {t("seguir")}
+              {t("renombrar")}
             </button>
-          </div>
-        </div>
-      ) : modo === "renombrar" ? (
-        <form className={propias.enLinea} onSubmit={renombrar} noValidate>
-          <Campo etiqueta={t("nombre")} value={nombre} maxLength={200} onChange={(e) => setNombre(e.target.value)} />
-          <div className={propias.botones}>
-            <button type="button" className={formulario.botonSecundario} onClick={() => setModo("nada")}>
-              {t("cancelar")}
-            </button>
-            <button type="submit" className={formulario.boton} disabled={enviando}>
-              {t("guardar")}
-            </button>
-          </div>
-        </form>
-      ) : modo === "anadir" ? (
-        <ElegirFacturas
-          sueltas={sueltas}
-          inicial={[]}
-          tiposGasto={tiposGasto}
-          conNombre={false}
-          textoBoton={t("anadir")}
-          enviando={enviando}
-          onEnviar={(ids) => void editar({ anadir: ids })}
-          onCancelar={() => setModo("nada")}
-        />
-      ) : modo === "borrar" ? (
-        <div className={propias.confirmacion}>
-          <span>{t("borrarAviso")}</span>
-          <div className={propias.botones}>
-            <button type="button" className={formulario.botonSecundario} onClick={() => setModo("nada")}>
-              {t("cancelar")}
-            </button>
-            <button type="button" className={formulario.botonPeligro} disabled={enviando} onClick={() => void borrar()}>
-              {t("borrar")}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className={propias.acciones}>
-          <button
-            type="button"
-            className={formulario.botonEnlace}
-            onClick={() => {
-              setNombre(liquidacion.nombre);
-              setError(null);
-              setModo("renombrar");
-            }}
-          >
-            {t("renombrar")}
-          </button>
-          {sueltas.length > 0 && (
+            {sueltas.length > 0 && (
+              <button
+                type="button"
+                className={formulario.botonEnlace}
+                onClick={() => {
+                  setError(null);
+                  setModo("anadir");
+                }}
+              >
+                {t("anadirFacturas")}
+              </button>
+            )}
             <button
               type="button"
               className={formulario.botonEnlace}
               onClick={() => {
                 setError(null);
-                setModo("anadir");
+                setModo("borrar");
               }}
             >
-              {t("anadirFacturas")}
+              {t("borrar")}
             </button>
-          )}
-          <button
-            type="button"
-            className={formulario.botonEnlace}
-            onClick={() => {
-              setError(null);
-              setModo("borrar");
-            }}
-          >
-            {t("borrar")}
-          </button>
-        </div>
-      )}
+          </div>
+        )}
+      </Plegable>
     </li>
   );
 }
