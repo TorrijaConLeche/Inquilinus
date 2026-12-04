@@ -14,17 +14,22 @@ Amable, serio y moderno. La app habla claro y sin tecnicismos, transmite calma c
 
 ## Identidad: Patio
 
-Evolución de Salvia con más carácter. El verde se vuelve más hondo y aparece un amarillo limón, como el de un patio con su limonero: tranquila, cercana y reconocible. Se eligió entre tres direcciones (A Patio, B Reparto, C Llave) que se compararon con la paleta en claro y oscuro, una factura repartida y un cobro.
+Evolución de Salvia con más carácter. El verde se vuelve más hondo y aparece un amarillo limón, como el de un patio con su limonero: tranquila, cercana y reconocible. Se eligió entre tres direcciones (A Patio, B Reparto, C Llave) que se compararon con la paleta en claro y oscuro, una factura repartida y un cobro. Se queda con los colores y la forma de A y toma de B la tipografía, el logo y la barra de reparto.
 
 - El verde es el color de la acción: botones, enlaces y lo que está activo.
-- El limón es un detalle, nunca texto ni fondo grande: marcas del reparto, avisos de atraso, el logo.
-- Superficies limpias, bordes finos y cifras bien alineadas. La personalidad la ponen el color y la tipografía, no la decoración.
+- El limón es un detalle, nunca texto ni fondo grande: tramos del reparto, avisos de atraso, el logo.
+- La marca es lo que hace la app: repartir. El logo y la barra de reparto comparten la misma idea y los mismos colores.
+- Superficies limpias, bordes finos y cifras bien alineadas. La personalidad la ponen el color, la tipografía y la barra de reparto, no la decoración.
 
 ## Logo
 
-Pendiente (tarea 7.3d): un logo propio y más personal, dentro de esta identidad. La propuesta de la dirección A (puerta en arco con una i) se descartó.
+Provisional, hasta la tarea 7.3d (un logo propio y más personal dentro de esta identidad):
 
-Mientras tanto la marca se escribe como texto: «inquilinus.es» en Instrument Sans 600 y color `primario`.
+- **Símbolo:** un cuadrado de esquinas redondeadas (radio de 9/40 del lado) partido en tres franjas verticales de distinto ancho, como una factura repartida. De izquierda a derecha, anchos 19, 11 y 6 sobre 40, con 2 de separación, en `reparto-1`, `reparto-2` y `reparto-3`. En oscuro usa los valores oscuros de esos tokens.
+- **Nombre:** «inquilinus.es» en minúsculas, Bricolage Grotesque 800, espaciado de letra un poco negativo (−0,03 em), color `texto`.
+- El símbolo va a la izquierda del nombre, con una separación de un cuarto de su alto. Tamaño mínimo del símbolo: 20 px.
+- El símbolo solo sirve también de favicon.
+- La puerta en arco de la dirección A se descartó.
 
 ## Paleta: Patio
 
@@ -92,24 +97,41 @@ Cada color tiene dos tokens: `gasto-<color>` (puntos, bordes y marcas) y `gasto-
 - Ninguno coincide con `primario` (R7). El más cercano es `turquesa`, que tira a azul frente al verde de `primario` y siempre va con su nombre.
 - El color nunca va solo: siempre acompaña al nombre del tipo de gasto (spec 006, R9).
 
+## Barra de reparto
+
+El elemento propio de la marca, tomado de la dirección B: una barra gruesa partida en tramos, uno por parte del reparto, del ancho proporcional a su importe.
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `reparto-1` | `#1F6E5C` | `#C4EEDF` | Primer tramo (y franja ancha del logo) |
+| `reparto-2` | `#E3B83F` | `#E3B83F` | Segundo tramo (y franja media del logo) |
+| `reparto-3` | `#4A9E86` | `#3E9E84` | Tercer tramo (y franja estrecha del logo) |
+| `reparto-sin-ocupar` | `#D5DCD9` | `#34413C` | Días sin nadie, que asume la propietaria |
+
+- **Dónde:** en el reparto de una factura que ve la propietaria (spec 001, R10–R14). **Nunca** en el enlace del inquilino: allí no se ve lo que pagan los demás (spec 004).
+- **Forma:** 24 px de alto, esquinas de 6 px, 3 px de separación entre tramos. Los tramos van en el mismo orden que la lista de partes y usan `reparto-1`, `reparto-2` y `reparto-3` en ciclo; con más de tres partes el color se repite, pero nunca en dos tramos vecinos.
+- **Nunca va sola:** debajo está la lista de partes, y cada fila lleva un cuadrado de 12 px con el color de su tramo, el nombre y el importe. La barra es un apoyo visual: toda la información está en texto, así que va oculta para lectores de pantalla y sus tramos claros no necesitan 3:1 con la superficie.
+- Los tramos vecinos se distinguen también por su claridad, no solo por el tono (entre 1,5:1 y 3,3:1 entre sí).
+
 ## Modo oscuro
 
 Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en los ajustes. Todos los colores se usan a través de tokens; nunca valores sueltos en los componentes. El oscuro no es negro puro: fondo y superficie llevan un poco del verde de la marca.
 
 ## Tipografía
 
-- **Instrument Sans** (Google Fonts, licencia OFL), autoalojada con `next/font` como hoy: se descarga al compilar y la sirve la propia app, sin peticiones a Google.
-- Fuente variable con los ejes de peso (`wght`) y anchura (`wdth`). En la interfaz se usan los pesos 400 (texto) y 600 (títulos, botones, importes destacados), con anchura normal. La anchura estrecha queda reservada para el logo (7.3d).
+- **Bricolage Grotesque** (Google Fonts, licencia OFL), autoalojada con `next/font` como hoy: se descarga al compilar y la sirve la propia app, sin peticiones a Google.
+- Fuente variable con tamaño óptico (`opsz`): en tamaños pequeños es sobria y legible, y en los grandes gana carácter sola.
+- Pesos: 400 para el texto, 600 para títulos de tarjeta, botones e importes, y 800 para los títulos de página y el nombre del logo.
 - La variable CSS pasa a llamarse `--fuente` (antes `--fuente-figtree`), para no atarla a una familia concreta.
-- Cifras tabulares (`font-variant-numeric: tabular-nums`) en importes y tablas, para que las columnas se alineen. La 7.3c comprueba que se aplican con Instrument Sans.
-- Escala: 14 px texto auxiliar, 16 px texto, 20 px títulos de tarjeta, 26–28 px importes destacados, 34–40 px títulos de página. Títulos grandes con un espaciado de letra un poco negativo (−0,5 px).
+- Cifras tabulares (`font-variant-numeric: tabular-nums`) en importes y tablas, para que las columnas se alineen.
+- Escala: 14 px texto auxiliar, 16 px texto, 20 px títulos de tarjeta, 26–28 px importes destacados, 34–40 px títulos de página. Títulos de 800 con un espaciado de letra un poco negativo (−0,02 em).
 
 ## Forma
 
 - Esquinas redondeadas: 10 px en controles (`radio-control`), 16 px en tarjetas (`radio-tarjeta`) y 24 px en ventanas (`radio-ventana`).
 - Bordes finos de 1 px, sin sombras marcadas ni degradados.
 - Controles de al menos 44 px de alto.
-- La barra del reparto (quién paga qué parte de una factura) es fina y con esquinas redondeadas, con una separación pequeña entre tramos.
+- La barra de reparto lleva su propia forma (ver «Barra de reparto»).
 
 ## Cambios respecto a Salvia (para la 7.3c)
 
@@ -117,7 +139,10 @@ Desde el MVP. Sigue por defecto el ajuste del dispositivo y se puede fijar en lo
 - `borde-fuerte` del 28 % al 50 % de `texto`.
 - `error`, `error-suave`, `entrada`, `salida` y los colores de gasto no cambian.
 - Radios de 8, 12 y 16 px a 10, 16 y 24 px.
-- Figtree pasa a Instrument Sans; `--fuente-figtree` pasa a `--fuente`.
+- Figtree pasa a Bricolage Grotesque; `--fuente-figtree` pasa a `--fuente`.
+- Tokens nuevos: `reparto-1`, `reparto-2`, `reparto-3` y `reparto-sin-ocupar`.
+- Logo provisional (símbolo de franjas y nombre) en la cabecera, en el enlace del inquilino y como favicon.
+- Barra de reparto en el reparto de cada factura.
 - El test de colores de la web añade las comprobaciones de la tabla de contraste.
 
 ## Idiomas
