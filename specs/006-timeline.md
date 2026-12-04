@@ -6,7 +6,7 @@ Estado: aprobada · Paquetes: `apps/web` (componente compartido), `packages/doma
 
 Un timeline horizontal donde se ve de un vistazo, sobre un eje de días, el alquiler, cada tipo de gasto y la estancia de cada inquilino. Es la pieza central de la transparencia: explica por qué cada uno paga lo que paga. El mismo componente se usa en dos vistas:
 
-- **Propietaria:** detalle del inmueble (pantalla 2).
+- **Propietaria:** pestaña Resumen del detalle del inmueble (pantalla 2, spec 007, R15).
 - **Inquilino:** su enlace (spec 004), con su fila resaltada.
 
 ## Reglas
