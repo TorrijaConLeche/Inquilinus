@@ -52,7 +52,7 @@ Con Vercel Pro (unos 18-19 € al mes) como único coste fijo relevante, se cubr
 | **Bedrock (coste)** | Pago por uso | Lo que marque Cost Explorer en Marketplace (Anthropic) | Alerta de AWS Budgets, por ejemplo de 5 € al mes |
 | **Vercel** | Hobby: topes fijos de uso (por ejemplo, 1 millón de invocaciones y 4 h de CPU activa al mes); al pasarlos, se para hasta el mes siguiente | Pestaña Usage; avisos de Vercel por email | Pasar a Pro. Obligatorio antes del primer cobro (uso comercial) |
 | **Neon** | Gratis: 1 GB de datos y 100 h de cómputo al mes por proyecto. Al pasarlos se para la base de datos o fallan las escrituras | Consola de Neon: almacenamiento y horas de cómputo | Pasar al plan de pago por uso antes de llegar al 80 % |
-| **Amazon SES** | En modo de pruebas (*sandbox*) solo envía a direcciones verificadas, hasta 200 al día | Account dashboard de SES; tasa de rebotes (por encima del 5 %, AWS avisa) y de quejas (0,1 %) | Pedir acceso de producción **antes de la beta**; si suben los rebotes, revisar qué emails fallan |
+| **Amazon SES** | Acceso de producción en eu-north-1 desde el 23-11-2026 (tarea 6.9): 50.000 correos al día y 14 por segundo | Account dashboard de SES; tasa de rebotes (por encima del 5 %, AWS avisa) y de quejas (0,1 %) | Si suben los rebotes, revisar qué emails fallan; si se acerca a la cuota diaria, pedir más en Service Quotas |
 | **S3** | Sin límite práctico | Tamaño de los buckets en la factura de AWS | Nada hasta muchos miles de PDF |
 | **ImprovMX** | Gratis: 500 correos reenviados al día y no permite responder como soporte@ | Panel de ImprovMX | Plan Light (50 $/año) o un buzón propio (Zoho, DonDominio) |
 | **Cortesías** | `PLAN_CORTESIA` en Vercel | Fechas de fin; la app avisa a cada propietaria 14 días antes | Renovar la fecha o avisar de que pasa a un plan de pago o a Starter |
@@ -76,7 +76,7 @@ Con Vercel Pro (unos 18-19 € al mes) como único coste fijo relevante, se cubr
 
 ## Antes de abrir la beta a otras propietarias (7.4)
 
-- [ ] **SES con acceso de producción**: en modo de pruebas, los emails de verificación a direcciones no verificadas no llegan y no podrían crear la cuenta.
+- [x] **SES con acceso de producción** (concedido el 23-11-2026, tarea 6.9; comprobado el 04-12-2026 en eu-north-1, la región de `APP_AWS_REGION`): en modo de pruebas, los emails de verificación a direcciones no verificadas no llegarían y no podrían crear la cuenta.
 - [ ] Alerta de **AWS Budgets**.
 - [ ] Sus emails en `REGISTRO_INVITADOS` y en `PLAN_CORTESIA` (Production).
 - [ ] Pedir más cuota de Bedrock si se espera que varias suban muchas facturas a la vez.
