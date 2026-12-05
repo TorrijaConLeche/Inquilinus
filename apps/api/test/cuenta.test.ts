@@ -154,6 +154,25 @@ describe("registro con email (spec 008)", () => {
     expect(usuario?.terminosAceptadosEn).toBeInstanceOf(Date);
   });
 
+  it("editar el perfil no cambia la versión de los términos ni guarda una foto (R4 y R15)", async () => {
+    const email = emailNuevo();
+    await registrarse(email);
+    await verificar(email);
+    const cookie = cookieDe(await entrar(email));
+    const editar = (cuerpo: Record<string, unknown>) => pedir("/update-user", cuerpo, { cookie });
+
+    const version = await editar({ terminosVersion: "otra-version" });
+    expect(version.status).toBe(400);
+    expect(await version.json()).toMatchObject({ code: "CAMPO_NO_EDITABLE" });
+    expect((await editar({ image: "https://ejemplo.test/foto.jpg" })).status).toBe(400);
+
+    expect((await editar({ name: "Ana" })).status).toBe(200);
+    const usuario = await usuarioPorEmail(email);
+    expect(usuario?.nombre).toBe("Ana");
+    expect(usuario?.terminosVersion).toBe(VERSION_TERMINOS);
+    expect(usuario?.imagen).toBeNull();
+  });
+
   it("el nombre es opcional y nunca se guarda una foto (R15)", async () => {
     const email = emailNuevo();
     await registrarse(email, { image: "https://ejemplo.test/foto.jpg" });

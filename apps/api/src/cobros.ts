@@ -187,6 +187,7 @@ export async function crearCobro(bd: ConexionBd, inmuebleId: string, nuevo: Nuev
   }
 
   const importes = cobroManual(calculado, { renta: nuevo.renta, recargoVacios: nuevo.recargoVacios });
+  // Dos peticiones a la vez (doble clic): el índice único (inquilino, mes) para la segunda.
   const [fila] = await bd
     .insert(t.cobroAlquiler)
     .values({
@@ -199,9 +200,11 @@ export async function crearCobro(bd: ConexionBd, inmuebleId: string, nuevo: Nuev
       origen: "manual",
       editado: importes.editado,
     })
+    .onConflictDoNothing()
     .returning();
-  await registrar(bd, actividadCobro(inmuebleId, "cobro_generado", fila!, { origen: "manual" }));
-  return aCobro(fila!);
+  if (!fila) throw new ErrorPeticion("COBRO_EXISTENTE");
+  await registrar(bd, actividadCobro(inmuebleId, "cobro_generado", fila, { origen: "manual" }));
+  return aCobro(fila);
 }
 
 /**

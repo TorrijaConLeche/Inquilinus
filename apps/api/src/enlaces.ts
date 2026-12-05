@@ -56,11 +56,14 @@ async function inquilinoDe(bd: ConexionBd, inmuebleId: string, inquilinoId: stri
 async function crear(bd: ConexionBd, inquilinoId: string, permiteDescarga: boolean) {
   // R1: 256 bits aleatorios; se guarda solo el hash.
   const token = randomBytes(32).toString("base64url");
+  // Dos peticiones a la vez (doble clic): el índice único del enlace vigente para la segunda.
   const [fila] = await bd
     .insert(t.enlaceInquilino)
     .values({ inquilinoId, tokenHash: hashToken(token), permiteDescarga })
+    .onConflictDoNothing()
     .returning();
-  return { token, fila: fila! };
+  if (!fila) throw new ErrorPeticion("ENLACE_EXISTENTE");
+  return { token, fila };
 }
 
 /** R1 y R2: genera el enlace del inquilino si no tiene uno vigente. Null si no es de este inmueble. */

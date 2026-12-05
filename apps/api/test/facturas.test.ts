@@ -241,6 +241,17 @@ describe("Spec 003 · Lectura con IA (simulada)", () => {
     const registro = await pedir(e.base, { cuerpo: { subidas }, cookie: e.cookie });
     expect(await registro.json()).toEqual({ error: "DEMASIADAS_FACTURAS" });
   });
+
+  it("la misma subida dos veces en un lote se rechaza entero", async () => {
+    const e = await escenario();
+    const subidaId = crypto.randomUUID();
+    const registro = await pedir(e.base, {
+      cuerpo: { subidas: [{ subidaId, nombre: "a.pdf" }, { subidaId, nombre: "b.pdf" }] },
+      cookie: e.cookie,
+    });
+    expect(registro.status).toBe(400);
+    expect(await registro.json()).toEqual({ error: "DATOS_INVALIDOS" });
+  });
 });
 
 describe("Spec 003 · Lecturas del plan (R15)", () => {
