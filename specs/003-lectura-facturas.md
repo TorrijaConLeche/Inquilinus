@@ -30,6 +30,7 @@ La usuaria sube uno o varios PDF de facturas de un inmueble de una sola vez. La 
 
 - **R12** — Las facturas de un lote se leen de forma independiente, **como mucho 3 a la vez**: si una falla, las demás siguen (R8). Si Bedrock frena por exceso de peticiones, se espera y se reintenta, sin pasar de los 60 s de esa factura (R8). Si el lote lleva más de **2 minutos** leyendo, las facturas que aún no han empezado quedan para rellenar a mano y no gastan del límite del plan (spec 010, R2).
 - **R13** — Tras la subida, las facturas aparecen en una lista **por revisar**. Se pueden confirmar una a una o con **"Confirmar todas"**, que confirma las que están completas y deja en la lista las que tienen algún campo vacío. Al terminar, la app propone agrupar las confirmadas en una liquidación (spec 011).
+- **R13b** — **Revisión una a una.** Tras subir un lote con alguna factura aceptada, se abre una ventana con las del lote que quedan por revisar, en el orden de la lista. A la izquierda se ve el PDF de la factura; a la derecha, sus datos, para corregirlos y guardarlos (R5), confirmarla con el aviso de solapes (R6) o descartarla (R16). Al confirmar o descartar se pasa a la **siguiente que queda por revisar**: la de después y, tras la última, la primera que quede. Abajo, «‹» y «›» con «2 de 5» se mueven entre las que quedan sin confirmar nada. Las flechas del teclado hacen lo mismo cuando no se está escribiendo en un campo, y Escape cierra. Al cerrar, lo que falte sigue en la lista por revisar, que tiene «Revisar una a una» para volver a abrirla con todas las pendientes. Cuando ya no queda ninguna de la ventana, se cierra: si el inmueble aún tiene otras por revisar, se queda en la lista; si no, se pasa a Liquidaciones, donde se propone agruparlas (R13). En pantallas estrechas no hay vista previa al lado: los datos ocupan la ventana y «Ver factura» abre el PDF entero.
 - **R14** — El aviso de solapes (R6) también compara las facturas del mismo lote entre sí.
 - **R14b** — Para el aviso de solapes cuentan las facturas ya confirmadas del inmueble y las del mismo lote que tengan tipo y periodo. Con **"Confirmar todas"**, las que se solapan con otra se quedan por revisar con su aviso (como las incompletas), y la usuaria las confirma una a una si quiere continuar.
 - **R15** — Si en un lote hay más facturas que lecturas de IA disponibles en el plan (spec 010, R2), se leen con IA las primeras en orden de subida y las demás quedan para rellenar a mano.
@@ -71,6 +72,8 @@ Con un extractor de IA simulado (interfaz `ExtractorFacturas`), salvo C10.
 | C25 | Bedrock frena (R12) | La IA responde «demasiadas peticiones» a la primera y bien a la segunda | La factura se lee con IA |
 | C26 | Lote de 6 (R12) | Seis facturas | Nunca hay más de 3 lecturas a la vez y las 6 se leen |
 | C27 | Lote que tarda demasiado (R12) | Las lecturas tardan tanto que pasan los 2 minutos | Las que no han empezado quedan para rellenar a mano y su lectura se devuelve al límite del plan |
+| C28 | Siguiente tras confirmar (R13b) | Lote de 5 (A–E). Se confirma A; se pasa con «›» de B a C y se confirma C; después se confirma E | Tras A, B; tras C, D; tras E, la primera que queda, B. Al confirmar B y D no queda ninguna |
+| C29 | Flechas entre las que quedan (R13b) | Lote de 5 con B y D confirmadas | Las flechas recorren A, C y E («1 de 3» a «3 de 3»); en A no hay anterior y en E no hay siguiente |
 
 **Evaluación de la IA** (aparte de los tests): con 15-20 PDF reales de distintos tipos y compañías, la IA debe acertar periodo e importe en al menos el 90 % de los casos.
 
@@ -97,4 +100,5 @@ Con un extractor de IA simulado (interfaz `ExtractorFacturas`), salvo C10.
 - [x] Reparto de lecturas de IA según el plan (R15), con la tarea 8.6
 - [x] Modelo provisional Claude Haiku 4.5 mientras AWS no habilite Haiku 5.5 (R10b, C24b)
 - [x] Tests C1–C27
+- [x] Revisión una a una en una ventana con la vista previa del PDF (R13b); tests C28 y C29
 - [x] Evaluación con PDF reales: 16 facturas (9 de luz, 5 de gas y 2 de agua) con Haiku 4.5, periodo, importe y tipo bien en 16 de 16 en dos pasadas, tras aclarar el periodo y el importe (R2b). Se repite con `pnpm --filter @inquilinus/api evaluar:lectura <carpeta>` (`apps/api/evaluacion/`)

@@ -112,3 +112,64 @@
   padding: 0;
   list-style: none;
 }
+
+/* Spec 003, R13b: revisión una a una, con el PDF a la izquierda y sus datos a la derecha. */
+.revision {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .revision {
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    align-items: start;
+  }
+}
+
+.vistaPrevia {
+  width: 100%;
+  height: min(70dvh, 760px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-control);
+  background: color-mix(in srgb, var(--texto) 4%, transparent);
+}
+
+.datosRevision {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.nombreFichero {
+  overflow-wrap: anywhere;
+}
+
+.pasos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+  font-variant-numeric: tabular-nums;
+}
+
+.flecha {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* «Revisar una a una» y «Confirmar todas» en una fila; sus avisos, debajo a todo el ancho. */
+.accionesRevision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.accionesRevision > :not(div) {
+  flex-basis: 100%;
+}

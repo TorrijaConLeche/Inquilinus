@@ -1,13 +1,26 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import estilos from "./ventana.module.css";
 
 /**
  * Ventana modal (spec 006, R11 y R12): un `<dialog>` nativo, que atrapa el foco,
  * se cierra con Escape, con la ✕ o pulsando fuera, y devuelve el foco al cerrar.
  */
-export function Ventana({ titulo, alCerrar, children }: { titulo: ReactNode; alCerrar: () => void; children: ReactNode }) {
+export function Ventana({
+  titulo,
+  alCerrar,
+  children,
+  ancha = false,
+  alTeclear,
+}: {
+  titulo: ReactNode;
+  alCerrar: () => void;
+  children: ReactNode;
+  /** Más ancha, para ver un documento al lado de sus datos (spec 003, R13b). */
+  ancha?: boolean;
+  alTeclear?: (e: KeyboardEvent<HTMLDialogElement>) => void;
+}) {
   const t = useTranslations("Comun");
   const ref = useRef<HTMLDialogElement>(null);
   const idTitulo = useId();
@@ -20,7 +33,8 @@ export function Ventana({ titulo, alCerrar, children }: { titulo: ReactNode; alC
   return (
     <dialog
       ref={ref}
-      className={estilos.ventana}
+      className={ancha ? `${estilos.ventana} ${estilos.ancha}` : estilos.ventana}
+      onKeyDown={alTeclear}
       aria-labelledby={idTitulo}
       onClose={alCerrar}
       onClick={(e) => {
