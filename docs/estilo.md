@@ -108,8 +108,8 @@ El elemento propio de la marca, tomado de la dirección B: una barra gruesa part
 | `reparto-3` | `#4A9E86` | `#3E9E84` | Tercer tramo (y franja estrecha del logo) |
 | `reparto-sin-ocupar` | `#D5DCD9` | `#34413C` | Días sin nadie, que asume la propietaria |
 
-- **Dónde:** en el reparto de una factura que ve la propietaria (spec 001, R10–R14). **Nunca** en el enlace del inquilino: allí no se ve lo que pagan los demás (spec 004).
-- **Forma:** 24 px de alto, esquinas de 6 px, 3 px de separación entre tramos. Los tramos van en el mismo orden que la lista de partes y usan `reparto-1`, `reparto-2` y `reparto-3` en ciclo; con más de tres partes el color se repite, pero nunca en dos tramos vecinos.
+- **Dónde:** en el reparto de una factura que ve la propietaria (spec 001, R10–R14) y en el panel principal, con lo pendiente de cada inmueble repartido por inquilino (spec 009, R2). **Nunca** en el enlace del inquilino: allí no se ve lo que pagan los demás (spec 004).
+- **Forma:** 24 px de alto (10 px en el panel, donde acompaña y no es protagonista), esquinas de 6 px, 3 px de separación entre tramos. Los tramos van en el mismo orden que la lista de partes y usan `reparto-1`, `reparto-2` y `reparto-3` en ciclo; con más de tres partes el color se repite, pero nunca en dos tramos vecinos.
 - **Nunca va sola:** debajo está la lista de partes, y cada fila lleva un cuadrado de 12 px con el color de su tramo, el nombre y el importe. La barra es un apoyo visual: toda la información está en texto, así que va oculta para lectores de pantalla y sus tramos claros no necesitan 3:1 con la superficie.
 - Los tramos vecinos se distinguen también por su claridad, no solo por el tono (entre 1,5:1 y 3,3:1 entre sí).
 

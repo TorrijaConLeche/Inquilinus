@@ -12,6 +12,14 @@ export function formatoMes(mes: string, idioma: string): string {
   );
 }
 
+/** `2026-12` → «diciembre» / «December», sin año. */
+export function formatoNombreMes(mes: string, idioma: string): string {
+  const [anio, numero] = mes.split("-").map(Number);
+  return new Intl.DateTimeFormat(localeDe(idioma), { month: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(anio!, numero! - 1, 1)),
+  );
+}
+
 /** `2026-10-15` → «15 oct 2026» / «15 Oct 2026». */
 export function formatoFecha(fecha: string, idioma: string): string {
   const [anio, mes, dia] = fecha.split("-").map(Number);

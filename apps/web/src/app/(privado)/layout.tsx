@@ -15,7 +15,7 @@ export default async function LayoutPrivado({ children }: { children: ReactNode 
     <>
       <header className={estilos.cabecera}>
         <Link href="/panel" className={estilos.marca}>
-          <Marca texto={t("marca")} />
+          <Marca texto={t("marca")} compacta />
         </Link>
         <nav className={estilos.navegacion} aria-label={t("navegacion")}>
           <Link href="/panel">{t("panel")}</Link>

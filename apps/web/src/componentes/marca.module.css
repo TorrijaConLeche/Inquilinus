@@ -42,3 +42,15 @@
   flex: 6;
   background: var(--reparto-3);
 }
+
+/* En la cabecera del móvil, solo el símbolo: deja sitio al menú. */
+@media (max-width: 479px) {
+  .compacta .nombre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

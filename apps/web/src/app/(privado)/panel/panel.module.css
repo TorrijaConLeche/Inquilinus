@@ -1,15 +1,11 @@
-/* Panel principal (spec 009, R1–R5b). */
+/* Panel principal (spec 009, R1–R5b): una hoja de cobro. */
 
+/* R1: lo que te deben, grande; debajo, lo atrasado y lo cobrado en el mes. */
 .resumen {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-}
-
-.cifra {
-  display: grid;
-  gap: 4px;
-  padding: 16px;
+  justify-items: start;
+  gap: 2px;
+  padding: 20px;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio-tarjeta);
@@ -17,37 +13,102 @@
 
 .etiquetaCifra {
   color: var(--texto-suave);
-  font-size: 0.9375rem;
 }
 
 .valor {
-  font-size: 1.75rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.detalleResumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+/* Texto oscuro sobre ámbar (docs/estilo.md, «Pestañas»: 9:1). */
+.pastillaAtrasado {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
+/* R4: avisos en filas cortas, cada uno con su punto ámbar. */
 .avisos {
-  border-color: var(--acento);
-}
-
-.lista {
   display: grid;
   gap: 8px;
+  padding: 14px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--acento);
+  border-radius: var(--radio-control);
+}
+
+.tituloAvisos {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+
+.listaAvisos {
+  display: grid;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.bloque {
-  display: grid;
+.listaAvisos li {
+  display: flex;
+  align-items: baseline;
   gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid var(--borde);
 }
 
-.bloque:first-of-type {
-  padding-top: 0;
-  border-top: 0;
+.listaAvisos li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acento);
+  transform: translateY(-1px);
+}
+
+.bloque {
+  display: grid;
+  gap: 12px;
+}
+
+.tituloBloque {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* R2: una tarjeta por inmueble. */
+.hojas {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hoja {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
 }
 
 .fila {
@@ -59,6 +120,7 @@
 
 .nombreInmueble {
   font-weight: 600;
+  font-size: 1.0625rem;
 }
 
 .nombre {
@@ -68,17 +130,25 @@
 .importe {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.inquilino {
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-control);
+.inquilinos {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inquilinos > li + li {
+  border-top: 1px solid var(--borde);
 }
 
 .enlaceInquilino {
   display: grid;
   gap: 6px;
-  padding: 12px;
+  margin: 0 -8px;
+  padding: 10px 8px;
   color: inherit;
   text-decoration: none;
   border-radius: var(--radio-control);
@@ -90,46 +160,72 @@
 
 .enlaceInquilino:focus-visible {
   outline: 2px solid var(--primario);
-  outline-offset: 2px;
+  outline-offset: 0;
 }
 
+.quien {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Los conceptos, alineados con el nombre (tras el cuadrado de 12 px y su hueco de 8). */
 .conceptos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.875rem;
+  display: grid;
+  gap: 4px;
+  padding-left: 20px;
+  font-size: 0.9375rem;
 }
 
 .concepto {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.queEs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.conPunto {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 10px;
-  border: 1px solid var(--borde-fuerte);
-  border-radius: 999px;
+}
+
+.mes {
   color: var(--texto-suave);
 }
 
-/* Con el punto del color delante, la mayúscula va en el texto. */
-.textoConcepto {
-  display: inline-block;
+/* R3: lo atrasado lo dice en texto, sobre ámbar. */
+.etiquetaAtrasado {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
-.textoConcepto::first-letter {
-  text-transform: uppercase;
+.importeConcepto {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-/* R3: lo de meses anteriores, destacado. */
-.atrasado {
-  composes: concepto;
-  color: var(--texto);
-  background: color-mix(in srgb, var(--acento) 30%, transparent);
-  border-color: var(--acento);
+.concepto:not([data-atrasado]) .importeConcepto {
+  color: var(--texto-suave);
 }
 
 /* Spec 011, R12: el desglose de una liquidación, debajo del enlace del inquilino. */
 .desglose {
-  padding: 0 12px 12px;
+  padding: 0 0 10px 20px;
   font-size: 0.875rem;
 }
 
@@ -160,16 +256,7 @@
   gap: 12px;
 }
 
-.inmuebles {
-  display: grid;
-  gap: 12px;
-}
-
-.tituloInmuebles {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
+/* R5: una tarjeta por inmueble. */
 .tarjetas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -197,4 +284,8 @@
 .tarjeta:focus-visible {
   outline: 2px solid var(--primario);
   outline-offset: 2px;
+}
+
+.alDia {
+  color: var(--texto-suave);
 }

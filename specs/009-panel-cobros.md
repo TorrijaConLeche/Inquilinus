@@ -10,9 +10,9 @@ Saber de un vistazo qué hay pendiente de cobro, en qué casa y de quién, y mar
 
 **Panel principal**
 
-- **R1** — Arriba, un resumen con el **total pendiente de cobro** (alquiler y gastos de todos los inmuebles) y lo **cobrado este mes**.
-- **R2** — Debajo, los **pendientes agrupados por inmueble y por inquilino**: cada inquilino con sus conceptos pendientes ("Alquiler octubre 500 €", "Luz septiembre 30 €") y su total. Los inmuebles sin pendientes no aparecen en este bloque. No se muestra la ocupación. Los gastos de una liquidación aparecen como una sola línea desplegable (spec 011, R12).
-- **R3** — Los pendientes de meses anteriores al actual aparecen destacados y primero.
+- **R1** — Arriba, un resumen con el **total pendiente de cobro** (alquiler y gastos de todos los inmuebles) y lo **cobrado este mes**. La cifra grande es lo pendiente («Te deben»); debajo, en pequeño, cuánto de ello es atrasado (R3) y lo cobrado en el mes en curso.
+- **R2** — Debajo, los **pendientes agrupados por inmueble y por inquilino**: cada inquilino con sus conceptos pendientes ("Alquiler octubre 500 €", "Luz septiembre 30 €") y su total. Cada concepto es una fila corta: qué es, el mes abreviado (con el año si no es el del mes en curso) y el importe. Cada inmueble es una tarjeta con su total y la barra de reparto (docs/estilo.md) de lo pendiente por inquilino; cada inquilino lleva delante el cuadrado del color de su tramo. Los inmuebles sin pendientes no aparecen en este bloque. No se muestra la ocupación. Los gastos de una liquidación aparecen como una sola línea desplegable (spec 011, R12).
+- **R3** — Los pendientes de meses anteriores al actual aparecen primero y con la etiqueta «atrasado» (no solo el color).
 - **R4** — Avisos, si los hay: facturas propuestas por la IA pendientes de revisar, cobros desactualizados, plazos de conservación vencidos (spec 007, R14) e inmuebles bloqueados por el plan (spec 010, R10e). Los inmuebles bloqueados no cuentan en los totales.
 - **R5** — Una tarjeta por inmueble con su nombre y su pendiente. Al tocarla se abre el inmueble; al tocar un inquilino del bloque de pendientes se abre la pantalla de cobros de su inmueble.
 - **R5b** — Los inmuebles archivados no aparecen en el panel ni cuentan en nada (spec 007, R11c). El aviso de cobros desactualizados dice cuántos hay en cada inmueble y lleva a sus cobros. Hasta la fase 5 solo hay alquileres: el aviso de facturas por revisar llega con la tarea 5.3 y el de plazos de conservación con la 6.6b.
@@ -45,6 +45,7 @@ Hoy es el 2026-10-20. Piso Centro: A con alquiler de octubre de 500 € pendient
 | C9 | Cambiar la fecha (R9) | La luz de B, pagada el 2026-10-20, pasa a pagada el 2026-10-15; con el 2026-10-21, error de validación |
 | C10 | Todo pagado en otra fecha (R10) | A, en octubre, con el 2026-10-18: alquiler y partes pagados el 2026-10-18; con el 2026-10-21, error y nada marcado |
 | C11 | Fila plegada de un inquilino (R8) | B en octubre: luz de 30 € pendiente; A: alquiler de octubre de 500 € pagado | B: total 30 €, le faltan 30 €; A: total 500 €, «Pagado» |
+| C12 | Hoja de cobro (R1–R3) | Atrasado: 500 € (el alquiler de septiembre de A). El mes de los conceptos se abrevia: «sept»; uno de septiembre de 2025, «sept 2025» |
 
 ## Fuera de alcance
 
@@ -59,4 +60,5 @@ Hoy es el 2026-10-20. Piso Centro: A con alquiler de octubre de 500 € pendient
 - [x] Marcar pagado, "Todo pagado" y deshacer
 - [x] Tests C1–C8 (C6, el mes del gasto, es el C15 de la spec 001)
 - [x] Cambiar la fecha de pago en partes, liquidaciones y ventanas del timeline; "Todo pagado" en otra fecha (C9, C10)
+- [x] Panel como hoja de cobro: atrasado en el resumen, tarjeta con barra de reparto por inmueble y conceptos en filas cortas (R1–R3), con la tarea 7.3c; test C12
 - [x] Cobros como pestaña, totales arriba y filas plegables (R6–R8, R11), con la tarea 7.3c; test C11

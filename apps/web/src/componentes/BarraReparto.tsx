@@ -20,13 +20,14 @@ export function tramosReparto(importes: number[]): Tramo[] {
  * La barra de reparto de una factura: un tramo por parte, del ancho proporcional a su
  * importe (en céntimos), y al final lo sin ocupar. Es un apoyo visual: los importes van
  * siempre en texto en la lista de debajo, así que queda oculta para lectores de pantalla.
- * Solo para la propietaria: nunca en el enlace del inquilino (spec 004).
+ * Solo para la propietaria: nunca en el enlace del inquilino (spec 004). `fina`, la del panel
+ * (spec 009, R2), donde acompaña a la lista y no es protagonista.
  */
-export function BarraReparto({ partes, sinOcupar }: { partes: number[]; sinOcupar: number }) {
+export function BarraReparto({ partes, sinOcupar, fina = false }: { partes: number[]; sinOcupar: number; fina?: boolean }) {
   const tramos = tramosReparto(partes);
   if (tramos.every((t) => t === null) && sinOcupar <= 0) return null;
   return (
-    <div className={estilos.barra} aria-hidden="true">
+    <div className={fina ? `${estilos.barra} ${estilos.fina}` : estilos.barra} aria-hidden="true">
       {partes.map((importe, i) => {
         const tramo = tramos[i] ?? null;
         return tramo === null ? null : <span key={i} className={CLASES[tramo]} style={{ flexGrow: importe }} />;
