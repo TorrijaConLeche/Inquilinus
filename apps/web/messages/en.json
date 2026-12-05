@@ -9,14 +9,35 @@
     "ocultarContrasena": "Hide password",
     "cerrar": "Close"
   },
-  "Inicio": {
-    "titulo": "inquilinus",
-    "lema": "Your rentals in order, with bills split clearly.",
+  "Publico": {
+    "marca": "inquilinus",
+    "navegacion": "Main navigation",
+    "precios": "Pricing",
     "entrar": "Sign in",
     "crearCuenta": "Create account",
     "irPanel": "Go to my dashboard",
-    "cuentaBorrada": "Your account and all its data have been deleted. Thank you for using Inquilinus.",
-    "verPrecios": "See pricing"
+    "terminos": "Terms of use",
+    "privacidad": "Privacy policy"
+  },
+  "Inicio": {
+    "titular": "Upload the bill. Inquilinus splits it by day between your tenants.",
+    "explicacion": "It reads the bill with AI and splits every euro by the days each tenant lived there, with the calculation in plain sight.",
+    "empezarGratis": "Start for free",
+    "ejemploTitulo": "Example bill",
+    "luz": "Electricity",
+    "periodo": "{inicio} to {fin}",
+    "dias": "{n, plural, one {# day} other {# days}}",
+    "entro": "moved in on {fecha}",
+    "explicacionEjemplo": "Carla moved in on the 11th, so until then the electricity is split between two, and then between three.",
+    "puntosTitulo": "What else it does",
+    "puntos": {
+      "cobros": "This month's payments at a glance: who owes you what.",
+      "enlace": "A link for each tenant, with their share and how it was calculated.",
+      "ue": "Your data and your tenants' data, hosted in the European Union."
+    },
+    "irPanel": "Go to my dashboard",
+    "verPrecios": "See pricing",
+    "cuentaBorrada": "Your account and all its data have been deleted. Thank you for using Inquilinus."
   },
   "Registro": {
     "titulo": "Create your account",
@@ -913,7 +934,6 @@
     "inmuebles": "Properties"
   },
   "Precios": {
-    "marca": "inquilinus",
     "titulo": "Pricing",
     "lema": "Start free with one property. Move to Plus or Advanced when you have more.",
     "para": {
@@ -947,9 +967,7 @@
         "pregunta": "Where can I subscribe from?",
         "respuesta": "For now, only from Spain."
       }
-    },
-    "terminos": "Terms of use",
-    "privacidad": "Privacy policy"
+    }
   },
   "Pestanas": {
     "navegacion": "Property sections",

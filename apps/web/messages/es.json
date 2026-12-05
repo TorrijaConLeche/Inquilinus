@@ -9,14 +9,35 @@
     "ocultarContrasena": "Ocultar contraseña",
     "cerrar": "Cerrar"
   },
-  "Inicio": {
-    "titulo": "inquilinus",
-    "lema": "Tus alquileres en orden, con las facturas repartidas de forma clara.",
+  "Publico": {
+    "marca": "inquilinus",
+    "navegacion": "Navegación principal",
+    "precios": "Precios",
     "entrar": "Entrar",
     "crearCuenta": "Crear cuenta",
     "irPanel": "Ir a mi panel",
-    "cuentaBorrada": "Tu cuenta y todos sus datos se han borrado. Gracias por haber usado Inquilinus.",
-    "verPrecios": "Ver precios"
+    "terminos": "Términos de uso",
+    "privacidad": "Política de privacidad"
+  },
+  "Inicio": {
+    "titular": "Sube la factura. Inquilinus la reparte por días entre tus inquilinos.",
+    "explicacion": "Lee la factura con IA y reparte cada euro según los días que ha vivido cada uno, con el cálculo a la vista.",
+    "empezarGratis": "Empezar gratis",
+    "ejemploTitulo": "Factura de ejemplo",
+    "luz": "Luz",
+    "periodo": "del {inicio} al {fin}",
+    "dias": "{n, plural, one {# día} other {# días}}",
+    "entro": "entró el {fecha}",
+    "explicacionEjemplo": "Carla entró el día 11, así que hasta entonces la luz se reparte entre dos y después entre tres.",
+    "puntosTitulo": "Qué más hace",
+    "puntos": {
+      "cobros": "Los cobros del mes de un vistazo: quién te debe y qué.",
+      "enlace": "Un enlace para cada inquilino, con su parte y cómo se ha calculado.",
+      "ue": "Tus datos y los de tus inquilinos, alojados en la Unión Europea."
+    },
+    "irPanel": "Ir a mi panel",
+    "verPrecios": "Ver precios",
+    "cuentaBorrada": "Tu cuenta y todos sus datos se han borrado. Gracias por haber usado Inquilinus."
   },
   "Registro": {
     "titulo": "Crea tu cuenta",
@@ -913,7 +934,6 @@
     "inmuebles": "Inmuebles"
   },
   "Precios": {
-    "marca": "inquilinus",
     "titulo": "Precios",
     "lema": "Empieza gratis con un inmueble. Pasa a Plus o a Advanced cuando tengas más.",
     "para": {
@@ -947,9 +967,7 @@
         "pregunta": "¿Desde dónde se puede contratar?",
         "respuesta": "De momento, solo desde España."
       }
-    },
-    "terminos": "Términos de uso",
-    "privacidad": "Política de privacidad"
+    }
   },
   "Pestanas": {
     "navegacion": "Secciones del inmueble",
