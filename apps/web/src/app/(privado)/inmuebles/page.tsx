@@ -29,7 +29,7 @@ export async function generateMetadata() {
 export default async function Inmuebles({
   searchParams,
 }: {
-  searchParams: Promise<{ creado?: string; archivados?: string; bloqueado?: string; elegidos?: string }>;
+  searchParams: Promise<{ creado?: string; archivados?: string; bloqueado?: string; elegidos?: string; restaurado?: string }>;
 }) {
   const t = await getTranslations("Inmuebles");
   const tp = await getTranslations("Plan");
@@ -38,8 +38,10 @@ export default async function Inmuebles({
   const inmuebles = todos.filter((i) => !i.archivado);
   const archivados = todos.filter((i) => i.archivado);
   const bloqueados = inmuebles.filter((i) => i.bloqueado).length;
-  const { creado, archivados: verArchivados, bloqueado, elegidos } = await searchParams;
+  const { creado, archivados: verArchivados, bloqueado, elegidos, restaurado } = await searchParams;
   const nuevo = inmuebles.find((i) => i.id === creado);
+  // Spec 010, R11b: restaurado con el plan completo, vuelve bloqueado.
+  const restauradoBloqueado = inmuebles.find((i) => i.id === restaurado && i.bloqueado);
   const mostrarArchivados = verArchivados === "1" && archivados.length > 0;
 
   const tarjeta = (i: ResumenInmueble) => (
@@ -81,7 +83,8 @@ export default async function Inmuebles({
 
       {nuevo && <Aviso tipo="exito">{t("creado", { nombre: nuevo.nombre })}</Aviso>}
       {elegidos === "1" && <Aviso tipo="exito">{t("eleccionGuardada")}</Aviso>}
-      {bloqueado === "1" && bloqueados > 0 && <Aviso tipo="error">{t("entradaBloqueada")}</Aviso>}
+      {bloqueado === "1" && bloqueados > 0 && !restauradoBloqueado && <Aviso tipo="error">{t("entradaBloqueada")}</Aviso>}
+      {restauradoBloqueado && <Aviso tipo="info">{t("restauradoBloqueado", { nombre: restauradoBloqueado.nombre })}</Aviso>}
 
       {/* Spec 010, R10b y R10c */}
       {bloqueados > 0 && (

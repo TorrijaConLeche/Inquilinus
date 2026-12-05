@@ -36,12 +36,21 @@ async function borrarDelBucket(almacen: Almacen | undefined, claves: string[]): 
 
 // --- Inmueble ---------------------------------------------------------------
 
-/** R11c: archivar (si nadie vive allí, R11b) o restaurar. */
+/**
+ * R11c: archivar (si nadie vive allí, R11b) o restaurar. Spec 010, R11b: lo restaurado
+ * vuelve bloqueado, el último en la cola del plan; quien restaura sincroniza después los
+ * inmuebles activos (`sincronizarInmuebles`), que lo desbloquea solo si cabe.
+ */
 export async function archivarInmueble(bd: ConexionBd, inmuebleId: string, archivado: boolean, hoy: string): Promise<void> {
-  if (archivado && (await hayEstanciaVigente(bd, eq(t.ocupacion.inmuebleId, inmuebleId), hoy))) {
-    throw new ErrorPeticion("ALGUIEN_VIVIENDO");
+  if (archivado) {
+    if (await hayEstanciaVigente(bd, eq(t.ocupacion.inmuebleId, inmuebleId), hoy)) throw new ErrorPeticion("ALGUIEN_VIVIENDO");
+    await bd.update(t.inmueble).set({ archivado: true }).where(eq(t.inmueble.id, inmuebleId));
+    return;
   }
-  await bd.update(t.inmueble).set({ archivado }).where(eq(t.inmueble.id, inmuebleId));
+  await bd
+    .update(t.inmueble)
+    .set({ archivado: false, bloqueado: true })
+    .where(and(eq(t.inmueble.id, inmuebleId), eq(t.inmueble.archivado, true)));
 }
 
 /**

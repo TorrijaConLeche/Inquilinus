@@ -332,6 +332,7 @@
     "avisoBloqueados": "{n, plural, one {# property is locked} other {# properties are locked}} by your plan: you can't open {n, plural, one {it} other {them}} until you upgrade. Nothing has been deleted.",
     "puedesElegir": "Choose which properties stay active",
     "entradaBloqueada": "That property is locked by your plan.",
+    "restauradoBloqueado": "“{nombre}” has been restored, but your plan is already full: it stays locked until you upgrade. The others stay as they were.",
     "eleccionGuardada": "Choice saved."
   },
   "Asistente": {
@@ -511,7 +512,7 @@
     "archivadoAviso": "This property is archived: it's hidden from your list and doesn't generate payments. You can restore it below.",
     "archivarYBorrar": "Archive or delete",
     "archivarExplicacion": "If you no longer rent it out, archive it: it's hidden from your list and keeps all its history. You can restore it whenever you like.",
-    "restaurarExplicacion": "It shows up in your list again with everything it had.",
+    "restaurarExplicacion": "It shows up in your list again with everything it had. If your plan is already full, it comes back locked, without touching the others.",
     "archivarInmueble": "Archive property",
     "restaurarInmueble": "Restore property",
     "borrarInmuebleExplicacion": "Deleting it removes everything in it: rooms, tenants, payments, bills and documents. This can't be undone.",

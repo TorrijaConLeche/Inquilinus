@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import type { Inmueble } from "@inquilinus/contracts";
 import { Aviso } from "../../../../componentes/Aviso";
 import { Campo } from "../../../../componentes/Campo";
 import formulario from "../../../../componentes/formulario.module.css";
@@ -23,6 +24,34 @@ export function ArchivarInmueble({ id, nombre, archivado }: { id: string; nombre
   const [errorBorrado, setErrorBorrado] = useState<ClaveError | null>(null);
   const coincide = escrito.trim() !== "" && escrito.trim() === nombre.trim();
 
+  const [restaurando, setRestaurando] = useState(false);
+  const [errorRestaurar, setErrorRestaurar] = useState<ClaveError | null>(null);
+
+  /**
+   * Archivar o restaurar. Spec 010, R11b: si al restaurarlo el plan ya está completo,
+   * vuelve bloqueado y no se puede entrar en él; se va a la lista, que lo explica.
+   */
+  const cambiarArchivo = async () => {
+    if (!archivado) {
+      void ejecutar(`/inmuebles/${id}`, { metodo: "PATCH", cuerpo: { archivado: true } });
+      return;
+    }
+    limpiarError();
+    setErrorRestaurar(null);
+    setRestaurando(true);
+    const resultado = await pedirApi<Inmueble>(`/inmuebles/${id}`, { metodo: "PATCH", cuerpo: { archivado: false } });
+    if (!resultado.ok) {
+      setRestaurando(false);
+      setErrorRestaurar(resultado.error);
+      return;
+    }
+    if (resultado.datos.bloqueado) router.push(`/inmuebles?restaurado=${id}`);
+    else {
+      setRestaurando(false);
+      router.refresh();
+    }
+  };
+
   const borrar = async (e: FormEvent) => {
     e.preventDefault();
     if (!coincide) return;
@@ -42,7 +71,7 @@ export function ArchivarInmueble({ id, nombre, archivado }: { id: string; nombre
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-archivar">
       <h2 id="titulo-archivar">{t("archivarYBorrar")}</h2>
-      {error && <Aviso tipo="error">{te(error)}</Aviso>}
+      {(error ?? errorRestaurar) && <Aviso tipo="error">{te((error ?? errorRestaurar)!)}</Aviso>}
 
       <div className={propias.opcionPeligro}>
         <p className={propias.suave}>{archivado ? t("restaurarExplicacion") : t("archivarExplicacion")}</p>
@@ -50,8 +79,8 @@ export function ArchivarInmueble({ id, nombre, archivado }: { id: string; nombre
           <button
             type="button"
             className={formulario.botonSecundario}
-            disabled={enviando}
-            onClick={() => void ejecutar(`/inmuebles/${id}`, { metodo: "PATCH", cuerpo: { archivado: !archivado } })}
+            disabled={enviando || restaurando}
+            onClick={() => void cambiarArchivo()}
           >
             {archivado ? t("restaurarInmueble") : t("archivarInmueble")}
           </button>

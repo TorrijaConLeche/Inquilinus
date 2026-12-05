@@ -45,6 +45,7 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 - **R10e** — Los inmuebles bloqueados no cuentan en el panel principal; el panel muestra el aviso "N inmuebles bloqueados" con la opción de subir de plan.
 - **R10f** — Aunque un inmueble esté bloqueado, la usuaria siempre puede **exportar todos sus datos** y borrar su cuenta (spec 008, R14), por sus derechos de acceso y portabilidad ⚖️.
 - **R11** — Al subir de plan, se desbloquean inmuebles hasta el nuevo límite: en Advanced, todos. Si el nuevo plan sigue sin admitirlos todos (por ejemplo, de Starter a Plus con 5 inmuebles), vuelve a elegir (R10c); hasta que elija, siguen activos los que ya lo estaban y, después, los más antiguos.
+- **R11b** — Restaurar un inmueble archivado (spec 007, R11c) **nunca bloquea otro**. Si cabe en el plan, vuelve activo; si el plan ya tiene todos los inmuebles activos que admite, vuelve **bloqueado** (R10b) y la lista lo dice: «Se ha restaurado, pero tu plan ya está completo», con la opción de subir de plan. No cambia la elección de R10c. Al subir de plan se desbloquea como los demás (R11).
 
 **Facturas**
 
@@ -102,6 +103,7 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 | C26 | Lectura fallida (R2) | Starter con 4 leídas este mes; la IA falla con la quinta | La quinta queda para rellenar a mano y sigue quedando 1 lectura disponible |
 | C27 | Página de precios sin sesión (R16, R16c) | Responde sin sesión y muestra 4,99 € / 49,90 € y 9,99 € / 99,90 €, iguales que en la app |
 | C28 | Medidores del plan (R16e) | Starter con 1 inmueble activo: 1 de 1, lleno y en ámbar; con 2 facturas leídas: 2 de 5, al 40 %; con 7 leídas se muestra 5 de 5 |
+| C29 | Restaurar con el plan completo (R11b) | Starter con «Playa» activo y «Centro», más antiguo, archivado; se restaura «Centro» | «Playa» sigue activo y «Centro» vuelve bloqueado. Sin otro activo, «Centro» vuelve activo |
 
 ## Fuera de alcance
 
@@ -126,4 +128,5 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 - [ ] Cambio entre Plus y Advanced desde los ajustes
 - [ ] Sección 8 de los términos con los tres planes (con los textos definitivos, tarea 8.2 del plan)
 - [x] Página pública de precios (R16–R16d)
+- [x] Restaurar un archivado sin bloquear otro inmueble (R11b); test C29
 - [ ] Tests C1–C27
