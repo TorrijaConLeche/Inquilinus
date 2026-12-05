@@ -37,3 +37,4 @@ Solo se implementa una spec `aprobada`. Si al implementar cambia una regla, se a
 | [010 · Planes y suscripciones](010-planes-suscripciones.md) | aprobada |
 | [011 · Liquidaciones](011-liquidaciones.md) | aprobada |
 | [012 · Histórico del inmueble](012-historico.md) | aprobada |
+| [013 · Portada](013-portada.md) | aprobada |

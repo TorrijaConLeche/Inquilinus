@@ -1,34 +1,55 @@
-.principal {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 24px 16px;
-}
+/* Portada (spec 013): el titular a un lado y, al otro, una factura repartida de ejemplo. */
 
-.tarjeta {
+.portada {
   width: 100%;
-  max-width: 480px;
-  padding: 32px;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-tarjeta);
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  gap: 48px;
+  padding: 24px 16px 64px;
 }
 
-.titulo {
-  margin: 0 0 8px;
-  font-size: 2rem;
-  color: var(--primario);
+.heroe {
+  display: grid;
+  gap: 40px;
+  align-items: center;
 }
 
-.lema {
-  margin: 0 0 24px;
+@media (min-width: 880px) {
+  .heroe {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 56px;
+    padding-top: 32px;
+  }
+}
+
+.texto {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.titular {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.explicacion {
+  margin: 0;
+  max-width: 46ch;
   color: var(--texto-suave);
+  font-size: 1.1875rem;
+  line-height: 1.5;
 }
 
 .acciones {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 .acciones a {
@@ -37,10 +58,127 @@
   text-decoration: none;
 }
 
-.aviso {
-  margin-bottom: 20px;
+/* R4: la factura de ejemplo, como se ve en la app. */
+.ejemplo {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-ventana);
 }
 
-.precios {
-  margin: 20px 0 0;
+.etiquetaEjemplo {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primario-suave);
+  color: var(--primario-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cabeceraFactura {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.125rem;
+}
+
+.importe {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.suave {
+  color: var(--texto-suave);
+}
+
+/* Los tramos crecen uno tras otro al cargar: el único movimiento de la página. */
+.ejemplo > div[aria-hidden="true"] > span {
+  transform-origin: left;
+  animation: crecer 0.5s ease-out both;
+}
+
+.ejemplo > div[aria-hidden="true"] > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ejemplo > div[aria-hidden="true"] > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes crecer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ejemplo > div[aria-hidden="true"] > span {
+    animation: none;
+  }
+}
+
+.partes {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.partes li + li {
+  border-top: 1px solid var(--borde);
+}
+
+.quien {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.leyenda {
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* R5: tres puntos, cada uno con una franja del logo. */
+.puntos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puntos li {
+  padding-top: 16px;
+  border-top: 4px solid var(--reparto-1);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.puntos li:nth-child(2) {
+  border-top-color: var(--reparto-2);
+}
+
+.puntos li:nth-child(3) {
+  border-top-color: var(--reparto-3);
 }
