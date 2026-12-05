@@ -1,9 +1,9 @@
-/* Vista del inquilino (spec 004). Una columna cómoda en el móvil. */
+/* Vista del inquilino (spec 004): un recibo de lo pendiente, en una columna cómoda en el móvil. */
 
 .pagina {
   display: grid;
-  gap: 20px;
-  width: min(760px, 100%);
+  gap: 24px;
+  width: min(720px, 100%);
   margin: 0 auto;
   padding: 16px 16px 48px;
 }
@@ -20,6 +20,8 @@
 }
 
 .idiomas button {
+  min-width: 44px;
+  min-height: 36px;
   padding: 4px 10px;
   border: 1px solid var(--borde-fuerte);
   background: var(--superficie);
@@ -45,14 +47,22 @@
   font-weight: 600;
 }
 
+.idiomas button:focus-visible {
+  position: relative;
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
 .cabecera {
   display: grid;
-  gap: 4px;
+  gap: 6px;
+  padding-top: 8px;
 }
 
 .titulo {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 2rem;
+  line-height: 1.15;
 }
 
 .suave {
@@ -60,8 +70,8 @@
   color: var(--texto-suave);
 }
 
-.tarjeta,
-.pendienteTarjeta {
+/* La página de «enlace no disponible». */
+.tarjeta {
   display: grid;
   gap: 16px;
   padding: 20px;
@@ -70,84 +80,151 @@
   border-radius: var(--radio-tarjeta);
 }
 
-.tarjeta h2 {
-  margin: 0;
-  font-size: 1.125rem;
+/* R5: el recibo de lo pendiente. */
+.recibo {
+  display: grid;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-ventana);
+  overflow: hidden;
 }
 
-/* R5: lo que le falta por pagar, bien visible. */
-.pendienteTarjeta {
-  gap: 4px;
+.total {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 20px 20px 16px;
 }
 
-.pendienteTarjeta h2 {
+.etiquetaTotal {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 400;
+  color: var(--texto-suave);
 }
 
 .cifra {
-  font-size: 2rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
-.filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.filtros > * {
-  flex: 1 1 160px;
-}
-
-.lista {
+.lineasRecibo,
+.lineasPagadas {
   display: grid;
-  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.elemento {
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-control);
+.lineasRecibo {
+  border-top: 1px solid var(--borde);
 }
 
+.lineasRecibo > li + li,
+.lineasPagadas > li + li {
+  border-top: 1px solid var(--borde);
+}
+
+.lineasPagadas {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+}
+
+/* Cada línea, plegada: qué es a la izquierda, importe y estado a la derecha. */
 .resumen {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 4px 12px;
-  padding: 10px 12px;
+  min-height: 52px;
+  padding: 10px 16px 10px 40px;
+  position: relative;
   cursor: pointer;
+  list-style: none;
+}
+
+.resumen::-webkit-details-marker {
+  display: none;
+}
+
+/* La flecha de plegar, a la izquierda. */
+.resumen::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--texto-suave);
+  border-bottom: 2px solid var(--texto-suave);
+  transform: translateY(-70%) rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.elemento[open] > .resumen::before {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resumen::before {
+    transition: none;
+  }
+}
+
+.resumen:hover {
+  background: var(--fondo);
 }
 
 .resumen:focus-visible {
   outline: 2px solid var(--primario);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .concepto {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.conPunto {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+}
+
+.cuando {
+  font-weight: 400;
+  color: var(--texto-suave);
 }
 
 .derecha {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
 }
 
 .importe {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .detalle {
-  padding: 0 12px 12px;
+  padding: 4px 16px 16px 40px;
+}
+
+.calculo {
+  display: grid;
+  gap: 10px;
 }
 
 .lineas {
@@ -158,12 +235,33 @@
   list-style: none;
 }
 
+.lineaLiquidacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+/* R5: lo atrasado lo dice en texto, sobre ámbar (como en el panel, spec 009, R3). */
+.atrasado {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
 .pagado,
 .pendiente {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 0.8125rem;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .pagado {
@@ -176,9 +274,98 @@
   color: var(--texto-suave);
 }
 
+/* R6: «Ya pagado». */
+.seccion {
+  display: grid;
+  gap: 12px;
+}
+
+.tituloSeccion {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filtros > * {
+  flex: 1 1 160px;
+}
+
+/* R6d: la línea de tiempo, plegada al final. */
+.plegadoTimeline {
+  display: grid;
+  gap: 12px;
+}
+
+.plegadoTimeline[open] {
+  gap: 12px;
+}
+
+.resumenTimeline {
+  width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-control);
+  background: var(--superficie);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.resumenTimeline::-webkit-details-marker {
+  display: none;
+}
+
+.resumenTimeline::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--texto-suave);
+  border-bottom: 2px solid var(--texto-suave);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.plegadoTimeline[open] > .resumenTimeline::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.resumenTimeline:hover {
+  border-color: var(--texto-suave);
+}
+
+.resumenTimeline:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 2px;
+}
+
 .pie {
   margin: 0;
   font-size: 0.875rem;
   color: var(--texto-suave);
   text-align: center;
+}
+
+@media (max-width: 479px) {
+  .resumen {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-left: 36px;
+  }
+
+  .resumen::before {
+    left: 16px;
+    top: 22px;
+  }
+
+  .detalle {
+    padding-left: 36px;
+  }
 }

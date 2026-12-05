@@ -20,8 +20,9 @@ export function tramosReparto(importes: number[]): Tramo[] {
  * La barra de reparto de una factura: un tramo por parte, del ancho proporcional a su
  * importe (en céntimos), y al final lo sin ocupar. Es un apoyo visual: los importes van
  * siempre en texto en la lista de debajo, así que queda oculta para lectores de pantalla.
- * Solo para la propietaria: nunca en el enlace del inquilino (spec 004). `fina`, la del panel
- * (spec 009, R2), donde acompaña a la lista y no es protagonista.
+ * En el enlace del inquilino, nunca con las partes de los demás: allí solo sus tramos de días
+ * (spec 004, R7). `fina`, la del panel (spec 009, R2) y la del enlace, donde acompaña a la
+ * lista y no es protagonista.
  */
 export function BarraReparto({ partes, sinOcupar, fina = false }: { partes: number[]; sinOcupar: number; fina?: boolean }) {
   const tramos = tramosReparto(partes);
