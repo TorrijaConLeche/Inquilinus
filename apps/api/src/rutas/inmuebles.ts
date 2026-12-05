@@ -123,6 +123,9 @@ export function registrarRutasInmuebles(app: Hono<Entorno>, { auth, bd, almacen,
     const edicion = await leer(c, EdicionInmueble);
     const editado = await vigilado(c, valores[0]!, () => editarInmueble(bd, c.get("usuarioId"), valores[0]!, edicion, hoy()));
     if (!editado) return noEncontrado(c);
+    // Spec 010, R11b: al archivar o restaurar cambian los inmuebles activos; lo restaurado
+    // vuelve bloqueado y aquí se desbloquea solo si cabe en el plan.
+    if (edicion.archivado !== undefined) await sincronizarInmuebles(bd, c.get("usuarioId"), cortesias, hoy());
     return detalle(c, valores[0]!);
   });
 

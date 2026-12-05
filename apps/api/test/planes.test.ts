@@ -375,6 +375,42 @@ describe("Spec 010 · Bajada de plan y bloqueo (R10–R11)", () => {
     for (const id of ids) expect((await ver(app, `/inmuebles/${id}`, cookie)).status).toBe(200);
   });
 
+  it("C29 · restaurar con el plan completo: lo restaurado vuelve bloqueado y no bloquea otro (R11b)", async () => {
+    const app = appCon();
+    const { cookie } = await cuenta();
+    const archivar = (id: string, archivado: boolean) =>
+      app.request(`${URL_BASE}/api/inmuebles/${id}`, {
+        method: "PATCH",
+        headers: { origin: URL_BASE, "content-type": "application/json", cookie },
+        body: JSON.stringify({ archivado }),
+      });
+    // Starter: «Centro» (el más antiguo) archivado y «Playa» activo, el que se usa.
+    const centro = Inmueble.parse(await (await altaInmueble(app, cookie)).json()).id;
+    expect((await archivar(centro, true)).status).toBe(200);
+    const playa = Inmueble.parse(await (await altaInmueble(app, cookie)).json()).id;
+
+    const restaurado = await archivar(centro, false);
+    expect(restaurado.status).toBe(200);
+    expect(Inmueble.parse(await restaurado.json())).toMatchObject({ archivado: false, bloqueado: true });
+    // Con cualquier petición posterior sigue igual: «Playa» activo, «Centro» con el candado.
+    expect(await estado(app, cookie)).toMatchObject({ inmuebles: { activos: [playa], bloqueados: [centro] } });
+    expect((await ver(app, `/inmuebles/${playa}`, cookie)).status).toBe(200);
+    expect((await ver(app, `/inmuebles/${centro}`, cookie)).status).toBe(403);
+
+    // Sin otro activo, cabe: vuelve activo.
+    const otra = await cuenta();
+    const solo = Inmueble.parse(await (await altaInmueble(app, otra.cookie)).json()).id;
+    const archivarSolo = (archivado: boolean) =>
+      app.request(`${URL_BASE}/api/inmuebles/${solo}`, {
+        method: "PATCH",
+        headers: { origin: URL_BASE, "content-type": "application/json", cookie: otra.cookie },
+        body: JSON.stringify({ archivado }),
+      });
+    expect((await archivarSolo(true)).status).toBe(200);
+    expect(Inmueble.parse(await (await archivarSolo(false)).json())).toMatchObject({ archivado: false, bloqueado: false });
+    expect((await ver(app, `/inmuebles/${solo}`, otra.cookie)).status).toBe(200);
+  });
+
   it("C20 · de Advanced a Plus con 5 inmuebles: los 3 más antiguos hasta que elija 3", async () => {
     const { app, cookie, usuarioId, ids } = await conInmuebles(5);
     const [a, b, c, d, e] = ids as [string, string, string, string, string];

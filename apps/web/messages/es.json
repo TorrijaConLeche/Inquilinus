@@ -332,6 +332,7 @@
     "avisoBloqueados": "{n, plural, one {# inmueble está bloqueado} other {# inmuebles están bloqueados}} por tu plan: no puedes entrar en {n, plural, one {él} other {ellos}} hasta que subas de plan. No se ha borrado nada.",
     "puedesElegir": "Elige qué inmuebles siguen activos",
     "entradaBloqueada": "Ese inmueble está bloqueado por tu plan.",
+    "restauradoBloqueado": "«{nombre}» se ha restaurado, pero tu plan ya está completo: queda bloqueado hasta que subas de plan. Los demás siguen igual.",
     "eleccionGuardada": "Elección guardada."
   },
   "Asistente": {
@@ -511,7 +512,7 @@
     "archivadoAviso": "Este inmueble está archivado: no aparece en tu lista ni genera cobros. Puedes restaurarlo abajo.",
     "archivarYBorrar": "Archivar o borrar",
     "archivarExplicacion": "Si ya no lo alquilas, archívalo: deja de aparecer en tu lista y conserva todo su historial. Puedes restaurarlo cuando quieras.",
-    "restaurarExplicacion": "Vuelve a aparecer en tu lista con todo lo que tenía.",
+    "restaurarExplicacion": "Vuelve a aparecer en tu lista con todo lo que tenía. Si tu plan ya está completo, vuelve bloqueado, sin tocar los demás.",
     "archivarInmueble": "Archivar inmueble",
     "restaurarInmueble": "Restaurar inmueble",
     "borrarInmuebleExplicacion": "Borrarlo elimina todo lo que contiene: habitaciones, inquilinos, cobros, facturas y documentos. No se puede deshacer.",
