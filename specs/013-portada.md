@@ -9,7 +9,7 @@ Que quien llega a Inquilinus entienda en un vistazo qué hace distinto: lee la f
 ## Reglas
 
 - **R1** — La portada está en `/`, es pública y se ve con o sin sesión, en español e inglés.
-- **R2** — Lleva una **cabecera pública**, la misma que la página de precios (spec 010, R16): el logo, que lleva a `/`, y el enlace a Precios. Sin sesión, también «Entrar» y «Crear cuenta». Con sesión, en su lugar, «Ir a mi panel».
+- **R2** — Lleva una **cabecera pública**, la misma que la página de precios (spec 010, R16) y las pantallas de registro y acceso (spec 008, R4b): el logo, que lleva a `/`, y el enlace a Precios. Sin sesión, también «Entrar» y «Crear cuenta». Con sesión, en su lugar, «Ir a mi panel».
 - **R3** — Arriba, un titular sobre el reparto por días y una frase que lo explica. Debajo, las acciones: sin sesión, «Empezar gratis» (al registro) y «Ver precios»; con sesión, «Ir a mi panel» y «Ver precios».
 - **R4** — Al lado (debajo en el móvil), una **factura de ejemplo**: luz del 1 al 30 de septiembre de 2026, 90,00 €, con tres inquilinos ficticios. Ana y Bruno están todo el mes y Carla entra el 11. El reparto se calcula con la misma función que la app (spec 001), nunca se escribe a mano. Se muestra con la barra de reparto (docs/estilo.md) y, por inquilino, sus días y su importe.
 - **R5** — Debajo, tres puntos cortos: los cobros del mes de un vistazo (spec 009), un enlace para cada inquilino con su parte y su cálculo (spec 004) y los datos alojados en la UE.
