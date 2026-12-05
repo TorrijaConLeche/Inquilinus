@@ -65,7 +65,7 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 **Página pública de precios**
 
 - **R16** — Hay una página pública de precios en `/precios`, sin sesión, en español e inglés. Muestra los tres planes y, de cada uno: el precio con IVA incluido, mensual y anual (el anual sale a 2 meses gratis); los inmuebles activos y las facturas leídas con IA; y que todo lo demás va incluido en los tres. Debajo, respuestas breves: qué pasa al llegar al límite (R1, R2), al cancelar o bajar de plan (R8, R10: no se borra nada), quién emite la factura (R12) y que de momento solo se vende en España (R7).
-- **R16b** — El botón de Starter lleva a crear la cuenta. Los de Plus y Advanced dicen «Muy pronto» hasta que llegue el pago (tarea 8.5 del plan).
+- **R16b** — El botón de Starter lleva a crear la cuenta. Plus y Advanced no llevan botón hasta que llegue el pago (tarea 8.5 del plan): en su lugar, una etiqueta «Muy pronto». La página comparte cabecera y pie con la portada (spec 013, R2 y R6).
 - **R16c** — Los precios y los límites salen del mismo sitio que usa la app (`packages/domain`), nunca escritos a mano en la página.
 - **R16d** — Se enlaza desde la portada y desde «Tu plan» en los ajustes.
 - **R16e** — En «Tu plan» de los ajustes, lo usado (inmuebles activos y facturas leídas con IA este mes) se ve en texto («1 de 3») y con un medidor; al llegar al límite, el medidor pasa a ámbar. La tabla de los tres planes va plegada, tras «Ver los planes».
