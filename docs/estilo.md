@@ -23,13 +23,25 @@ Evolución de Salvia con más carácter. El verde se vuelve más hondo y aparece
 
 ## Logo
 
-Provisional, hasta la tarea 7.3d (un logo propio y más personal dentro de esta identidad):
+**Casa repartida** (tarea 7.3d), elegido entre tres propuestas: La i, Casa repartida y El recibo. Sustituye al provisional de franjas en un cuadrado, del que conserva la idea y los colores.
 
-- **Símbolo:** un cuadrado de esquinas redondeadas (radio de 9/40 del lado) partido en tres franjas verticales de distinto ancho, como una factura repartida. De izquierda a derecha, anchos 19, 11 y 6 sobre 40, con 2 de separación, en `reparto-1`, `reparto-2` y `reparto-3`. En oscuro usa los valores oscuros de esos tokens.
+- **Símbolo:** una casa de esquinas redondeadas partida en tres franjas verticales, como una factura repartida.
+  - En una caja de 40 × 40, la casa es el polígono (20, 6,5), (35, 18,5), (35, 34), (5, 34) y (5, 18,5), trazado con 4 de grosor y uniones redondas. Queda de x = 3 a x = 37 y de y = 4,5 a y = 36.
+  - Franjas de izquierda a derecha: de 0 a 12,2 en `reparto-3`, de 14,2 a 30 en `reparto-1` y de 32 a 40 en `reparto-2`, con 2 de separación. Dentro de la casa, sus anchos guardan la proporción 11, 19 y 6.
+  - La franja ancha lleva la cumbrera, así el tejado queda entero. El limón va en la franja estrecha, como detalle.
+  - En oscuro usa los valores oscuros de esos tokens.
 - **Nombre:** «inquilinus» en minúsculas y sin el dominio, Bricolage Grotesque 800, espaciado de letra un poco negativo (−0,03 em), color `texto`.
 - El símbolo va a la izquierda del nombre, con una separación de un cuarto de su alto. Tamaño mínimo del símbolo: 20 px.
 - El símbolo solo sirve también de favicon.
-- La puerta en arco de la dirección A se descartó.
+- Se descartaron La i (la i de inquilino en un cuadrado verde con el punto en limón), El recibo (un recibo con tres líneas de distinto largo) y la puerta en arco de la dirección A.
+
+## Eslogan
+
+**«Facturas repartidas, cuentas claras.»** En inglés, «Split bills, clear accounts.». Se eligió entre tres: «Cada uno paga sus días.» y «Alquila con calma.» fueron los otros.
+
+- Se escribe en Bricolage Grotesque 800, grande y con espaciado de letra un poco negativo (−0,03 em).
+- Debajo lleva una barra de reparto corta y decorativa: tres tramos de 19, 11 y 6 en `reparto-1`, `reparto-2` y `reparto-3`, de 10 px de alto y 3 px de separación.
+- En la web es el titular de la portada (spec 013, R3).
 
 ## Paleta: Patio
 
@@ -104,8 +116,8 @@ El elemento propio de la marca, tomado de la dirección B: una barra gruesa part
 | Token | Claro | Oscuro | Uso |
 | --- | --- | --- | --- |
 | `reparto-1` | `#1F6E5C` | `#C4EEDF` | Primer tramo (y franja ancha del logo) |
-| `reparto-2` | `#E3B83F` | `#E3B83F` | Segundo tramo (y franja media del logo) |
-| `reparto-3` | `#4A9E86` | `#3E9E84` | Tercer tramo (y franja estrecha del logo) |
+| `reparto-2` | `#E3B83F` | `#E3B83F` | Segundo tramo (y franja estrecha del logo, la del limón) |
+| `reparto-3` | `#4A9E86` | `#3E9E84` | Tercer tramo (y franja izquierda del logo) |
 | `reparto-sin-ocupar` | `#D5DCD9` | `#34413C` | Días sin nadie, que asume la propietaria |
 
 - **Dónde:** en el reparto de una factura que ve la propietaria (spec 001, R10–R14) y en el panel principal, con lo pendiente de cada inmueble repartido por inquilino (spec 009, R2). En el enlace del inquilino **nunca** con las partes de los demás (spec 004, R7b): allí solo va una variante, la de **sus tramos de días** en cada gasto (spec 004, R7), con un tramo por periodo del ancho de sus días y su importe en texto debajo.

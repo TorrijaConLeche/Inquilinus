@@ -39,6 +39,12 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
             <h1 id="titular" className={estilos.titular}>
               {t("titular")}
             </h1>
+            {/* R3: la barra corta del eslogan (docs/estilo.md, «Eslogan»), solo decorativa. */}
+            <span className={estilos.barraEslogan} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
             <p className={estilos.explicacion}>{t("explicacion")}</p>
             {/* R3 */}
             <div className={estilos.acciones}>

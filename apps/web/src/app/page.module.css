@@ -33,9 +33,37 @@
   margin: 0;
   max-width: 16ch;
   font-size: clamp(2.25rem, 6vw, 3.5rem);
+  text-wrap: balance;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
+}
+
+/* Tres tramos de 19, 11 y 6 en los colores de reparto. */
+.barraEslogan {
+  display: flex;
+  gap: 3px;
+  width: min(220px, 60%);
+  height: 10px;
+}
+
+.barraEslogan > span {
+  border-radius: 4px;
+}
+
+.barraEslogan > span:nth-child(1) {
+  flex: 19;
+  background: var(--reparto-1);
+}
+
+.barraEslogan > span:nth-child(2) {
+  flex: 11;
+  background: var(--reparto-2);
+}
+
+.barraEslogan > span:nth-child(3) {
+  flex: 6;
+  background: var(--reparto-3);
 }
 
 .explicacion {
