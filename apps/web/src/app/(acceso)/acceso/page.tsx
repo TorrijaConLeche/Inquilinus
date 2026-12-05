@@ -20,7 +20,7 @@ export default async function Acceso({
   const { error, contrasena } = await searchParams;
   const t = await getTranslations("Acceso");
   return (
-    <PlantillaAcceso titulo={t("titulo")} subtitulo={t("subtitulo")}>
+    <PlantillaAcceso titulo={t("titulo")} subtitulo={t("subtitulo")} actual="entrar">
       <FormularioAcceso
         google={googleDisponible}
         errorInicial={error ? claveDeError(error) : null}

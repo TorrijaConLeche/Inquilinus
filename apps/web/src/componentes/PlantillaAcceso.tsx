@@ -1,30 +1,39 @@
-import { getTranslations } from "next-intl/server";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import estilos from "./formulario.module.css";
-import { Marca } from "./Marca";
+import type { EnlacePublico } from "../lib/portada";
+import estilos from "./acceso.module.css";
+import { CabeceraPublica, PiePublico } from "./CabeceraPublica";
 
-/** Tarjeta centrada de las pantallas de registro, acceso y recuperación. */
-export async function PlantillaAcceso({
+/**
+ * Registro, acceso, recuperación y nueva contraseña (spec 008, R4b): la cabecera y el
+ * pie públicos y el formulario en una columna. `lateral` va al lado (debajo en el móvil).
+ */
+export function PlantillaAcceso({
   titulo,
   subtitulo,
+  actual,
+  lateral,
   children,
 }: {
   titulo: string;
   subtitulo?: string;
+  actual?: EnlacePublico;
+  lateral?: ReactNode;
   children: ReactNode;
 }) {
-  const t = await getTranslations("Comun");
   return (
-    <main className={estilos.pagina}>
-      <section className={estilos.tarjeta}>
-        <Link href="/" className={estilos.marca}>
-          <Marca texto={t("marca")} />
-        </Link>
-        <h1 className={estilos.titulo}>{titulo}</h1>
-        {subtitulo && <p className={estilos.subtitulo}>{subtitulo}</p>}
-        {children}
-      </section>
-    </main>
+    <div className={estilos.pagina}>
+      <CabeceraPublica {...(actual ? { actual } : {})} />
+      <main className={estilos.principal} data-con-lateral={lateral ? "" : undefined}>
+        <section className={estilos.columna} aria-labelledby="titulo-acceso">
+          <h1 id="titulo-acceso" className={estilos.titulo}>
+            {titulo}
+          </h1>
+          {subtitulo && <p className={estilos.subtitulo}>{subtitulo}</p>}
+          {children}
+        </section>
+        {lateral}
+      </main>
+      <PiePublico />
+    </div>
   );
 }

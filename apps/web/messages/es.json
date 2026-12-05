@@ -50,13 +50,33 @@
     "aceptoTerminos": "He leído y acepto la <privacidad>política de privacidad</privacidad> y los <terminos>términos de uso</terminos>.",
     "crear": "Crear cuenta",
     "creando": "Creando cuenta…",
-    "o": "o",
-    "googleAcepta": "Para continuar con Google, acepta primero la política de privacidad y los términos.",
+    "googleAcepta": "Marca la casilla de arriba para continuar con Google.",
     "yaTienes": "¿Ya tienes cuenta?",
     "entrar": "Entrar",
-    "revisaEmail": "Te hemos enviado un email a {email}. Pulsa el enlace para confirmar tu cuenta y empezar.",
+    "revisaEmail": "Te hemos enviado un enlace a <negrita>{email}</negrita>. Púlsalo para confirmar tu cuenta y empezar.",
     "revisaSpam": "Si no lo ves en unos minutos, mira en la carpeta de spam.",
-    "irAcceso": "Ir a la pantalla de acceso"
+    "irAcceso": "Ir a la pantalla de acceso",
+    "oConEmail": "o con tu email",
+    "despuesTitulo": "Lo que viene después",
+    "pasos": {
+      "email": {
+        "titulo": "Confirma tu email",
+        "texto": "Te llega un enlace: púlsalo y entras. Con Google no hace falta."
+      },
+      "inmueble": {
+        "titulo": "Añade tu inmueble",
+        "texto": "Sus habitaciones y quién vive en cada una, con su fecha de entrada."
+      },
+      "factura": {
+        "titulo": "Sube la primera factura",
+        "texto": "La IA la lee y la reparte por días. Tú la revisas antes de cobrar."
+      }
+    },
+    "enviadoTitulo": "Revisa tu email",
+    "reenviar": "Reenviar el email",
+    "reenviando": "Reenviando…",
+    "reenviado": "Te hemos enviado otro email a {email}.",
+    "corregir": "Me he equivocado de email"
   },
   "Acceso": {
     "titulo": "Entra en tu cuenta",
@@ -67,7 +87,6 @@
     "olvidada": "¿Has olvidado la contraseña?",
     "entrar": "Entrar",
     "entrando": "Entrando…",
-    "o": "o",
     "google": "Continuar con Google",
     "sinCuenta": "¿No tienes cuenta?",
     "crearCuenta": "Crear cuenta",
@@ -85,7 +104,8 @@
     "codigoEmail": "Código del email",
     "codigoEmailAyuda": "Escribe el código de 6 cifras que te hemos enviado por email. Caduca en 5 minutos; si no lo ves, mira en spam.",
     "codigoEmailEnviado": "Te hemos enviado un código a tu email.",
-    "reenviarCodigo": "Enviarme otro código"
+    "reenviarCodigo": "Enviarme otro código",
+    "oConEmail": "o con tu email"
   },
   "Recuperar": {
     "titulo": "Recupera tu contraseña",

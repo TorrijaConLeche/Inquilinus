@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import acceso from "../../../componentes/acceso.module.css";
 import { Aviso } from "../../../componentes/Aviso";
 import { BotonGoogle } from "../../../componentes/BotonGoogle";
 import { Campo } from "../../../componentes/Campo";
@@ -176,6 +177,13 @@ export function FormularioAcceso({
             )}
           </Aviso>
         )}
+        {/* Spec 008, R4b: con Google disponible, Google arriba y debajo el email. */}
+        {google && (
+          <>
+            <BotonGoogle desdeRegistro={false} />
+            <p className={`${estilos.separador} ${acceso.separador}`}>{t("oConEmail")}</p>
+          </>
+        )}
         <Campo
           etiqueta={t("email")}
           type="email"
@@ -206,14 +214,7 @@ export function FormularioAcceso({
         </button>
       </form>
 
-      {google && (
-        <>
-          <p className={estilos.separador}>{t("o")}</p>
-          <BotonGoogle desdeRegistro={false} />
-        </>
-      )}
-
-      <p className={estilos.pie}>
+      <p className={acceso.alPie}>
         {t("sinCuenta")}{" "}
         <Link href="/registro" className={estilos.enlace}>
           {t("crearCuenta")}

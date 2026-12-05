@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import acceso from "../../../componentes/acceso.module.css";
 import { Aviso } from "../../../componentes/Aviso";
 import { Campo } from "../../../componentes/Campo";
 import estilos from "../../../componentes/formulario.module.css";
@@ -27,7 +28,7 @@ export function FormularioRecuperar() {
       <div className={estilos.formulario}>
         <Aviso tipo="exito">{t("enviado", { email })}</Aviso>
         <p className={estilos.ayuda}>{t("caduca")}</p>
-        <p className={estilos.pie}>
+        <p className={acceso.alPie}>
           <Link href="/acceso" className={estilos.enlace}>
             {t("volver")}
           </Link>
@@ -51,7 +52,7 @@ export function FormularioRecuperar() {
           {t("enviar")}
         </button>
       </form>
-      <p className={estilos.pie}>
+      <p className={acceso.alPie}>
         <Link href="/acceso" className={estilos.enlace}>
           {t("volver")}
         </Link>

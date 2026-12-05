@@ -3,6 +3,7 @@ import { LONGITUD_MINIMA_CONTRASENA, VERSION_TERMINOS } from "@inquilinus/contra
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import acceso from "../../../componentes/acceso.module.css";
 import { Aviso } from "../../../componentes/Aviso";
 import { BotonGoogle } from "../../../componentes/BotonGoogle";
 import { Campo } from "../../../componentes/Campo";
@@ -26,6 +27,8 @@ export function FormularioRegistro({
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<ClaveError | null>(errorInicial);
   const [enviadoA, setEnviadoA] = useState<string | null>(null);
+  const [reenviando, setReenviando] = useState(false);
+  const [reenviado, setReenviado] = useState(false);
 
   const corta = contrasena.length > 0 && contrasena.length < LONGITUD_MINIMA_CONTRASENA;
 
@@ -43,28 +46,83 @@ export function FormularioRegistro({
       callbackURL: "/acceso",
     });
     setEnviando(false);
-    if (error) setError(claveDeError(error.code));
-    else setEnviadoA(email);
+    if (error) return setError(claveDeError(error.code));
+    setContrasena("");
+    setEnviadoA(email);
+  };
+
+  // R2: otro email de confirmación, por si el primero no llega.
+  const reenviar = async () => {
+    if (!enviadoA) return;
+    setReenviando(true);
+    await clienteAuth.sendVerificationEmail({ email: enviadoA, callbackURL: "/acceso" });
+    setReenviando(false);
+    setReenviado(true);
   };
 
   if (enviadoA) {
     return (
-      <div className={estilos.formulario}>
-        <Aviso tipo="exito">{t("revisaEmail", { email: enviadoA })}</Aviso>
-        <p className={estilos.ayuda}>{t("revisaSpam")}</p>
-        <p className={estilos.pie}>
-          <Link href="/acceso" className={estilos.enlace}>
-            {t("irAcceso")}
-          </Link>
+      <div className={acceso.enviado} role="status">
+        <h2 className={acceso.tituloEnviado}>{t("enviadoTitulo")}</h2>
+        <p className={acceso.textoEnviado}>
+          {t.rich("revisaEmail", { email: enviadoA, negrita: (texto) => <strong>{texto}</strong> })}
         </p>
+        <p className={estilos.ayuda}>{t("revisaSpam")}</p>
+        {reenviado && <Aviso tipo="exito">{t("reenviado", { email: enviadoA })}</Aviso>}
+        <div className={acceso.accionesEnviado}>
+          {!reenviado && (
+            <button type="button" className={estilos.botonSecundario} onClick={reenviar} disabled={reenviando}>
+              {reenviando ? t("reenviando") : t("reenviar")}
+            </button>
+          )}
+          <button
+            type="button"
+            className={estilos.botonEnlace}
+            onClick={() => {
+              setEnviadoA(null);
+              setReenviado(false);
+            }}
+          >
+            {t("corregir")}
+          </button>
+        </div>
       </div>
     );
   }
+
+  // R4: la casilla vale para Google y para el email; con Google va antes que los dos (R4b).
+  const casilla = (
+    <label className={estilos.casilla}>
+      <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} required />
+      <span>
+        {t.rich("aceptoTerminos", {
+          privacidad: (texto) => (
+            <Link href="/privacidad" target="_blank" className={estilos.enlace}>
+              {texto}
+            </Link>
+          ),
+          terminos: (texto) => (
+            <Link href="/terminos" target="_blank" className={estilos.enlace}>
+              {texto}
+            </Link>
+          ),
+        })}
+      </span>
+    </label>
+  );
 
   return (
     <>
       <form className={estilos.formulario} onSubmit={registrar} noValidate>
         {error && <Aviso tipo="error">{te(error)}</Aviso>}
+        {google && (
+          <>
+            {casilla}
+            <BotonGoogle desdeRegistro deshabilitado={!acepta} />
+            {!acepta && <p className={estilos.ayuda}>{t("googleAcepta")}</p>}
+            <p className={`${estilos.separador} ${acceso.separador}`}>{t("oConEmail")}</p>
+          </>
+        )}
         <Campo
           etiqueta={t("email")}
           type="email"
@@ -91,37 +149,13 @@ export function FormularioRegistro({
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
         />
-        <label className={estilos.casilla}>
-          <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} required />
-          <span>
-            {t.rich("aceptoTerminos", {
-              privacidad: (texto) => (
-                <Link href="/privacidad" target="_blank" className={estilos.enlace}>
-                  {texto}
-                </Link>
-              ),
-              terminos: (texto) => (
-                <Link href="/terminos" target="_blank" className={estilos.enlace}>
-                  {texto}
-                </Link>
-              ),
-            })}
-          </span>
-        </label>
+        {!google && casilla}
         <button type="submit" className={estilos.boton} disabled={!acepta || corta || enviando}>
           {enviando ? t("creando") : t("crear")}
         </button>
       </form>
 
-      {google && (
-        <>
-          <p className={estilos.separador}>{t("o")}</p>
-          <BotonGoogle desdeRegistro deshabilitado={!acepta} />
-          {!acepta && <p className={estilos.ayuda}>{t("googleAcepta")}</p>}
-        </>
-      )}
-
-      <p className={estilos.pie}>
+      <p className={acceso.alPie}>
         {t("yaTienes")}{" "}
         <Link href="/acceso" className={estilos.enlace}>
           {t("entrar")}

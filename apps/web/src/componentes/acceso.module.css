@@ -1,0 +1,177 @@
+/* Registro, acceso, recuperación y nueva contraseña (spec 008, R4b). */
+
+.pagina {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.principal {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+  align-content: start;
+  gap: 40px;
+  padding: 40px 16px 64px;
+}
+
+@media (min-width: 880px) {
+  .principal {
+    padding-top: 64px;
+  }
+
+  .principal[data-con-lateral] {
+    grid-template-columns: minmax(0, 420px) minmax(0, 320px);
+    align-items: start;
+    gap: 96px;
+  }
+}
+
+.columna {
+  display: grid;
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.subtitulo {
+  margin: 0 0 28px;
+  color: var(--texto-suave);
+}
+
+/* «¿Ya tienes cuenta? Entrar», alineado con el formulario. */
+.alPie {
+  margin: 28px 0 0;
+  color: var(--texto-suave);
+}
+
+/* Los tres pasos de después del registro: una secuencia, con el hilo que los une. */
+.despues {
+  display: grid;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid var(--borde);
+}
+
+@media (min-width: 880px) {
+  .despues {
+    /* A la altura del título. */
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.tituloDespues {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+
+.pasos {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 14px;
+  padding-bottom: 24px;
+  counter-increment: paso;
+}
+
+.paso:last-child {
+  padding-bottom: 0;
+}
+
+.paso::before {
+  content: counter(paso);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-paso);
+  border-radius: 50%;
+  background: var(--fondo);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El hilo, del círculo de un paso al del siguiente. */
+.paso:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 36px;
+  bottom: 4px;
+  left: 15px;
+  width: 2px;
+  background: var(--borde);
+}
+
+.paso:nth-child(1) {
+  --color-paso: var(--reparto-1);
+}
+
+.paso:nth-child(2) {
+  --color-paso: var(--reparto-2);
+}
+
+.paso:nth-child(3) {
+  --color-paso: var(--reparto-3);
+}
+
+.nombrePaso {
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.textoPaso {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+/* «Revisa tu email», tras registrarse (R2). */
+.enviado {
+  display: grid;
+  gap: 16px;
+}
+
+.tituloEnviado {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.textoEnviado {
+  margin: 0;
+}
+
+.textoEnviado strong {
+  overflow-wrap: anywhere;
+}
+
+.accionesEnviado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* «o con tu email» dentro del formulario: el hueco ya lo pone la rejilla. */
+.columna .separador {
+  margin: 4px 0;
+}

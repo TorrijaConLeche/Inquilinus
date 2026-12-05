@@ -50,13 +50,33 @@
     "aceptoTerminos": "I have read and accept the <privacidad>privacy policy</privacidad> and the <terminos>terms of use</terminos>.",
     "crear": "Create account",
     "creando": "Creating account…",
-    "o": "or",
-    "googleAcepta": "To continue with Google, first accept the privacy policy and the terms.",
+    "googleAcepta": "Tick the box above to continue with Google.",
     "yaTienes": "Already have an account?",
     "entrar": "Sign in",
-    "revisaEmail": "We've sent an email to {email}. Click the link to confirm your account and get started.",
+    "revisaEmail": "We have sent a link to <negrita>{email}</negrita>. Click it to confirm your account and get started.",
     "revisaSpam": "If you don't see it in a few minutes, check your spam folder.",
-    "irAcceso": "Go to sign in"
+    "irAcceso": "Go to sign in",
+    "oConEmail": "or with your email",
+    "despuesTitulo": "What comes next",
+    "pasos": {
+      "email": {
+        "titulo": "Confirm your email",
+        "texto": "You get a link: click it and you are in. With Google there is no need."
+      },
+      "inmueble": {
+        "titulo": "Add your property",
+        "texto": "Its rooms and who lives in each one, with their move-in date."
+      },
+      "factura": {
+        "titulo": "Upload your first bill",
+        "texto": "AI reads it and splits it by days. You check it before charging."
+      }
+    },
+    "enviadoTitulo": "Check your email",
+    "reenviar": "Resend the email",
+    "reenviando": "Resending…",
+    "reenviado": "We have sent another email to {email}.",
+    "corregir": "I used the wrong email"
   },
   "Acceso": {
     "titulo": "Sign in to your account",
@@ -67,7 +87,6 @@
     "olvidada": "Forgot your password?",
     "entrar": "Sign in",
     "entrando": "Signing in…",
-    "o": "or",
     "google": "Continue with Google",
     "sinCuenta": "Don't have an account?",
     "crearCuenta": "Create account",
@@ -85,7 +104,8 @@
     "codigoEmail": "Code from the email",
     "codigoEmailAyuda": "Enter the 6-digit code we've emailed you. It expires in 5 minutes; if you don't see it, check spam.",
     "codigoEmailEnviado": "We've sent a code to your email.",
-    "reenviarCodigo": "Send me another code"
+    "reenviarCodigo": "Send me another code",
+    "oConEmail": "or with your email"
   },
   "Recuperar": {
     "titulo": "Recover your password",
