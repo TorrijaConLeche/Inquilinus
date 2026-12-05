@@ -5,23 +5,26 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Aviso } from "../../../componentes/Aviso";
+import { BarraReparto, ConTramo, tramosReparto } from "../../../componentes/BarraReparto";
 import { NombreGasto, PuntoColor } from "../../../componentes/ColorGasto";
 import formulario from "../../../componentes/formulario.module.css";
+import { Marca } from "../../../componentes/Marca";
 import { Timeline, type SeleccionTimeline } from "../../../componentes/timeline/Timeline";
 import { Ventana } from "../../../componentes/Ventana";
-import { Marca } from "../../../componentes/Marca";
 import { formatoEuros } from "../../../lib/dinero";
-import { formatoFecha, formatoMes } from "../../../lib/fechas";
+import { formatoDiaMes, formatoFecha, formatoMes } from "../../../lib/fechas";
+import { mesDeConcepto } from "../../../lib/panel";
 import { guardarPreferencia } from "../../../lib/preferencias";
+import { lineasPagadas, lineasPendientes } from "../../../lib/vista";
 import estilos from "./vista.module.css";
 
 type Cobro = VistaInquilino["cobros"][number];
 type Gasto = VistaInquilino["gastos"][number];
 
 /**
- * Vista del inquilino (spec 004, R5–R12): lo que le falta por pagar, su
- * timeline (con su fila resaltada y solo su dinero), y su histórico con
- * filtros: cobros, gastos con el cálculo por tramos, liquidaciones y fianza.
+ * Vista del inquilino (spec 004, R5–R12), como un recibo: arriba lo que le falta por
+ * pagar, cosa a cosa y con el cálculo de cada una; debajo, lo ya pagado con filtros, y
+ * al final, plegada, la línea de tiempo con su fila resaltada y solo su dinero.
  * Nunca lo de los demás (R7b).
  */
 export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; token: string; hoy: string }) {
@@ -29,11 +32,13 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
   const idioma = useLocale();
   const router = useRouter();
   const [abierta, setAbierta] = useState<SeleccionTimeline | null>(null);
+  const [verTimeline, setVerTimeline] = useState(false);
   const [tipo, setTipo] = useState<string>("todo");
   const [desde, setDesde] = useState("");
   const [hasta, setHasta] = useState("");
   const euros = (c: number) => formatoEuros(c, idioma);
   const tipoDe = (id: string | null) => vista.timeline.tiposGasto.find((tg) => tg.id === id);
+  const mesActual = hoy.slice(0, 7);
 
   // R12: el idioma del navegador, o el elegido aquí (se recuerda en este navegador).
   const cambiarIdioma = (nuevo: string) => {
@@ -41,80 +46,26 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
     router.refresh();
   };
 
-  // R6 y R6b: su histórico, lo más reciente primero, con filtros por tipo y fechas.
-  const elementos: { clave: string; fecha: string; tipo: string; contenido: ReactNode }[] = [
-    ...vista.cobros.map((c) => ({ clave: `c-${c.id}`, fecha: c.fechaCobro, tipo: "alquiler", contenido: <ElementoCobro cobro={c} /> })),
-    ...vista.gastos.map((g) => ({
-      clave: `g-${g.parteId}`,
-      fecha: g.periodoFin,
-      tipo: g.tipoGastoId ?? "",
-      contenido: <ElementoGasto gasto={g} vista={vista} token={token} />,
-    })),
-    ...vista.liquidaciones.map((l) => ({
-      clave: `l-${l.id}`,
-      fecha: `${l.mes}-28`,
-      tipo: "liquidaciones",
-      contenido: (
-        <Plegable
-          titulo={l.nombre}
-          importe={euros(l.total)}
-          estado={
-            l.estado === "pagada" ? (
-              <span className={estilos.pagado}>{t("estados.pagada")}</span>
-            ) : (
-              <span className={estilos.pendiente}>
-                {t(`estados.${l.estado}`)}
-                {l.estado === "parcial" && ` · ${t("falta", { importe: euros(l.pendiente) })}`}
-              </span>
-            )
-          }
-        >
-          <ul className={estilos.lineas}>
-            {vista.gastos
-              .filter((g) => g.liquidacionId === l.id)
-              .map((g) => (
-                <li key={g.parteId}>
-                  <NombreGasto nombre={tipoDe(g.tipoGastoId)?.nombre ?? t("gasto")} color={tipoDe(g.tipoGastoId)?.color} />{" "}
-                  {t("periodo", { desde: formatoFecha(g.periodoInicio, idioma), hasta: formatoFecha(g.periodoFin, idioma) })}:{" "}
-                  <strong>{euros(g.importe)}</strong>
-                </li>
-              ))}
-          </ul>
-        </Plegable>
-      ),
-    })),
-    ...(vista.fianza
-      ? [
-          {
-            clave: "fianza",
-            fecha: vista.fianza.devueltaEn ?? vista.fianza.recibidaEn ?? "0000-00-00",
-            tipo: "fianza",
-            contenido: (
-              <Plegable titulo={t("fianza")} importe={euros(vista.fianza.importe)} estado={null}>
-                <ul className={estilos.lineas}>
-                  {vista.fianza.recibidaEn && <li>{t("fianzaRecibida", { fecha: formatoFecha(vista.fianza.recibidaEn, idioma) })}</li>}
-                  {vista.fianza.devueltaEn && (
-                    <li>
-                      {t("fianzaDevuelta", {
-                        fecha: formatoFecha(vista.fianza.devueltaEn, idioma),
-                        importe: euros(vista.fianza.importeDevuelto ?? 0),
-                      })}
-                    </li>
-                  )}
-                </ul>
-              </Plegable>
-            ),
-          },
-        ]
-      : []),
-  ]
-    .filter((e) => (tipo === "todo" ? true : e.tipo === tipo))
-    .filter((e) => (!desde || e.fecha >= desde) && (!hasta || e.fecha <= hasta))
-    .sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
+  const pendientes = lineasPendientes(vista, mesActual);
+
+  // R6 y R6b: lo pagado, lo más reciente primero, con filtros por tipo y fechas.
+  const todasPagadas = lineasPagadas(vista);
+  const pagadas = todasPagadas
+    .filter((l) => tipo === "todo" || l.filtro === tipo)
+    .filter((l) => (!desde || l.fecha >= desde) && (!hasta || l.fecha <= hasta));
 
   const tiposConGasto = vista.timeline.tiposGasto.filter((tg) => vista.gastos.some((g) => g.tipoGastoId === tg.id));
   const cobroAbierto = abierta?.tipo === "alquiler" ? vista.cobros.find((c) => abierta.cobroIds.includes(c.id)) : undefined;
   const gastoAbierto = abierta?.tipo === "factura" ? vista.gastos.find((g) => g.facturaId === abierta.facturaId) : undefined;
+
+  const tituloGasto = (g: Gasto) => (
+    <>
+      <NombreGasto nombre={tipoDe(g.tipoGastoId)?.nombre ?? t("gasto")} color={tipoDe(g.tipoGastoId)?.color} />
+      <span className={estilos.cuando}>
+        {t("periodo", { desde: formatoFecha(g.periodoInicio, idioma), hasta: formatoFecha(g.periodoFin, idioma) })}
+      </span>
+    </>
+  );
 
   return (
     <main className={estilos.pagina}>
@@ -137,53 +88,145 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
       {/* R11b */}
       {vista.inmueble.bloqueado && <Aviso tipo="info">{t("bloqueado")}</Aviso>}
 
-      {/* R5 */}
-      <section className={estilos.pendienteTarjeta} aria-labelledby="titulo-pendiente">
-        <h2 id="titulo-pendiente" className={estilos.suave}>
-          {t("pendiente")}
-        </h2>
-        <strong className={estilos.cifra}>{euros(vista.pendiente)}</strong>
-        {vista.pendiente === 0 && <span className={estilos.pagado}>{t("alDia")}</span>}
-      </section>
-
-      <Timeline datos={vista.timeline} hoy={hoy} alPulsar={setAbierta} resaltado={vista.inquilino.id} />
-
-      <section className={estilos.tarjeta} aria-labelledby="titulo-historico">
-        <h2 id="titulo-historico">{t("historico")}</h2>
-        <div className={estilos.filtros}>
-          <label className={formulario.campo}>
-            <span className={formulario.etiqueta}>{t("filtroTipo")}</span>
-            <select className={formulario.entrada} value={tipo} onChange={(e) => setTipo(e.target.value)}>
-              <option value="todo">{t("todo")}</option>
-              <option value="alquiler">{t("alquiler")}</option>
-              {tiposConGasto.map((tg) => (
-                <option key={tg.id} value={tg.id}>
-                  {tg.nombre}
-                </option>
-              ))}
-              {vista.liquidaciones.length > 0 && <option value="liquidaciones">{t("liquidaciones")}</option>}
-              {vista.fianza && <option value="fianza">{t("fianza")}</option>}
-            </select>
-          </label>
-          <label className={formulario.campo}>
-            <span className={formulario.etiqueta}>{t("desde")}</span>
-            <input type="date" className={formulario.entrada} value={desde} onChange={(e) => setDesde(e.target.value)} />
-          </label>
-          <label className={formulario.campo}>
-            <span className={formulario.etiqueta}>{t("hasta")}</span>
-            <input type="date" className={formulario.entrada} value={hasta} onChange={(e) => setHasta(e.target.value)} />
-          </label>
+      {/* R5: el total y, debajo, cada cosa que falta; lo atrasado primero. */}
+      <section className={estilos.recibo} aria-labelledby="titulo-pendiente">
+        <div className={estilos.total}>
+          <h2 id="titulo-pendiente" className={estilos.etiquetaTotal}>
+            {t("pendiente")}
+          </h2>
+          <strong className={estilos.cifra}>{euros(vista.pendiente)}</strong>
+          {vista.pendiente === 0 && <span className={estilos.pagado}>{t("alDia")}</span>}
         </div>
-        {elementos.length === 0 ? (
-          <p className={estilos.suave}>{t("nada")}</p>
-        ) : (
-          <ul className={estilos.lista}>
-            {elementos.map((e) => (
-              <li key={e.clave}>{e.contenido}</li>
+        {pendientes.length > 0 && (
+          <ul className={estilos.lineasRecibo}>
+            {pendientes.map((l) => (
+              <li key={l.clave}>
+                <Linea
+                  titulo={
+                    l.tipo === "alquiler" ? (
+                      <>
+                        <span className={estilos.conPunto}>
+                          <PuntoColor color="alquiler" />
+                          {t("alquiler")}
+                        </span>
+                        <span className={estilos.cuando}>{mesDeConcepto(l.mes, mesActual, idioma)}</span>
+                      </>
+                    ) : l.tipo === "gasto" ? (
+                      tituloGasto(l.gasto)
+                    ) : (
+                      <span>{l.liquidacion.nombre}</span>
+                    )
+                  }
+                  atrasado={l.atrasado}
+                  importe={euros(l.importe)}
+                >
+                  {l.tipo === "alquiler" ? (
+                    <DetalleCobro cobro={l.cobro} />
+                  ) : l.tipo === "gasto" ? (
+                    <DetalleGasto gasto={l.gasto} vista={vista} token={token} />
+                  ) : (
+                    <GastosDeLiquidacion gastos={l.gastos} vista={vista} />
+                  )}
+                </Linea>
+              </li>
             ))}
           </ul>
         )}
       </section>
+
+      {/* R6 y R6b */}
+      <section className={estilos.seccion} aria-labelledby="titulo-pagado">
+        <h2 id="titulo-pagado" className={estilos.tituloSeccion}>
+          {t("yaPagado")}
+        </h2>
+        {todasPagadas.length === 0 ? (
+          <p className={estilos.suave}>{t("nadaPagado")}</p>
+        ) : (
+          <>
+            <div className={estilos.filtros}>
+              <label className={formulario.campo}>
+                <span className={formulario.etiqueta}>{t("filtroTipo")}</span>
+                <select className={formulario.entrada} value={tipo} onChange={(e) => setTipo(e.target.value)}>
+                  <option value="todo">{t("todo")}</option>
+                  <option value="alquiler">{t("alquiler")}</option>
+                  {tiposConGasto.map((tg) => (
+                    <option key={tg.id} value={tg.id}>
+                      {tg.nombre}
+                    </option>
+                  ))}
+                  {vista.liquidaciones.length > 0 && <option value="liquidaciones">{t("liquidaciones")}</option>}
+                  {vista.fianza && <option value="fianza">{t("fianza")}</option>}
+                </select>
+              </label>
+              <label className={formulario.campo}>
+                <span className={formulario.etiqueta}>{t("desde")}</span>
+                <input type="date" className={formulario.entrada} value={desde} onChange={(e) => setDesde(e.target.value)} />
+              </label>
+              <label className={formulario.campo}>
+                <span className={formulario.etiqueta}>{t("hasta")}</span>
+                <input type="date" className={formulario.entrada} value={hasta} onChange={(e) => setHasta(e.target.value)} />
+              </label>
+            </div>
+            {pagadas.length === 0 ? (
+              <p className={estilos.suave}>{t("nada")}</p>
+            ) : (
+              <ul className={estilos.lineasPagadas}>
+                {pagadas.map((l) => (
+                  <li key={l.clave}>
+                    {l.tipo === "alquiler" ? (
+                      <Linea
+                        titulo={
+                          <span className={estilos.conPunto}>
+                            <PuntoColor color="alquiler" />
+                            {t("alquilerDe", { mes: formatoMes(l.cobro.mes, idioma) })}
+                          </span>
+                        }
+                        importe={euros(l.cobro.importe)}
+                        estado={<EstadoPago pagadoEn={l.cobro.pagadoEn} />}
+                      >
+                        <DetalleCobro cobro={l.cobro} />
+                      </Linea>
+                    ) : l.tipo === "gasto" ? (
+                      <Linea titulo={tituloGasto(l.gasto)} importe={euros(l.gasto.importe)} estado={<EstadoPago pagadoEn={l.gasto.pagadoEn} />}>
+                        <DetalleGasto gasto={l.gasto} vista={vista} token={token} />
+                      </Linea>
+                    ) : l.tipo === "liquidacion" ? (
+                      <Linea
+                        titulo={<span>{l.liquidacion.nombre}</span>}
+                        importe={euros(l.liquidacion.total)}
+                        estado={<span className={estilos.pagado}>{t("estados.pagada")}</span>}
+                      >
+                        <GastosDeLiquidacion gastos={l.gastos} vista={vista} />
+                      </Linea>
+                    ) : (
+                      <Linea titulo={<span>{t("fianza")}</span>} importe={euros(l.fianza.importe)}>
+                        <ul className={estilos.lineas}>
+                          {l.fianza.recibidaEn && <li>{t("fianzaRecibida", { fecha: formatoFecha(l.fianza.recibidaEn, idioma) })}</li>}
+                          {l.fianza.devueltaEn && (
+                            <li>
+                              {t("fianzaDevuelta", {
+                                fecha: formatoFecha(l.fianza.devueltaEn, idioma),
+                                importe: euros(l.fianza.importeDevuelto ?? 0),
+                              })}
+                            </li>
+                          )}
+                        </ul>
+                      </Linea>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </section>
+
+      {/* R6d: la línea de tiempo, plegada al final. Se monta al abrirla, con su ancho real. */}
+      <details className={estilos.plegadoTimeline} onToggle={(e) => setVerTimeline(e.currentTarget.open)}>
+        <summary className={estilos.resumenTimeline}>{t("verTimeline")}</summary>
+        <p className={estilos.suave}>{t("timelineAyuda")}</p>
+        {verTimeline && <Timeline datos={vista.timeline} hoy={hoy} alPulsar={setAbierta} resaltado={vista.inquilino.id} />}
+      </details>
 
       <p className={estilos.pie}>{t("pie")}</p>
 
@@ -207,12 +250,29 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
   );
 }
 
-/** Una línea del histórico que se despliega en su detalle. */
-function Plegable({ titulo, importe, estado, children }: { titulo: ReactNode; importe: string; estado: ReactNode; children: ReactNode }) {
+/** Una línea que se despliega en su detalle: qué es (y si va atrasado), su importe y su estado. */
+function Linea({
+  titulo,
+  importe,
+  estado,
+  atrasado = false,
+  children,
+}: {
+  titulo: ReactNode;
+  importe: string;
+  estado?: ReactNode;
+  atrasado?: boolean;
+  children: ReactNode;
+}) {
+  const t = useTranslations("Vista");
   return (
     <details className={estilos.elemento}>
       <summary className={estilos.resumen}>
-        <span className={estilos.concepto}>{titulo}</span>
+        <span className={estilos.concepto}>
+          {titulo}
+          {/* R5: lo atrasado lo dice en texto, no solo con el color. */}
+          {atrasado && <span className={estilos.atrasado}>{t("atrasado")}</span>}
+        </span>
         <span className={estilos.derecha}>
           <strong className={estilos.importe}>{importe}</strong>
           {estado}
@@ -230,24 +290,6 @@ function EstadoPago({ pagadoEn }: { pagadoEn: string | null }) {
     <span className={estilos.pagado}>{t("pagadoEl", { fecha: formatoFecha(pagadoEn, idioma) })}</span>
   ) : (
     <span className={estilos.pendiente}>{t("estados.pendiente")}</span>
-  );
-}
-
-function ElementoCobro({ cobro }: { cobro: Cobro }) {
-  const t = useTranslations("Vista");
-  const idioma = useLocale();
-  return (
-    <Plegable
-      titulo={
-        <>
-          <PuntoColor color="alquiler" /> {t("alquilerDe", { mes: formatoMes(cobro.mes, idioma) })}
-        </>
-      }
-      importe={formatoEuros(cobro.importe, idioma)}
-      estado={<EstadoPago pagadoEn={cobro.pagadoEn} />}
-    >
-      <DetalleCobro cobro={cobro} />
-    </Plegable>
   );
 }
 
@@ -272,56 +314,48 @@ function DetalleCobro({ cobro }: { cobro: Cobro }) {
   );
 }
 
-function ElementoGasto({ gasto, vista, token }: { gasto: Gasto; vista: VistaInquilino; token: string }) {
-  const t = useTranslations("Vista");
-  const idioma = useLocale();
-  const tipo = vista.timeline.tiposGasto.find((tg) => tg.id === gasto.tipoGastoId);
-  return (
-    <Plegable
-      titulo={
-        <>
-          <NombreGasto nombre={tipo?.nombre ?? t("gasto")} color={tipo?.color} />{" "}
-          <span className={estilos.suave}>
-            {t("periodo", { desde: formatoFecha(gasto.periodoInicio, idioma), hasta: formatoFecha(gasto.periodoFin, idioma) })}
-          </span>
-        </>
-      }
-      importe={formatoEuros(gasto.importe, idioma)}
-      estado={<EstadoPago pagadoEn={gasto.pagadoEn} />}
-    >
-      <DetalleGasto gasto={gasto} vista={vista} token={token} />
-    </Plegable>
-  );
-}
-
-/** R6, R7 y R8: total de la factura, su parte, sus días, el cálculo por tramos y el PDF si se puede. */
+/**
+ * R6, R7 y R8: total de la factura, la barra de sus tramos de días (docs/estilo.md),
+ * cada tramo con quién estaba y su parte, su total y el PDF si se puede.
+ */
 function DetalleGasto({ gasto, vista, token }: { gasto: Gasto; vista: VistaInquilino; token: string }) {
   const t = useTranslations("Vista");
   const idioma = useLocale();
   const euros = (c: number) => formatoEuros(c, idioma);
   const liquidacion = vista.liquidaciones.find((l) => l.id === gasto.liquidacionId);
-  const dia = (f: string) => formatoFecha(f, idioma);
+  // Los tramos caen dentro del periodo de la factura, que ya lleva el año: aquí, solo día y mes.
+  const dia = (f: string) => formatoDiaMes(f, idioma);
+  const dias = gasto.tramos.map((tr) => tr.dias);
+  const tramos = tramosReparto(dias);
+  const lista = new Intl.ListFormat(idioma === "en" ? "en-GB" : "es-ES", { type: "conjunction" });
   return (
-    <ul className={estilos.lineas}>
-      <li>{t("totalFactura", { importe: euros(gasto.importeFactura) })}</li>
-      {gasto.tramos.map((tr) => (
-        <li key={tr.desde}>
-          {t(tr.conQuien.length === 0 ? "tramoSolo" : "tramo", {
-            desde: dia(tr.desde),
-            hasta: dia(tr.hasta),
-            // «tú, Bruno y Carla».
-            con: new Intl.ListFormat(idioma === "en" ? "en-GB" : "es-ES", { type: "conjunction" }).format([t("tu"), ...tr.conQuien]),
-            importe: euros(tr.importe),
-          })}
+    <div className={estilos.calculo}>
+      <p className={estilos.suave}>{t("totalFactura", { importe: euros(gasto.importeFactura) })}</p>
+      {gasto.tramos.length > 1 && <BarraReparto partes={dias} sinOcupar={0} fina />}
+      <ul className={estilos.lineas}>
+        {gasto.tramos.map((tr, i) => (
+          <li key={tr.desde}>
+            <ConTramo tramo={gasto.tramos.length > 1 ? (tramos[i] ?? null) : null}>
+              <span>
+                {t(tr.conQuien.length === 0 ? "tramoSolo" : "tramo", {
+                  desde: dia(tr.desde),
+                  hasta: dia(tr.hasta),
+                  // «tú, Bruno y Carla».
+                  con: lista.format([t("tu"), ...tr.conQuien]),
+                  importe: euros(tr.importe),
+                })}
+              </span>
+            </ConTramo>
+          </li>
+        ))}
+        <li>
+          <strong>{t("tuParte", { importe: euros(gasto.importe), n: gasto.dias })}</strong> · <EstadoPago pagadoEn={gasto.pagadoEn} />
         </li>
-      ))}
-      <li>
-        <strong>{t("tuParte", { importe: euros(gasto.importe), n: gasto.dias })}</strong> · <EstadoPago pagadoEn={gasto.pagadoEn} />
-      </li>
-      {liquidacion && <li className={estilos.suave}>{t("enLiquidacion", { nombre: liquidacion.nombre })}</li>}
+        {liquidacion && <li className={estilos.suave}>{t("enLiquidacion", { nombre: liquidacion.nombre })}</li>}
+      </ul>
       {/* R8: el botón solo si la descarga está permitida. */}
       {vista.permiteDescarga && (
-        <li>
+        <div>
           <a
             href={`/api/publico/${token}/facturas/${gasto.facturaId}/pdf`}
             target="_blank"
@@ -330,8 +364,36 @@ function DetalleGasto({ gasto, vista, token }: { gasto: Gasto; vista: VistaInqui
           >
             {t("descargarPdf")}
           </a>
-        </li>
+        </div>
       )}
-    </ul>
+    </div>
+  );
+}
+
+/** Spec 011, R15: los gastos de una liquidación, con su parte y si está pagada. */
+function GastosDeLiquidacion({ gastos, vista }: { gastos: Gasto[]; vista: VistaInquilino }) {
+  const t = useTranslations("Vista");
+  const idioma = useLocale();
+  const tipoDe = (id: string | null) => vista.timeline.tiposGasto.find((tg) => tg.id === id);
+  return (
+    <div className={estilos.calculo}>
+      <p className={estilos.suave}>{t("gastosLiquidacion")}</p>
+      <ul className={estilos.lineas}>
+        {gastos.map((g) => (
+          <li key={g.parteId} className={estilos.lineaLiquidacion}>
+            <span>
+              <NombreGasto nombre={tipoDe(g.tipoGastoId)?.nombre ?? t("gasto")} color={tipoDe(g.tipoGastoId)?.color} />{" "}
+              <span className={estilos.cuando}>
+                {t("periodo", { desde: formatoFecha(g.periodoInicio, idioma), hasta: formatoFecha(g.periodoFin, idioma) })}
+              </span>
+            </span>
+            <span className={estilos.derecha}>
+              <strong className={estilos.importe}>{formatoEuros(g.importe, idioma)}</strong>
+              <EstadoPago pagadoEn={g.pagadoEn} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

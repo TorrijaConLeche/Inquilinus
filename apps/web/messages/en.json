@@ -873,11 +873,10 @@
     "noDisponibleTexto": "If you need to see your payments, ask your landlord for a new link.",
     "idioma": "Language",
     "hola": "Hi, {nombre}",
-    "intro": "This is everything that's yours at {inmueble}: what you still owe, your rent and your expenses, with how each one is calculated.",
+    "intro": "What you still owe at {inmueble} and how each amount was worked out.",
     "bloqueado": "This property isn't up to date: recent rent or expenses may be missing.",
     "pendiente": "You still owe",
     "alDia": "You're up to date ✓",
-    "historico": "Your activity",
     "filtroTipo": "What",
     "todo": "Everything",
     "alquiler": "Rent",
@@ -909,7 +908,13 @@
     "fianzaRecibida": "Received on {fecha}",
     "fianzaDevuelta": "Returned on {fecha}: {importe}",
     "pie": "Only you can see this page. If something doesn't add up, talk to your landlord.",
-    "tu": "you"
+    "tu": "you",
+    "atrasado": "overdue",
+    "yaPagado": "Already paid",
+    "nadaPagado": "Nothing paid yet.",
+    "verTimeline": "See the timeline",
+    "timelineAyuda": "Everyone’s stays in the flat and, for money, only yours.",
+    "gastosLiquidacion": "It includes:"
   },
   "Plan": {
     "titulo": "Your plan",
