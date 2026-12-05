@@ -21,6 +21,18 @@
   flex-wrap: wrap;
 }
 
+/* En el móvil el menú cabe en una línea junto al símbolo del logo (desde 375 px, también en inglés). */
+@media (max-width: 479px) {
+  .cabecera {
+    gap: 12px;
+  }
+
+  .navegacion {
+    gap: 10px;
+    font-size: 0.9375rem;
+  }
+}
+
 .navegacion a {
   color: var(--texto);
   text-decoration: none;

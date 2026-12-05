@@ -8,6 +8,13 @@
   overflow: hidden;
 }
 
+/* En el panel (spec 009, R2): 10 px de alto. */
+.fina {
+  height: 10px;
+  gap: 2px;
+  border-radius: 4px;
+}
+
 /* El ancho lo da flex-grow (el importe); un tramo muy pequeño se sigue viendo. */
 .barra > span {
   flex-basis: 0;
