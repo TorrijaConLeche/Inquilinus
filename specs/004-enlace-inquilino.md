@@ -13,6 +13,7 @@ La propietaria comparte con cada inquilino un enlace sin cuenta donde ve todo lo
 - **R2c** — Como solo se guarda el hash (R1), el enlace se copia o se envía al generarlo o al regenerarlo. Después, la ficha del inquilino muestra que tiene enlace, desde cuándo, hasta cuándo funciona y si permite la descarga; para volver a mandarlo, se regenera.
 - **R2d** — «Enviar por WhatsApp» abre WhatsApp con un mensaje que lleva el enlace, sin número: la propietaria elige el contacto (no se guardan datos de contacto, R9).
 - **R2e** — Un inquilino borrado (anonimizado, spec 007, R12) no puede tener enlace. Generar, revocar, regenerar y cambiar la descarga quedan en el histórico (spec 012, grupo Enlaces).
+- **R2f** — **Ver como lo ve el inquilino.** Como el enlace no se puede volver a copiar (R2c), la casilla «Enlace» de la ficha lleva «Ver como lo ve {nombre}», que abre su vista (R5–R12) dentro de la sesión de la propietaria, sin enlace: funciona tenga o no enlace, y aunque esté revocado o caducado. Arriba lleva una franja «Así ve {nombre} su enlace» con la vuelta a la ficha. La descarga de facturas se ve como la tenga su enlace (habilitada si no tiene) y el PDF va por la ruta de la propietaria. Solo la propietaria del inmueble (404 si no) y nunca de un inquilino borrado (R2e). No queda en el histórico: solo es mirar. En la web, `/vista-previa/<inmueble>/<inquilino>`, con `noindex`; en la API, `GET /inmuebles/<id>/inquilinos/<id>/vista`.
 - **R2b** — La propietaria podrá habilitar o deshabilitar la descarga de facturas en cada enlace. Por defecto está habilitada.
 - **R3** — El enlace funciona durante la estancia y hasta 3 meses después de la fecha de salida (inclusive). Si cambia la fecha de salida, la caducidad se recalcula.
 - **R3b** — La caducidad se calcula al consultar con la última salida del inquilino; si tiene una estancia sin salida, no caduca.
@@ -52,6 +53,8 @@ La propietaria comparte con cada inquilino un enlace sin cuenta donde ve todo lo
 | C10 | Cabeceras (R11) | Cualquier respuesta de la vista | Llevan las tres cabeceras |
 | C11 | Lo pendiente (R5, R6) | Datos de C5, hoy 2026-10-20, con el alquiler de septiembre y la luz repartida en octubre | Líneas: alquiler de septiembre 500 €, atrasado y primero, y luz 40 €; suman 540 €, el total. El agua, pagada, va en «Ya pagado» |
 | C12 | Liquidación a medias (R5) | Liquidación de luz 40 € (pagada) y agua 20 € (sin pagar) | Una sola línea de la liquidación con 20 €; ni la luz ni el agua salen sueltas, ni en lo pendiente ni en «Ya pagado» |
+| C13 | Ver como lo ve el inquilino (R2f) | La propietaria pide la vista de A, sin enlace generado | La misma vista que da el token de A (C1), con la descarga habilitada |
+| C14 | Aislamiento de la vista previa (R2f) | Otra usuaria pide la vista de A; o se pide la de un inquilino borrado | 404 |
 
 ## Fuera de alcance
 
@@ -67,3 +70,4 @@ La propietaria comparte con cada inquilino un enlace sin cuenta donde ve todo lo
 - [x] Vista pública en `apps/web`
 - [x] Tests C1–C10 y C7b (C3, con la caducidad de `enlacePorToken`)
 - [x] Vista como recibo de lo pendiente: cada cosa que falta arriba, «Ya pagado» con filtros y la línea de tiempo plegada al final (R5, R6, R6b, R6d), con la tarea 7.3c; tests C11 y C12
+- [x] Ver como lo ve el inquilino desde su ficha, sin enlace (R2f); tests C13 y C14

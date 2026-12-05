@@ -16,5 +16,5 @@ export default async function VistaInquilinoPagina({ params }: { params: Promise
   const vista = await vistaDe((await params).token);
   // R4: revocado, caducado o inexistente, el mismo mensaje (not-found.tsx).
   if (!vista) notFound();
-  return <VistaPublica vista={vista} token={(await params).token} hoy={hoyEnMadrid()} />;
+  return <VistaPublica vista={vista} rutaPdf={`/api/publico/${(await params).token}/facturas`} hoy={hoyEnMadrid()} />;
 }

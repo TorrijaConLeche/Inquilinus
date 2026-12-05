@@ -25,9 +25,10 @@ type Gasto = VistaInquilino["gastos"][number];
  * Vista del inquilino (spec 004, R5–R12), como un recibo: arriba lo que le falta por
  * pagar, cosa a cosa y con el cálculo de cada una; debajo, lo ya pagado con filtros, y
  * al final, plegada, la línea de tiempo con su fila resaltada y solo su dinero.
- * Nunca lo de los demás (R7b).
+ * Nunca lo de los demás (R7b). `rutaPdf`: la de las facturas con el enlace, o la de la
+ * propietaria en su vista previa (R2f).
  */
-export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; token: string; hoy: string }) {
+export function VistaPublica({ vista, rutaPdf, hoy }: { vista: VistaInquilino; rutaPdf: string; hoy: string }) {
   const t = useTranslations("Vista");
   const idioma = useLocale();
   const router = useRouter();
@@ -123,7 +124,7 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
                   {l.tipo === "alquiler" ? (
                     <DetalleCobro cobro={l.cobro} />
                   ) : l.tipo === "gasto" ? (
-                    <DetalleGasto gasto={l.gasto} vista={vista} token={token} />
+                    <DetalleGasto gasto={l.gasto} vista={vista} rutaPdf={rutaPdf} />
                   ) : (
                     <GastosDeLiquidacion gastos={l.gastos} vista={vista} />
                   )}
@@ -188,7 +189,7 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
                       </Linea>
                     ) : l.tipo === "gasto" ? (
                       <Linea titulo={tituloGasto(l.gasto)} importe={euros(l.gasto.importe)} estado={<EstadoPago pagadoEn={l.gasto.pagadoEn} />}>
-                        <DetalleGasto gasto={l.gasto} vista={vista} token={token} />
+                        <DetalleGasto gasto={l.gasto} vista={vista} rutaPdf={rutaPdf} />
                       </Linea>
                     ) : l.tipo === "liquidacion" ? (
                       <Linea
@@ -243,7 +244,7 @@ export function VistaPublica({ vista, token, hoy }: { vista: VistaInquilino; tok
           }
           alCerrar={() => setAbierta(null)}
         >
-          <DetalleGasto gasto={gastoAbierto} vista={vista} token={token} />
+          <DetalleGasto gasto={gastoAbierto} vista={vista} rutaPdf={rutaPdf} />
         </Ventana>
       )}
     </main>
@@ -318,7 +319,7 @@ function DetalleCobro({ cobro }: { cobro: Cobro }) {
  * R6, R7 y R8: total de la factura, la barra de sus tramos de días (docs/estilo.md),
  * cada tramo con quién estaba y su parte, su total y el PDF si se puede.
  */
-function DetalleGasto({ gasto, vista, token }: { gasto: Gasto; vista: VistaInquilino; token: string }) {
+function DetalleGasto({ gasto, vista, rutaPdf }: { gasto: Gasto; vista: VistaInquilino; rutaPdf: string }) {
   const t = useTranslations("Vista");
   const idioma = useLocale();
   const euros = (c: number) => formatoEuros(c, idioma);
@@ -357,7 +358,7 @@ function DetalleGasto({ gasto, vista, token }: { gasto: Gasto; vista: VistaInqui
       {vista.permiteDescarga && (
         <div>
           <a
-            href={`/api/publico/${token}/facturas/${gasto.facturaId}/pdf`}
+            href={`${rutaPdf}/${gasto.facturaId}/pdf`}
             target="_blank"
             rel="noopener noreferrer"
             className={formulario.botonSecundario}

@@ -864,7 +864,8 @@
     "revocar": "Revoke",
     "cancelar": "Cancel",
     "regenerarAviso": "A new link is created and the current one stops working.",
-    "revocarAviso": "The link will stop working. You can create another one whenever you like."
+    "revocarAviso": "The link will stop working. You can create another one whenever you like.",
+    "verComo": "See it as {nombre} does"
   },
   "Vista": {
     "marca": "inquilinus",
@@ -1005,5 +1006,10 @@
     "avisoFacturas": "{n, plural, one {(# bill to review)} other {(# bills to review)}}",
     "avisoCobros": "{n, plural, one {(# overdue payment)} other {(# overdue payments)}}",
     "cargando": "Loading…"
+  },
+  "VistaPrevia": {
+    "titulo": "Link preview",
+    "franja": "Preview: this is how {nombre} sees their link",
+    "volver": "Back to the tenant"
   }
 }

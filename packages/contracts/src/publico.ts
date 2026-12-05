@@ -97,4 +97,17 @@ export const rutasPublico = {
       },
     },
   },
+  '/inmuebles/{idInmueble}/inquilinos/{idInquilino}/vista': {
+    get: {
+      operationId: 'verVistaComoInquilino',
+      summary: 'La vista del inquilino para su propietaria, sin enlace: ver cómo la ve (R2f). Con sesión',
+      tags: ['Vista del inquilino'],
+      requestParams: { path: z.object({ idInmueble: z.uuid(), idInquilino: z.uuid() }) },
+      responses: {
+        '200': json(VistaInquilino, 'Su vista'),
+        '401': json(RespuestaError, 'Sin sesión'),
+        '404': json(RespuestaError, 'No es de la usuaria, no existe o está borrado'),
+      },
+    },
+  },
 } satisfies ZodOpenApiPathsObject;
