@@ -67,8 +67,9 @@ export function SubirFacturas({ inmuebleId }: { inmuebleId: string }) {
       rechazadas: [...descartados, ...fallidos, ...registro.datos.rechazadas.map((r) => r.nombre)],
       sinIa: registro.datos.sinIaPorLimite,
     });
-    // Spec 007, R16: lo subido queda por revisar; se pasa a esa vista para verlo.
-    if (registro.datos.facturas.length > 0) router.push(`${base}?vista=revisar`);
+    // Spec 007, R16: lo subido queda por revisar; se pasa a esa vista y (spec 003, R13b) se
+    // abre la ventana para revisar el lote una a una.
+    if (registro.datos.facturas.length > 0) router.push(`${base}?vista=revisar&lote=${registro.datos.lote}`);
     else router.refresh();
   };
 
