@@ -4,13 +4,14 @@
 // nunca lo que han pagado o deben (R7b), ni documentos ni contacto (R9).
 import type { DatosTimeline, VistaInquilino } from "@inquilinus/contracts";
 import { totalPendiente } from "@inquilinus/domain";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import type { Almacen } from "./almacen.ts";
 import type { ConexionBd } from "./bd/cliente.ts";
 import * as t from "./bd/esquema.ts";
 import { desgloseAlquiler, listarCobros } from "./cobros.ts";
-import { enlacePorToken } from "./enlaces.ts";
+import { enlacePorToken, enlacesVigentes } from "./enlaces.ts";
 import { urlPdfFactura } from "./facturas.ts";
+import { esSuyo } from "./inmuebles.ts";
 import { listarLiquidaciones } from "./liquidaciones.ts";
 import { partesDeGastos, verReparto } from "./repartos.ts";
 import { datosTimeline } from "./timeline.ts";
@@ -21,8 +22,35 @@ const nombreDePila = (nombre: string) => (/^Inquilino \d+$/.test(nombre) ? nombr
 /** R1–R11b: la vista del token, o null si el enlace no está disponible (sin decir por qué, R4). */
 export async function vistaInquilino(bd: ConexionBd, token: string, hoy: string): Promise<VistaInquilino | null> {
   const enlace = await enlacePorToken(bd, token, hoy);
-  if (!enlace) return null;
-  const { inquilinoId, inmuebleId } = enlace;
+  return enlace ? armarVista(bd, enlace) : null;
+}
+
+/**
+ * R2f: la misma vista para la propietaria, sin enlace, para ver cómo la ve el inquilino.
+ * Null si el inmueble no es suyo, el inquilino no es de él o está borrado (R2e).
+ * La descarga, como la tenga su enlace vigente; si no tiene, habilitada (R2b).
+ */
+export async function vistaParaPropietario(
+  bd: ConexionBd,
+  usuarioId: string,
+  inmuebleId: string,
+  inquilinoId: string,
+): Promise<VistaInquilino | null> {
+  if (!(await esSuyo(bd, usuarioId, inmuebleId))) return null;
+  const [inquilino] = await bd
+    .select({ anonimizado: t.inquilino.anonimizado })
+    .from(t.inquilino)
+    .where(and(eq(t.inquilino.id, inquilinoId), eq(t.inquilino.inmuebleId, inmuebleId)));
+  if (!inquilino || inquilino.anonimizado) return null;
+  const enlace = (await enlacesVigentes(bd, [inquilinoId])).get(inquilinoId);
+  return armarVista(bd, { inquilinoId, inmuebleId, permiteDescarga: enlace?.permiteDescarga ?? true });
+}
+
+/** Lo que ve el inquilino (R5–R11b): solo lo suyo. */
+async function armarVista(
+  bd: ConexionBd,
+  { inquilinoId, inmuebleId, permiteDescarga }: { inquilinoId: string; inmuebleId: string; permiteDescarga: boolean },
+): Promise<VistaInquilino> {
 
   const [[inmueble], inquilinos, cobrosInmueble, partesInmueble, liquidaciones, [fianza], timeline] = await Promise.all([
     bd.select({ nombre: t.inmueble.nombre, bloqueado: t.inmueble.bloqueado }).from(t.inmueble).where(eq(t.inmueble.id, inmuebleId)),
@@ -64,7 +92,7 @@ export async function vistaInquilino(bd: ConexionBd, token: string, hoy: string)
   return {
     inquilino: { id: inquilinoId, nombre: yo.nombre },
     inmueble: { nombre: inmueble!.nombre, bloqueado: inmueble!.bloqueado },
-    permiteDescarga: enlace.permiteDescarga,
+    permiteDescarga,
     // R5: alquiler y gastos sin pagar.
     pendiente: totalPendiente([
       ...cobros.map((c) => ({ id: c.id, inmuebleId, inquilinoId, tipo: "alquiler" as const, mes: c.mes, importe: c.importe, pagadoEn: c.pagadoEn })),

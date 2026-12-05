@@ -1,11 +1,12 @@
 // Rutas de los enlaces del inquilino (spec 004, R1–R2e). Cuelgan de
 // /inmuebles/:idInmueble: la sesión ya la exige el middleware de inmuebles;
 // aquí se comprueba que el inmueble es suyo.
-import { EdicionEnlace, type EnlaceGenerado, type EnlaceInquilino } from "@inquilinus/contracts";
+import { EdicionEnlace, type EnlaceGenerado, type EnlaceInquilino, type VistaInquilino } from "@inquilinus/contracts";
 import type { Context, Hono } from "hono";
 import type { ConexionBd } from "../bd/cliente.ts";
 import { cambiarDescarga, generarEnlace, regenerarEnlace, revocarEnlace } from "../enlaces.ts";
 import { esSuyo } from "../inmuebles.ts";
+import { vistaParaPropietario } from "../publico.ts";
 import { ids, leer, noEncontrado, type EntornoSesion } from "./comunes.ts";
 
 export function registrarRutasEnlaces(app: Hono<EntornoSesion>, { bd }: { bd: ConexionBd }) {
@@ -33,6 +34,15 @@ export function registrarRutasEnlaces(app: Hono<EntornoSesion>, { bd }: { bd: Co
     if (!v) return noEncontrado(c);
     const enlace = await cambiarDescarga(bd, v[0], v[1], (await leer(c, EdicionEnlace)).permiteDescarga);
     return enlace ? c.json<EnlaceInquilino>(enlace) : noEncontrado(c);
+  });
+
+  // R2f: su vista, para ver cómo la ve el inquilino. Sin enlace y sin dejar rastro en el histórico.
+  app.get("/inmuebles/:idInmueble/inquilinos/:idInquilino/vista", async (c) => {
+    const valores = ids(c, "idInmueble", "idInquilino");
+    const vista = valores && (await vistaParaPropietario(bd, c.get("usuarioId"), valores[0]!, valores[1]!));
+    if (!vista) return noEncontrado(c);
+    c.header("Cache-Control", "private, no-store");
+    return c.json<VistaInquilino>(vista);
   });
 
   app.delete(base, async (c) => {

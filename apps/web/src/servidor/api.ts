@@ -19,6 +19,7 @@ import {
   sincronizarInmuebles,
   verInmueble,
   vistaInquilino,
+  vistaParaPropietario,
   type MetodoDobleFactor,
 } from "@inquilinus/api";
 import type { CobrosDelMes, DatosTimeline, EstadoPlan, VistaInquilino, Factura, FiltrosHistorico, Historico, Inmueble, Inquilino, Liquidacion, Panel, ResumenInmueble, TipoGasto } from "@inquilinus/contracts";
@@ -119,6 +120,13 @@ export async function detalleDe(
 export async function vistaDe(token: string): Promise<VistaInquilino | null> {
   if (!dependencias.bd) return null;
   return vistaInquilino(dependencias.bd, token, hoyEnMadrid());
+}
+
+/** Spec 004, R2f: la vista de un inquilino para su propietaria, sin enlace; null si no es suyo o está borrado. */
+export async function vistaPreviaDe(usuario: UsuarioSesion, inmuebleId: string, inquilinoId: string): Promise<VistaInquilino | null> {
+  const uuid = /^[0-9a-f-]{36}$/i;
+  if (!dependencias.bd || !uuid.test(inmuebleId) || !uuid.test(inquilinoId)) return null;
+  return vistaParaPropietario(dependencias.bd, usuario.id, inmuebleId, inquilinoId);
 }
 
 /** Histórico del inmueble con filtros (spec 012), o null si no es suyo. */

@@ -226,6 +226,39 @@ describe("Spec 004 · vista del inquilino", () => {
     }
   });
 
+  it("C13 · ver como lo ve el inquilino: la propietaria ve la misma vista de A sin enlace", async () => {
+    const e = await escenario();
+    await pedir(`${e.base}/cobros/generar`, { cuerpo: { mes: "2026-09" }, cookie: e.cookie });
+    await e.factura(e.luz.id, "2026-09-01", "2026-09-30", 9_000);
+    const ruta = `${e.base}/inquilinos/${e.a.id}/vista`;
+    const r = await pedir(ruta, { cookie: e.cookie });
+    expect(r.headers.get("cache-control")).toBe("private, no-store");
+    const previa = await leerVista(r);
+    expect(previa.permiteDescarga).toBe(true);
+    // La misma que con su enlace.
+    expect(await leerVista(await e.vista(await e.enlace(e.a)))).toEqual(previa);
+    // Con la descarga deshabilitada en su enlace, la vista previa también.
+    await pedir(`${e.base}/inquilinos/${e.a.id}/enlace`, { metodo: "PATCH", cuerpo: { permiteDescarga: false }, cookie: e.cookie });
+    expect((await leerVista(await pedir(ruta, { cookie: e.cookie }))).permiteDescarga).toBe(false);
+    // Revocado el enlace, la propietaria la sigue viendo.
+    await pedir(`${e.base}/inquilinos/${e.a.id}/enlace`, { metodo: "DELETE", cookie: e.cookie });
+    expect((await leerVista(await pedir(ruta, { cookie: e.cookie }))).inquilino.id).toBe(e.a.id);
+  });
+
+  it("C14 · aislamiento de la vista previa: otra usuaria o un inquilino borrado, 404", async () => {
+    const e = await escenario();
+    const otra = await cuenta();
+    const ruta = `${e.base}/inquilinos/${e.a.id}/vista`;
+    expect((await pedir(ruta, { cookie: otra })).status).toBe(404);
+    expect((await pedir(ruta)).status).toBe(401);
+    // Un inquilino de otro inmueble, por la ruta de este.
+    const ajeno = await escenario();
+    expect((await pedir(`${e.base}/inquilinos/${ajeno.a.id}/vista`, { cookie: e.cookie })).status).toBe(404);
+    // R2e: uno borrado (anonimizado) no tiene vista.
+    await bd.update(t.inquilino).set({ anonimizado: true }).where(eq(t.inquilino.id, e.a.id));
+    expect((await pedir(ruta, { cookie: e.cookie })).status).toBe(404);
+  });
+
   it("spec 011, C9 · A ve su total de la liquidación y su estado, no el de los demás", async () => {
     const e = await escenario();
     const luz = await e.factura(e.luz.id, "2026-09-01", "2026-09-30", 9_000);

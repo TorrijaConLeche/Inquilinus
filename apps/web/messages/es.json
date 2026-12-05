@@ -864,7 +864,8 @@
     "revocar": "Revocar",
     "cancelar": "Cancelar",
     "regenerarAviso": "Se crea un enlace nuevo y el que tiene ahora deja de funcionar.",
-    "revocarAviso": "El enlace dejará de funcionar. Podrás generar otro cuando quieras."
+    "revocarAviso": "El enlace dejará de funcionar. Podrás generar otro cuando quieras.",
+    "verComo": "Ver como lo ve {nombre}"
   },
   "Vista": {
     "marca": "inquilinus",
@@ -1005,5 +1006,10 @@
     "avisoFacturas": "{n, plural, one {(# factura por revisar)} other {(# facturas por revisar)}}",
     "avisoCobros": "{n, plural, one {(# cobro atrasado)} other {(# cobros atrasados)}}",
     "cargando": "Cargando…"
+  },
+  "VistaPrevia": {
+    "titulo": "Vista previa del enlace",
+    "franja": "Vista previa: así ve {nombre} su enlace",
+    "volver": "Volver a la ficha"
   }
 }

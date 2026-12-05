@@ -1,6 +1,7 @@
 "use client";
 import type { EnlaceGenerado, Inquilino } from "@inquilinus/contracts";
 import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Aviso } from "../../../../componentes/Aviso";
@@ -14,7 +15,8 @@ import propias from "./detalle.module.css";
  * El enlace del inquilino (spec 004, R1–R3b). Como solo se guarda su hash, se
  * copia o se envía por WhatsApp al generarlo o regenerarlo (R2c); después se
  * ve que existe, hasta cuándo funciona y si permite descargar las facturas.
- * Es el panel de la casilla «Enlace» de la ficha del inquilino (spec 007, R16c).
+ * Es el panel de la casilla «Enlace» de la ficha del inquilino (spec 007, R16c). Siempre
+ * lleva «Ver como lo ve», su vista dentro de la sesión, sin enlace (R2f).
  */
 export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inmuebleId: string; nombreInmueble: string; inquilino: Inquilino }) {
   const t = useTranslations("Enlace");
@@ -167,6 +169,15 @@ export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inm
             </div>
           )}
         </>
+      )}
+
+      {/* R2f: ver su vista sin enlace, tenga o no; nunca de un inquilino borrado (R2e). */}
+      {!inquilino.anonimizado && (
+        <div>
+          <Link href={`/vista-previa/${inmuebleId}/${inquilino.id}`} className={formulario.botonSecundario}>
+            {t("verComo", { nombre: inquilino.nombre })}
+          </Link>
+        </div>
       )}
     </div>
   );

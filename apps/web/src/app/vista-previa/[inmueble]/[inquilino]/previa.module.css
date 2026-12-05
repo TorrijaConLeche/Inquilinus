@@ -1,0 +1,39 @@
+/* Spec 004, R2f: la franja de la vista previa de la propietaria. El inquilino no la ve. */
+
+.franja {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 8px 16px;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radio-control);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.volver:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.volver:focus-visible {
+  outline: 2px solid var(--sobre-primario);
+  outline-offset: 2px;
+}
