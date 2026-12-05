@@ -9,6 +9,7 @@ import formulario from "../../../componentes/formulario.module.css";
 import { clienteAuth } from "../../../lib/cliente-auth";
 import { claveDeError, type ClaveError } from "../../../lib/errores";
 import estilos from "../privado.module.css";
+import propias from "./ajustes.module.css";
 
 type Metodo = "app" | "email";
 
@@ -87,11 +88,13 @@ export function DobleFactor({ metodo, conContrasena }: { metodo: Metodo | null; 
   };
 
   return (
-    <section className={estilos.seccion} aria-labelledby="titulo-2fa">
-      <div className={formulario.fila}>
-        <h2 id="titulo-2fa">{t("titulo")}</h2>
-        {metodo && estado.paso === "inicio" && (
-          <span className={estilos.etiquetaEstado}>{metodo === "app" ? t("activoApp") : t("activoEmail")}</span>
+    <div className={propias.bloque}>
+      <div className={propias.cabeceraBloque}>
+        <h3 className={propias.tituloBloque}>{t("titulo")}</h3>
+        {conContrasena && estado.paso === "inicio" && (
+          <span className={metodo ? propias.etiqueta : propias.etiquetaApagada}>
+            {metodo === "app" ? t("activoApp") : metodo === "email" ? t("activoEmail") : t("desactivada")}
+          </span>
         )}
       </div>
 
@@ -116,7 +119,7 @@ export function DobleFactor({ metodo, conContrasena }: { metodo: Metodo | null; 
       {conContrasena && estado.paso === "inicio" && !activo && (
         <>
           <p className={estilos.suave}>{t("explicacion")}</p>
-          <div className={formulario.fila}>
+          <div className={propias.acciones}>
             <button
               type="button"
               className={formulario.boton}
@@ -168,7 +171,7 @@ export function DobleFactor({ metodo, conContrasena }: { metodo: Metodo | null; 
             value={contrasena}
             onChange={(e) => setContrasena(e.target.value)}
           />
-          <div className={formulario.fila}>
+          <div className={propias.acciones}>
             <button type="button" className={formulario.botonSecundario} onClick={reiniciar}>
               {t("cancelar")}
             </button>
@@ -196,7 +199,7 @@ export function DobleFactor({ metodo, conContrasena }: { metodo: Metodo | null; 
             value={codigo}
             onChange={(e) => setCodigo(e.target.value)}
           />
-          <div className={formulario.fila}>
+          <div className={propias.acciones}>
             <button type="button" className={formulario.botonSecundario} onClick={reiniciar}>
               {t("cancelar")}
             </button>
@@ -216,7 +219,7 @@ export function DobleFactor({ metodo, conContrasena }: { metodo: Metodo | null; 
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <div className={formulario.fila}>
+          <div className={propias.acciones}>
             <button type="button" className={formulario.botonSecundario} onClick={() => descargarCodigos(estado.codigos)}>
               {t("descargar")}
             </button>
@@ -233,6 +236,6 @@ export function DobleFactor({ metodo, conContrasena }: { metodo: Metodo | null; 
           </div>
         </>
       )}
-    </section>
+    </div>
   );
 }

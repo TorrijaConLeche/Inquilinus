@@ -4,9 +4,9 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { COOKIE_TEMA, TEMAS, type Tema } from "../../../lib/preferencias";
 import { guardarPreferencia } from "../../../lib/preferencias";
-import estilos from "../privado.module.css";
+import propias from "./ajustes.module.css";
 
-/** Idioma y tema de la app, guardados en cookies técnicas. */
+/** Idioma y tema de la app, guardados en cookies técnicas. Una tarjeta, una fila por ajuste. */
 export function Preferencias({ idioma, tema }: { idioma: Idioma; tema: Tema }) {
   const t = useTranslations("Ajustes");
   const router = useRouter();
@@ -17,32 +17,27 @@ export function Preferencias({ idioma, tema }: { idioma: Idioma; tema: Tema }) {
   };
 
   return (
-    <>
-      <section className={estilos.seccion} aria-labelledby="titulo-idioma">
-        <h2 id="titulo-idioma">{t("idioma")}</h2>
-        <fieldset className={estilos.opciones}>
-          <legend className="sr-only">{t("idioma")}</legend>
+    <div className={propias.tarjeta}>
+      <div className={propias.filaAjuste}>
+        <span id="ajuste-idioma" className={propias.nombreAjuste}>
+          {t("idioma")}
+        </span>
+        <div role="radiogroup" aria-labelledby="ajuste-idioma" className={propias.segmentos}>
           {IDIOMAS.map((i) => (
-            <label key={i} className={estilos.opcion}>
-              <input
-                type="radio"
-                name="idioma"
-                value={i}
-                checked={idioma === i}
-                onChange={() => cambiar(COOKIE_IDIOMA, i)}
-              />
+            <label key={i} className={propias.segmento}>
+              <input type="radio" name="idioma" value={i} checked={idioma === i} onChange={() => cambiar(COOKIE_IDIOMA, i)} />
               {t(`idiomas.${i}`)}
             </label>
           ))}
-        </fieldset>
-      </section>
-
-      <section className={estilos.seccion} aria-labelledby="titulo-tema">
-        <h2 id="titulo-tema">{t("tema")}</h2>
-        <fieldset className={estilos.opciones}>
-          <legend className="sr-only">{t("tema")}</legend>
+        </div>
+      </div>
+      <div className={propias.filaAjuste}>
+        <span id="ajuste-tema" className={propias.nombreAjuste}>
+          {t("tema")}
+        </span>
+        <div role="radiogroup" aria-labelledby="ajuste-tema" className={propias.segmentos}>
           {TEMAS.map((opcion) => (
-            <label key={opcion} className={estilos.opcion}>
+            <label key={opcion} className={propias.segmento}>
               <input
                 type="radio"
                 name="tema"
@@ -53,8 +48,8 @@ export function Preferencias({ idioma, tema }: { idioma: Idioma; tema: Tema }) {
               {t(`temas.${opcion}`)}
             </label>
           ))}
-        </fieldset>
-      </section>
-    </>
+        </div>
+      </div>
+    </div>
   );
 }

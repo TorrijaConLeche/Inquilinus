@@ -190,7 +190,13 @@
   },
   "Ajustes": {
     "titulo": "Ajustes",
-    "cuenta": "Tu cuenta",
+    "indice": "Secciones de los ajustes",
+    "grupos": {
+      "cuentaYPlan": "Cuenta y plan",
+      "preferencias": "Preferencias",
+      "seguridad": "Seguridad",
+      "datos": "Tus datos"
+    },
     "idioma": "Idioma",
     "idiomas": {
       "es": "Español",
@@ -231,7 +237,8 @@
       "diferencia": "La app es más segura y funciona sin conexión. El código por email es más sencillo, pero protege menos: si alguien entra en tu correo, también podría entrar aquí.",
       "activadoEmail": "Verificación en dos pasos activada. Cada vez que entres con tu contraseña te enviaremos un código por email.",
       "avisoSpam": "Mientras la app no tenga dominio propio, el código puede llegar a la carpeta de spam. Márcalo como «No es spam» la primera vez.",
-      "entendido": "Entendido"
+      "entendido": "Entendido",
+      "desactivada": "Desactivada"
     },
     "sesiones": {
       "titulo": "Sesiones",
@@ -241,7 +248,6 @@
       "cancelar": "Cancelar"
     },
     "datos": {
-      "titulo": "Tus datos",
       "explicacionExportar": "Descarga una copia de todos los datos de tu cuenta en un fichero JSON. No incluye contraseñas ni claves de seguridad.",
       "descargar": "Descargar mis datos",
       "explicacionBorrar": "Borrar tu cuenta elimina para siempre tus inmuebles, inquilinos, cobros, facturas y documentos, y cierra la sesión en todos tus dispositivos.",
@@ -250,7 +256,9 @@
       "confirmarEmail": "Para confirmar, escribe tu email ({email})",
       "confirmar": "Borrar mi cuenta para siempre",
       "borrando": "Borrando…",
-      "cancelar": "Cancelar"
+      "cancelar": "Cancelar",
+      "exportarTitulo": "Copia de tus datos",
+      "borrarTitulo": "Borrar la cuenta"
     }
   },
   "Legal": {
@@ -869,14 +877,10 @@
       "plus": "Plus",
       "advanced": "Advanced"
     },
-    "actual": "Tienes el plan {plan}.",
     "cortesiaHasta": "Tienes Advanced de cortesía hasta el {fecha}.",
     "cortesiaSinFin": "Tienes Advanced de cortesía, sin fecha de fin.",
-    "inmuebles": "Inmuebles activos: {activos} de {limite}",
-    "lecturas": "Facturas leídas con IA este mes: {usadas} de {limite}",
     "bloqueados": "{n, plural, one {# inmueble bloqueado} other {# inmuebles bloqueados}}",
     "elegir": "Elegir mis inmuebles activos",
-    "planes": "Planes",
     "gratis": "Gratis",
     "precio": "{mensual} al mes o {anual} al año, IVA incluido",
     "limiteInmuebles": "{n, plural, one {# inmueble} other {Hasta # inmuebles}}",
@@ -890,7 +894,11 @@
     "limiteSubir": "Para añadir más, pasa a un plan con más inmuebles.",
     "limiteMaximo": "Has llegado al máximo de {n} inmuebles.",
     "soporte": "Si necesitas más, escríbenos a <enlace>{correo}</enlace>.",
-    "verPrecios": "Ver los precios y qué incluye cada plan"
+    "verPrecios": "Ver los precios y qué incluye cada plan",
+    "medidorInmuebles": "Inmuebles activos",
+    "medidorLecturas": "Facturas leídas con IA este mes",
+    "uso": "{usadas} de {limite}",
+    "cortesiaEtiqueta": "Advanced de cortesía"
   },
   "Elegir": {
     "titulo": "Elige tus inmuebles activos",

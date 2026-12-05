@@ -190,7 +190,13 @@
   },
   "Ajustes": {
     "titulo": "Settings",
-    "cuenta": "Your account",
+    "indice": "Settings sections",
+    "grupos": {
+      "cuentaYPlan": "Account and plan",
+      "preferencias": "Preferences",
+      "seguridad": "Security",
+      "datos": "Your data"
+    },
     "idioma": "Language",
     "idiomas": {
       "es": "Español",
@@ -231,7 +237,8 @@
       "diferencia": "The app is safer and works offline. The email code is simpler but protects less: if someone gets into your email, they could also get in here.",
       "activadoEmail": "Two-step verification is on. Every time you sign in with your password we'll email you a code.",
       "avisoSpam": "Until the app has its own domain, the code may land in your spam folder. Mark it as \"Not spam\" the first time.",
-      "entendido": "Got it"
+      "entendido": "Got it",
+      "desactivada": "Off"
     },
     "sesiones": {
       "titulo": "Sessions",
@@ -241,7 +248,6 @@
       "cancelar": "Cancel"
     },
     "datos": {
-      "titulo": "Your data",
       "explicacionExportar": "Download a copy of all your account data as a JSON file. It doesn't include passwords or security keys.",
       "descargar": "Download my data",
       "explicacionBorrar": "Deleting your account permanently removes your properties, tenants, payments, bills and documents, and signs you out on all your devices.",
@@ -250,7 +256,9 @@
       "confirmarEmail": "To confirm, type your email ({email})",
       "confirmar": "Delete my account forever",
       "borrando": "Deleting…",
-      "cancelar": "Cancel"
+      "cancelar": "Cancel",
+      "exportarTitulo": "Copy of your data",
+      "borrarTitulo": "Delete account"
     }
   },
   "Legal": {
@@ -869,14 +877,10 @@
       "plus": "Plus",
       "advanced": "Advanced"
     },
-    "actual": "You're on the {plan} plan.",
     "cortesiaHasta": "You have complimentary Advanced until {fecha}.",
     "cortesiaSinFin": "You have complimentary Advanced, with no end date.",
-    "inmuebles": "Active properties: {activos} of {limite}",
-    "lecturas": "Bills read with AI this month: {usadas} of {limite}",
     "bloqueados": "{n, plural, one {# locked property} other {# locked properties}}",
     "elegir": "Choose my active properties",
-    "planes": "Plans",
     "gratis": "Free",
     "precio": "{mensual} a month or {anual} a year, VAT included",
     "limiteInmuebles": "{n, plural, one {# property} other {Up to # properties}}",
@@ -890,7 +894,11 @@
     "limiteSubir": "To add more, move to a plan with more properties.",
     "limiteMaximo": "You've reached the maximum of {n} properties.",
     "soporte": "If you need more, write to us at <enlace>{correo}</enlace>.",
-    "verPrecios": "See pricing and what each plan includes"
+    "verPrecios": "See pricing and what each plan includes",
+    "medidorInmuebles": "Active properties",
+    "medidorLecturas": "Bills read with AI this month",
+    "uso": "{usadas} of {limite}",
+    "cortesiaEtiqueta": "Complimentary Advanced"
   },
   "Elegir": {
     "titulo": "Choose your active properties",

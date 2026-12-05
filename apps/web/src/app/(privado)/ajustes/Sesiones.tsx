@@ -5,6 +5,7 @@ import { useState } from "react";
 import formulario from "../../../componentes/formulario.module.css";
 import { clienteAuth } from "../../../lib/cliente-auth";
 import estilos from "../privado.module.css";
+import propias from "./ajustes.module.css";
 
 /** Cerrar la sesión en todos los dispositivos (spec 008, R10). */
 export function Sesiones() {
@@ -19,10 +20,10 @@ export function Sesiones() {
   };
 
   return (
-    <section className={estilos.seccion} aria-labelledby="titulo-sesiones">
-      <h2 id="titulo-sesiones">{t("titulo")}</h2>
+    <div className={propias.bloque}>
+      <h3 className={propias.tituloBloque}>{t("titulo")}</h3>
       <p className={estilos.suave}>{t("explicacion")}</p>
-      <div className={formulario.fila}>
+      <div className={propias.acciones}>
         {confirmando ? (
           <>
             <button type="button" className={formulario.botonSecundario} onClick={() => setConfirmando(false)}>
@@ -38,6 +39,6 @@ export function Sesiones() {
           </button>
         )}
       </div>
-    </section>
+    </div>
   );
 }

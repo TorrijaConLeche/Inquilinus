@@ -68,6 +68,7 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 - **R16b** — El botón de Starter lleva a crear la cuenta. Los de Plus y Advanced dicen «Muy pronto» hasta que llegue el pago (tarea 8.5 del plan).
 - **R16c** — Los precios y los límites salen del mismo sitio que usa la app (`packages/domain`), nunca escritos a mano en la página.
 - **R16d** — Se enlaza desde la portada y desde «Tu plan» en los ajustes.
+- **R16e** — En «Tu plan» de los ajustes, lo usado (inmuebles activos y facturas leídas con IA este mes) se ve en texto («1 de 3») y con un medidor; al llegar al límite, el medidor pasa a ámbar. La tabla de los tres planes va plegada, tras «Ver los planes».
 
 ## Casos de prueba
 
@@ -100,6 +101,7 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 | C25 | Entrada mal escrita (R15) | `ana@ejemplo.es:2027-02-30` se ignora; el registro avisa sin el email |
 | C26 | Lectura fallida (R2) | Starter con 4 leídas este mes; la IA falla con la quinta | La quinta queda para rellenar a mano y sigue quedando 1 lectura disponible |
 | C27 | Página de precios sin sesión (R16, R16c) | Responde sin sesión y muestra 4,99 € / 49,90 € y 9,99 € / 99,90 €, iguales que en la app |
+| C28 | Medidores del plan (R16e) | Starter con 1 inmueble activo: 1 de 1, lleno y en ámbar; con 2 facturas leídas: 2 de 5, al 40 %; con 7 leídas se muestra 5 de 5 |
 
 ## Fuera de alcance
 
@@ -112,6 +114,7 @@ El límite de 5 facturas con IA de Starter es una prueba: si no mejora la retenc
 
 ## Tareas
 
+- [x] Medidores de uso y planes plegados en «Tu plan» (R16e), con la tarea 7.3c; test C28
 - [x] Límites de los tres planes, elección de inmuebles activos y lectura de `PLAN_CORTESIA` en `packages/domain`
 - [x] Contador mensual de facturas por IA y reparto dentro de un lote (spec 003, R15)
 - [x] Plan de cada cuenta en la API, con el Advanced de cortesía de `PLAN_CORTESIA`
