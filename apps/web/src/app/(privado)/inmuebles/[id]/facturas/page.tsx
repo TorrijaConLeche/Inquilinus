@@ -10,6 +10,7 @@ import { ConfirmarTodas } from "./ConfirmarTodas";
 import { FacturaRepartida } from "./FacturaRepartida";
 import { FilaFactura } from "./FilaFactura";
 import { NuevaLiquidacion, PropuestaLiquidacion, TarjetaLiquidacion } from "./Liquidaciones";
+import { RevisionFacturas } from "./RevisionFacturas";
 import estilos from "./facturas.module.css";
 import { SubidaFacturas } from "./SubidaFacturas";
 
@@ -29,7 +30,7 @@ export default async function FacturasInmueble({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ vista?: string }>;
+  searchParams: Promise<{ vista?: string; lote?: string }>;
 }) {
   const t = await getTranslations("Facturas");
   const tl = await getTranslations("Liquidaciones");
@@ -58,7 +59,8 @@ export default async function FacturasInmueble({
     .filter((p) => p.facturaIds.length >= 2)
     .sort((a, b) => subidaDe(b.lote).localeCompare(subidaDe(a.lote)));
   const nombreLiquidacion = (id: string | null) => liquidaciones.find((l) => l.id === id)?.nombre ?? null;
-  const vista = vistaFacturas((await searchParams).vista, porRevisar.length);
+  const { vista: vistaPedida, lote } = await searchParams;
+  const vista = vistaFacturas(vistaPedida, porRevisar.length);
   const nombresVista = { revisar: t("vistaRevisar", { n: porRevisar.length }), liquidaciones: tl("titulo"), todas: t("vistaTodas") };
 
   return (
@@ -81,7 +83,16 @@ export default async function FacturasInmueble({
           ) : (
             <>
               <p className={propias.suave}>{t("revisarExplicacion")}</p>
-              {porRevisar.length > 1 && <ConfirmarTodas inmuebleId={inmueble.id} />}
+              {/* R13b: el lote recién subido abre la ventana; la lista la vuelve a abrir con todas. */}
+              <div className={estilos.accionesRevision}>
+                <RevisionFacturas
+                  inmuebleId={inmueble.id}
+                  facturas={porRevisar}
+                  tiposGasto={tiposGasto}
+                  lote={lote && /^[0-9a-f-]{36}$/i.test(lote) ? lote : null}
+                />
+                {porRevisar.length > 1 && <ConfirmarTodas inmuebleId={inmueble.id} />}
+              </div>
               <ul className={propias.lista}>
                 {porRevisar.map((f) => (
                   <FilaFactura key={f.id} inmuebleId={inmueble.id} factura={f} tiposGasto={tiposGasto} />

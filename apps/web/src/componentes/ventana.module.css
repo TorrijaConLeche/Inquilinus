@@ -11,6 +11,10 @@
   color: var(--texto);
 }
 
+.ancha {
+  width: min(1120px, calc(100vw - 32px));
+}
+
 .ventana::backdrop {
   background: color-mix(in srgb, var(--texto) 40%, transparent);
 }
