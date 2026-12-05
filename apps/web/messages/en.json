@@ -20,8 +20,8 @@
     "privacidad": "Privacy policy"
   },
   "Inicio": {
-    "titular": "Upload the bill. Inquilinus splits it by day between your tenants.",
-    "explicacion": "It reads the bill with AI and splits every euro by the days each tenant lived there, with the calculation in plain sight.",
+    "titular": "Split bills, clear accounts.",
+    "explicacion": "Upload the bill: Inquilinus reads it with AI and splits every euro by the days each tenant lived there, with the calculation in plain sight.",
     "empezarGratis": "Start for free",
     "ejemploTitulo": "Example bill",
     "luz": "Electricity",
