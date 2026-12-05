@@ -105,16 +105,7 @@ export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inm
       )}
 
       {!enlace ? (
-        !nuevo && (
-          <>
-            <span className={propias.suave}>{t("explicacion")}</span>
-            <div>
-              <button type="button" className={formulario.botonSecundario} disabled={enviando} onClick={() => void generar(false)}>
-                {t("generar")}
-              </button>
-            </div>
-          </>
-        )
+        !nuevo && <span className={propias.suave}>{t("explicacion")}</span>
       ) : (
         <>
           <span className={propias.suave}>
@@ -141,25 +132,47 @@ export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inm
             />
             <span>{t("permiteDescarga")}</span>
           </label>
-          {confirmando ? (
-            <div className={propias.confirmacion}>
-              <span>{confirmando === "regenerar" ? t("regenerarAviso") : t("revocarAviso")}</span>
-              <div className={propias.botones}>
-                <button type="button" className={formulario.botonSecundario} onClick={() => setConfirmando(null)}>
-                  {t("cancelar")}
-                </button>
-                <button
-                  type="button"
-                  className={confirmando === "revocar" ? formulario.botonPeligro : formulario.boton}
-                  disabled={enviando}
-                  onClick={() => void (confirmando === "regenerar" ? generar(true) : pedir(ruta, { metodo: "DELETE" }))}
-                >
-                  {confirmando === "regenerar" ? t("regenerar") : t("revocar")}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className={propias.acciones}>
+        </>
+      )}
+
+      {confirmando ? (
+        <div className={propias.confirmacion}>
+          <span>{confirmando === "regenerar" ? t("regenerarAviso") : t("revocarAviso")}</span>
+          <div className={propias.botones}>
+            <button type="button" className={formulario.botonSecundario} onClick={() => setConfirmando(null)}>
+              {t("cancelar")}
+            </button>
+            <button
+              type="button"
+              className={confirmando === "revocar" ? formulario.botonPeligro : formulario.boton}
+              disabled={enviando}
+              onClick={() => void (confirmando === "regenerar" ? generar(true) : pedir(ruta, { metodo: "DELETE" }))}
+            >
+              {confirmando === "regenerar" ? t("regenerar") : t("revocar")}
+            </button>
+          </div>
+        </div>
+      ) : (
+        // Las acciones, juntas al pie: generar (si no hay enlace), ver su vista y,
+        // apartadas a la derecha, regenerar y revocar.
+        <div className={propias.pieEnlace} data-raya={enlace ? "" : undefined}>
+          {!enlace && !nuevo && (
+            <button type="button" className={formulario.boton} disabled={enviando} onClick={() => void generar(false)}>
+              {t("generar")}
+            </button>
+          )}
+          {/* R2f: ver su vista sin enlace, tenga o no; nunca de un inquilino borrado (R2e). */}
+          {!inquilino.anonimizado && (
+            <Link href={`/vista-previa/${inmuebleId}/${inquilino.id}`} className={`${formulario.botonSecundario} ${propias.verComo}`}>
+              <svg className={propias.ojo} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              {t("verComo", { nombre: inquilino.nombre })}
+            </Link>
+          )}
+          {enlace && (
+            <div className={propias.gestion}>
               <button type="button" className={formulario.botonEnlace} onClick={() => setConfirmando("regenerar")}>
                 {t("regenerar")}
               </button>
@@ -168,15 +181,6 @@ export function EnlaceInquilino({ inmuebleId, nombreInmueble, inquilino }: { inm
               </button>
             </div>
           )}
-        </>
-      )}
-
-      {/* R2f: ver su vista sin enlace, tenga o no; nunca de un inquilino borrado (R2e). */}
-      {!inquilino.anonimizado && (
-        <div>
-          <Link href={`/vista-previa/${inmuebleId}/${inquilino.id}`} className={formulario.botonSecundario}>
-            {t("verComo", { nombre: inquilino.nombre })}
-          </Link>
         </div>
       )}
     </div>

@@ -147,6 +147,41 @@
   overflow-wrap: anywhere;
 }
 
+/* Pie del panel del enlace (spec 004): ver su vista a la izquierda; regenerar y revocar, apartados a la derecha. */
+.pieEnlace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 6px;
+}
+
+.pieEnlace[data-raya] {
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+.verComo {
+  gap: 8px;
+}
+
+.ojo {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gestion {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
 .confirmacion {
   display: grid;
   gap: 10px;
