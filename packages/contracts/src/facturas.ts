@@ -26,7 +26,11 @@ export const NuevasFacturas = z
     subidas: z
       .array(z.strictObject({ subidaId: z.uuid(), nombre: z.string().trim().min(1).max(200) }))
       .min(1)
-      .max(100),
+      .max(100)
+      // Cada subida, una sola vez: dos facturas no pueden salir del mismo PDF subido.
+      .refine((subidas) => new Set(subidas.map((s) => s.subidaId)).size === subidas.length, {
+        message: 'Subidas repetidas',
+      }),
   })
   .meta({ id: 'NuevasFacturas' });
 export type NuevasFacturas = z.infer<typeof NuevasFacturas>;

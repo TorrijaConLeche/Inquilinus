@@ -126,6 +126,8 @@ export async function vistaDe(token: string): Promise<VistaInquilino | null> {
 export async function vistaPreviaDe(usuario: UsuarioSesion, inmuebleId: string, inquilinoId: string): Promise<VistaInquilino | null> {
   const uuid = /^[0-9a-f-]{36}$/i;
   if (!dependencias.bd || !uuid.test(inmuebleId) || !uuid.test(inquilinoId)) return null;
+  // Spec 010, R10b: en un inmueble bloqueado no se entra, tampoco a la vista previa (redirige a la lista).
+  if (!(await inmuebleDe(usuario, inmuebleId))) return null;
   return vistaParaPropietario(dependencias.bd, usuario.id, inmuebleId, inquilinoId);
 }
 

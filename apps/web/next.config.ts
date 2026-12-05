@@ -11,6 +11,15 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        // Ninguna página se puede mostrar dentro de otra web (clickjacking): así nadie
+        // puede hacer pulsar «Borrar» o «Revocar» a la usuaria con su sesión abierta.
+        source: "/:ruta*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+      },
+      {
         source: "/i/:token*",
         headers: [
           { key: "Cache-Control", value: "private, no-store" },

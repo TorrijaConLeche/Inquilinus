@@ -24,6 +24,7 @@ Una propietaria puede crear su cuenta, con email y contraseña o con Google, y a
 
 - **R8** — Sin "recordar este dispositivo", la sesión termina al cerrar el navegador. Con él, dura **30 días** y después vuelve a pedir el acceso.
 - **R9** — La sesión va en una cookie técnica `HttpOnly`, `Secure` y `SameSite=Lax`. La app solo usa cookies técnicas, exentas de consentimiento según la guía de cookies de la AEPD, así que no hay banner de cookies. Si algún día se añade analítica, habrá que pedir consentimiento.
+- **R9b** — Ninguna página de la app se puede mostrar dentro de otra web (cabeceras `X-Frame-Options: DENY` y `frame-ancestors 'none'`), para que nadie pueda hacer pulsar a la usuaria, con su sesión abierta, un botón como «Borrar» o «Revocar» escondido bajo otra página (clickjacking).
 - **R10** — Desde los ajustes se puede cerrar la sesión en todos los dispositivos.
 - **R10b** — Los ajustes se ordenan en cuatro grupos, con un índice arriba para saltar a cada uno: **Cuenta y plan** (spec 010), **Preferencias** (idioma y apariencia), **Seguridad** (verificación en dos pasos, R7, y sesiones, R10) y **Tus datos** (exportar y borrar, R14). Borrar la cuenta va al final, en una tarjeta aparte marcada como peligrosa.
 
@@ -36,7 +37,7 @@ Una propietaria puede crear su cuenta, con email y contraseña o con Google, y a
 
 - **R13** — Una persona por cuenta. Todo (inmuebles, inquilinos, facturas) pertenece a una cuenta y ninguna consulta cruza cuentas.
 - **R14** — La propietaria puede **exportar** todos sus datos (JSON y ficheros) y **borrar su cuenta**. La exportación incluye todo salvo los secretos (hash de la contraseña, tokens de sesión y de enlaces, clave y códigos del doble factor), que no le sirven y serían un riesgo si el fichero se pierde; los ficheros se añaden cuando existan (fase 3). Borrarla elimina todo, incluidos los ficheros, con confirmación escribiendo su email, y cierra todas sus sesiones.
-- **R15** — De la cuenta se guarda solo el email, el nombre (opcional) y el método de acceso. Con Google se piden solo los permisos de email y perfil básico.
+- **R15** — De la cuenta se guarda solo el email, el nombre (opcional) y el método de acceso. Con Google se piden solo los permisos de email y perfil básico. Al editar el perfil solo se cambia el nombre: la versión de los términos aceptada (R4) solo se fija al registrarse y nunca se guarda una foto.
 
 ## Casos de prueba
 

@@ -167,6 +167,19 @@ export function crearAuth(config: ConfigAuth) {
         }
 
         // R11: límite de intentos con email y contraseña, por cuenta y por IP.
+        // R4 y R15: la versión de los términos solo se fija al registrarse (con su fecha) y
+        // nunca se guarda una foto. Editar el perfil solo cambia el nombre.
+        if (ctx.path === "/update-user") {
+          const cuerpo = (ctx.body ?? {}) as Record<string, unknown>;
+          if (cuerpo["terminosVersion"] !== undefined || (cuerpo["image"] !== undefined && cuerpo["image"] !== null)) {
+            throw new APIError("BAD_REQUEST", {
+              code: "CAMPO_NO_EDITABLE",
+              message: "Ese dato no se puede cambiar.",
+            });
+          }
+          return;
+        }
+
         if (ctx.path !== "/sign-in/email") return;
         const claves = clavesDeIntento(ctx);
         if (!claves) return;
