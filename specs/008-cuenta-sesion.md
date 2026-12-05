@@ -24,6 +24,7 @@ Una propietaria puede crear su cuenta, con email y contraseña o con Google, y a
 - **R8** — Sin "recordar este dispositivo", la sesión termina al cerrar el navegador. Con él, dura **30 días** y después vuelve a pedir el acceso.
 - **R9** — La sesión va en una cookie técnica `HttpOnly`, `Secure` y `SameSite=Lax`. La app solo usa cookies técnicas, exentas de consentimiento según la guía de cookies de la AEPD, así que no hay banner de cookies. Si algún día se añade analítica, habrá que pedir consentimiento.
 - **R10** — Desde los ajustes se puede cerrar la sesión en todos los dispositivos.
+- **R10b** — Los ajustes se ordenan en cuatro grupos, con un índice arriba para saltar a cada uno: **Cuenta y plan** (spec 010), **Preferencias** (idioma y apariencia), **Seguridad** (verificación en dos pasos, R7, y sesiones, R10) y **Tus datos** (exportar y borrar, R14). Borrar la cuenta va al final, en una tarjeta aparte marcada como peligrosa.
 
 **Seguridad y abuso**
 
@@ -82,6 +83,7 @@ Remitente `Inquilinus <no-reply@inquilinus.es>`, con el dominio verificado en SE
 - [x] Configurar Better Auth: email y contraseña, Google, TOTP y código por email, vinculación de cuentas
 - [x] Límite de intentos (el límite mensual de IA, R12, se hace con la spec 003 en la fase 5)
 - [x] Pantallas de registro, acceso, recuperación y ajustes de cuenta
+- [x] Ajustes en cuatro grupos con índice (R10b), con la tarea 7.3c
 - [x] Exportar y borrar cuenta (los ficheros se añaden con S3 en la fase 3)
 - [ ] Textos legales y aceptación versionada (con asesoría): borrador y aceptación versionada hechos; falta la revisión del asesor (tarea 2.9)
 - [x] Registro por invitación (R1b) con sus tests C14–C14e · `feat/008-registro-invitacion`
