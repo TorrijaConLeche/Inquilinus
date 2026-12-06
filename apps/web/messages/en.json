@@ -667,6 +667,7 @@
     "vistaLiquidaciones": "Settlements",
     "vistaTodas": "All",
     "partesPagadas": "{pagadas} of {total} paid",
+    "nadaQueRepartir": "Nothing to split",
     "cerrarSubida": "Close",
     "nadaConfirmado": "No split bills yet."
   },

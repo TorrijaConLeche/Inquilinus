@@ -92,9 +92,14 @@ export function FacturaRepartida({
           <>
             {liquidacion && <span>{liquidacion}</span>}
             {reparto.desactualizado && <span className={cobros.desactualizado}>{t("repartoDesactualizado")}</span>}
-            <span className={pagadas.pagadas === pagadas.total ? cobros.pagado : cobros.pendiente}>
-              {t("partesPagadas", pagadas)}
-            </span>
+            {/* Spec 003, R9b: una factura de 0 € no tiene partes que cobrar. */}
+            {pagadas.total === 0 ? (
+              <span className={propias.suave}>{t("nadaQueRepartir")}</span>
+            ) : (
+              <span className={pagadas.pagadas === pagadas.total ? cobros.pagado : cobros.pendiente}>
+                {t("partesPagadas", pagadas)}
+              </span>
+            )}
             <span className={estilos.importe}>{factura.importeTotal === null ? "—" : formatoEuros(factura.importeTotal, idioma)}</span>
           </>
         }
