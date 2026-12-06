@@ -75,9 +75,14 @@ describe('Spec 003 · Lectura de facturas', () => {
     expect(() =>
       validarConfirmacion({ tipoGastoId: 'luz', inicio: '2026-09-01', fin: '2026-08-31', importe: 100 }),
     ).toThrow(ErrorValidacion);
-    expect(() => validarConfirmacion({ tipoGastoId: 'luz', inicio: '2026-09-01', fin: '2026-09-30', importe: 0 })).toThrow(
-      ErrorValidacion,
-    );
+  });
+
+  it('C30 · una factura de 0 € se confirma; un importe negativo no (R9)', () => {
+    const base = { tipoGastoId: 'luz', inicio: '2026-09-01', fin: '2026-09-30' };
+    expect(validarConfirmacion({ ...base, importe: 0 })).toEqual({ ...base, importe: 0 });
+    expect(() => validarConfirmacion({ ...base, importe: -1 })).toThrow(ErrorValidacion);
+    expect(() => validarConfirmacion({ ...base, importe: 10.5 })).toThrow(ErrorValidacion);
+    expect(() => validarConfirmacion({ ...base, importe: null })).toThrow(ErrorValidacion);
   });
 
   const tipos = [

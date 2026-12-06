@@ -67,7 +67,7 @@ export interface FacturaConfirmada {
   importe: number;
 }
 
-/** Spec 003, R3, R4 y R9: todos los campos rellenos, periodo válido e importe positivo. */
+/** Spec 003, R3, R4, R9 y R9b: todos los campos rellenos, periodo válido e importe de cero en adelante. */
 export function validarConfirmacion(borrador: BorradorFactura): FacturaConfirmada {
   const { tipoGastoId, inicio, fin, importe } = borrador;
   if (!tipoGastoId || !inicio || !fin || importe === null || importe === undefined) {
@@ -76,8 +76,8 @@ export function validarConfirmacion(borrador: BorradorFactura): FacturaConfirmad
   if (aDia(fin) < aDia(inicio)) {
     throw new ErrorValidacion('PERIODO_INVALIDO', 'La fecha de fin es anterior a la de inicio');
   }
-  if (!Number.isSafeInteger(importe) || importe <= 0) {
-    throw new ErrorValidacion('IMPORTE_INVALIDO', 'El importe debe ser un número entero de céntimos mayor que cero');
+  if (!Number.isSafeInteger(importe) || importe < 0) {
+    throw new ErrorValidacion('IMPORTE_INVALIDO', 'El importe debe ser un número entero de céntimos, cero o mayor');
   }
   return { tipoGastoId, inicio, fin, importe };
 }

@@ -52,8 +52,12 @@ export function calcularReparto(
   });
 }
 
-/** Filas para guardar un reparto: una por inquilino y, si hay, una sin inquilino para lo sin ocupar. */
-function lineasDe(repartoId: string, resultado: ResultadoRepartoSuministro, pagos: Map<string, string | null> = new Map()) {
+/**
+ * Filas para guardar un reparto: una por inquilino y, si hay, una sin inquilino para lo sin ocupar.
+ * Una factura de 0 € (spec 003, R9b) no tiene partes ni «sin ocupar»: no hay nada que cobrar.
+ */
+function lineasDe(repartoId: string, resultado: ResultadoRepartoSuministro, importeTotal: number, pagos: Map<string, string | null> = new Map()) {
+  if (importeTotal === 0) return [];
   return [
     ...resultado.lineas.map((l) => ({
       repartoId,
@@ -66,6 +70,11 @@ function lineasDe(repartoId: string, resultado: ResultadoRepartoSuministro, pago
       ? [{ repartoId, inquilinoId: null, dias: resultado.sinOcupar.dias, importe: resultado.sinOcupar.importe, pagadoEn: null }]
       : []),
   ];
+}
+
+/** El insert de las líneas, o nada si no hay (un `values([])` falla). */
+function insertarLineas(db: ConexionBd, lineas: ReturnType<typeof lineasDe>) {
+  return lineas.length > 0 ? [db.insert(t.repartoLinea).values(lineas)] : [];
 }
 
 const detalleDe = (r: ResultadoRepartoSuministro): Detalle => ({ tramos: r.tramos, sinOcupar: r.sinOcupar });
@@ -123,7 +132,7 @@ export async function crearReparto(
     db.update(t.factura).set({ estado: "repartida", actualizadoEn: new Date() }).where(eq(t.factura.id, factura.id)),
     // R12: la fecha del reparto (su mes) la pone el reloj de la app.
     db.insert(t.reparto).values({ id: repartoId, facturaId: factura.id, detalle: detalleDe(resultado), creadoEn: ahora, calculadoEn: ahora }),
-    db.insert(t.repartoLinea).values(lineasDe(repartoId, resultado)),
+    ...insertarLineas(db, lineasDe(repartoId, resultado, factura.importeTotal)),
   ]);
   await registrarReparto(bd, inmuebleId, factura.id, repartoId, "factura_repartida");
 }
@@ -203,7 +212,7 @@ export async function recalcularReparto(bd: ConexionBd, inmuebleId: string, fact
   const pagos = new Map(actual.pagadas.map((p) => [p.inquilinoId!, p.pagadoEn]));
   await ejecutarEnBloque(bd, (db) => [
     db.delete(t.repartoLinea).where(eq(t.repartoLinea.repartoId, actual.repartoId)),
-    db.insert(t.repartoLinea).values(lineasDe(actual.repartoId, resultado, pagos)),
+    ...insertarLineas(db, lineasDe(actual.repartoId, resultado, actual.importeTotal!, pagos)),
     // R12: el reparto conserva su fecha de creación (su mes); solo cambia la del cálculo.
     db
       .update(t.reparto)

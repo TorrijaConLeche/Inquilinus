@@ -401,6 +401,28 @@ describe("Spec 003 · Revisión y confirmación (R5, R6, R9, R13, R14)", () => {
     expect(await e.porRevisar()).toEqual([]);
   });
 
+  it("C31 · una factura de 0 € se confirma sin partes ni «sin ocupar», y recalcularla tampoco las crea (R9b)", async () => {
+    const e = await escenario();
+    const { facturas } = await e.subir([{ nombre: "credito.pdf", contenido: pdf("luz-septiembre") }], sinIa);
+    const id = facturas[0]!.id;
+    await pedir(`${e.base}/${id}`, {
+      metodo: "PATCH",
+      cuerpo: { tipoGastoId: e.luz.id, periodoInicio: "2026-09-01", periodoFin: "2026-09-30", importeTotal: 0 },
+      cookie: e.cookie,
+    });
+    const r = await pedir(`${e.base}/${id}/confirmar`, { cuerpo: {}, cookie: e.cookie });
+    expect(r.status).toBe(200);
+    expect(Factura.parse(await r.json())).toMatchObject({
+      estado: "repartida",
+      importeTotal: 0,
+      reparto: { partes: [], sinOcupar: { dias: 0, importe: 0 } },
+    });
+    const recalculada = await pedir(`/inmuebles/${e.id}/facturas/${id}/recalcular`, { cuerpo: {}, cookie: e.cookie });
+    expect(recalculada.status).toBeLessThan(300);
+    const [reparto] = await bd.select().from(t.reparto).where(eq(t.reparto.facturaId, id));
+    expect(await bd.select().from(t.repartoLinea).where(eq(t.repartoLinea.repartoId, reparto!.id))).toEqual([]);
+  });
+
   it("C2 · sin periodo no se confirma; C11 · un periodo al revés no se acepta (R4, R9)", async () => {
     const e = await conFacturas([{ nombre: "luz.pdf", tipo: "luz", importe: 5_000 }]);
     const sinPeriodo = await e.confirmar("luz.pdf");

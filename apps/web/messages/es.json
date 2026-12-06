@@ -667,6 +667,7 @@
     "vistaLiquidaciones": "Liquidaciones",
     "vistaTodas": "Todas",
     "partesPagadas": "{pagadas} de {total} pagadas",
+    "nadaQueRepartir": "Nada que repartir",
     "cerrarSubida": "Cerrar",
     "nadaConfirmado": "Aún no hay facturas repartidas."
   },

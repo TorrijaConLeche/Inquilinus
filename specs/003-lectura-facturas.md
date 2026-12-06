@@ -13,7 +13,7 @@ La usuaria sube uno o varios PDF de facturas de un inmueble de una sola vez. La 
 
 - **R1** — El sistema solo aceptará ficheros PDF de hasta 10 MB cada uno, y hasta **20 PDF por subida**. Un PDF es una sola factura. Un fichero no válido se rechaza sin afectar al resto del lote.
 - **R2** — La IA extraerá únicamente: fecha de inicio del periodo, fecha de fin del periodo e importe total. No se extrae compañía ni consumo. Además **sugerirá el tipo de gasto** entre los tipos que existen en el inmueble (por ejemplo, "Luz" si la factura es de electricidad).
-- **R2b** — El **periodo** es el del consumo: el que la factura indica con fechas (periodo de facturación o de consumo); si no lo indica pero da las fechas de lectura anterior y actual, va de una a otra. Nunca es una etiqueta como «2025/4» ni la fecha de emisión o de cargo. El **importe** es lo que de verdad se paga: el total con IVA y después de descuentos, abonos y créditos. Si sale 0 €, se queda vacío; una factura de 0 € no se reparte (R9) y la usuaria la descarta.
+- **R2b** — El **periodo** es el del consumo: el que la factura indica con fechas (periodo de facturación o de consumo); si no lo indica pero da las fechas de lectura anterior y actual, va de una a otra. Nunca es una etiqueta como «2025/4» ni la fecha de emisión o de cargo. El **importe** es lo que de verdad se paga: el total con IVA y después de descuentos, abonos y créditos. Si sale 0 €, se queda vacío y es la usuaria quien lo escribe si de verdad es 0 (R9b).
 - **R3** — El tipo de gasto sale de la lista de tipos del inmueble (texto libre que define la usuaria: "Luz", "Agua", "Comunidad"…). La sugerencia de la IA es solo una propuesta: la usuaria la confirma o la cambia, y puede crear un tipo nuevo en ese momento. Si ningún tipo encaja, la IA deja el campo vacío.
 - **R4** — Si la IA no encuentra un campo, lo dejará vacío y la usuaria deberá rellenarlo antes de confirmar. Nunca se inventa un valor.
 - **R5** — La usuaria podrá editar cualquier campo antes de confirmar. Nada se reparte sin su confirmación.
@@ -21,10 +21,11 @@ La usuaria sube uno o varios PDF de facturas de un inmueble de una sola vez. La 
 - **R7** — Se guardarán tanto los valores propuestos por la IA como los confirmados, para medir el acierto de la IA.
 - **R8** — Si la IA falla o tarda más de 60 s, la usuaria podrá rellenar los campos a mano. El PDF se conserva igualmente.
 - **R8b** — Mientras la lectura con IA no esté activada (tarea 5.1 del plan), las facturas quedan en estado `subida`, por revisar, para rellenarlas a mano. Lo mismo pasa con las que superan las lecturas del plan (R15).
-- **R9** — Validaciones al confirmar: fin igual o posterior a inicio; importe entero en céntimos mayor que cero.
+- **R9** — Validaciones al confirmar: fin igual o posterior a inicio; importe entero en céntimos, **cero o mayor** (nunca negativo).
+- **R9b** — Una factura de **0 €** (por ejemplo, por un crédito o un abono que la deja a cero) se puede confirmar: queda `repartida` con su tipo y su periodo, pero **sin partes ni «sin ocupar»**, porque no hay nada que repartir ni que cobrar. La IA sigue dejando vacío el importe cuando lee 0 (R2b): el 0 lo escribe la usuaria a propósito.
 - **R10** — A la IA solo se envía el PDF y la lista de nombres de tipos de gasto del inmueble, sin ningún otro dato del inmueble ni de los inquilinos. El PDF se guarda en el bucket privado (ver `docs/rgpd.md`).
 - **R10b** — La lectura se hace con Claude en Amazon Bedrock **dentro de la UE**: región europea y modelo con su identificador base o con el perfil de inferencia de la UE, a través del endpoint `bedrock-runtime` (Claude Haiku 5.5 no se sirve por el endpoint `bedrock-mantle` en las regiones de la UE; en ellas se usa con el perfil `eu.anthropic.claude-haiku-5-5`). Mientras AWS no habilite Claude Haiku 5.5 en la cuenta, se usa **de forma provisional Claude Haiku 4.5** con el perfil `eu.anthropic.claude-haiku-4-5-20251001-v1:0`; los identificadores con versión al final (`…-v1:0`) también se admiten. El nivel de esfuerzo bajo se pide solo a los modelos que lo admiten: Haiku 4.5 no lo admite y su petición va sin él. Con una región o un perfil de fuera (por ejemplo, el global), la lectura con IA no se activa y las facturas quedan para rellenar a mano (R8b). La IA devuelve el importe tal como está escrito y la app lo pasa a céntimos; lo que no se entiende sin ambigüedad se queda vacío (R4).
-- **R11** — Toda factura confirmada se reparte entre los inquilinos según la spec 001. No hay gastos que solo se registren.
+- **R11** — Toda factura confirmada se reparte entre los inquilinos según la spec 001. No hay gastos que solo se registren; la de 0 € (R9b) queda confirmada sin partes.
 
 **Subida múltiple**
 
@@ -74,6 +75,8 @@ Con un extractor de IA simulado (interfaz `ExtractorFacturas`), salvo C10.
 | C27 | Lote que tarda demasiado (R12) | Las lecturas tardan tanto que pasan los 2 minutos | Las que no han empezado quedan para rellenar a mano y su lectura se devuelve al límite del plan |
 | C28 | Siguiente tras confirmar (R13b) | Lote de 5 (A–E). Se confirma A; se pasa con «›» de B a C y se confirma C; después se confirma E | Tras A, B; tras C, D; tras E, la primera que queda, B. Al confirmar B y D no queda ninguna |
 | C29 | Flechas entre las que quedan (R13b) | Lote de 5 con B y D confirmadas | Las flechas recorren A, C y E («1 de 3» a «3 de 3»); en A no hay anterior y en E no hay siguiente |
+| C30 | Factura de 0 € (R9) | Se confirma una factura con tipo y periodo completos e importe 0 | Se confirma; se rechaza el importe negativo |
+| C31 | Confirmar de 0 € sin partes (R9b) | Luz de septiembre de 0 €, con A y B todo el mes | Factura `repartida`, sin partes ni «sin ocupar», sin cobros pendientes para A y B |
 
 **Evaluación de la IA** (aparte de los tests): con 15-20 PDF reales de distintos tipos y compañías, la IA debe acertar periodo e importe en al menos el 90 % de los casos.
 
@@ -100,5 +103,6 @@ Con un extractor de IA simulado (interfaz `ExtractorFacturas`), salvo C10.
 - [x] Reparto de lecturas de IA según el plan (R15), con la tarea 8.6
 - [x] Modelo provisional Claude Haiku 4.5 mientras AWS no habilite Haiku 5.5 (R10b, C24b)
 - [x] Tests C1–C27
+- [x] Aceptar facturas de 0 € al confirmarlas, sin partes (R9, R9b); tests C30 y C31
 - [x] Revisión una a una en una ventana con la vista previa del PDF (R13b); tests C28 y C29
 - [x] Evaluación con PDF reales: 16 facturas (9 de luz, 5 de gas y 2 de agua) con Haiku 4.5, periodo, importe y tipo bien en 16 de 16 en dos pasadas, tras aclarar el periodo y el importe (R2b). Se repite con `pnpm --filter @inquilinus/api evaluar:lectura <carpeta>` (`apps/api/evaluacion/`)
